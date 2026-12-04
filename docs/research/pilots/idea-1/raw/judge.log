@@ -1,0 +1,116 @@
+judge nvidia__nemotron-3.5-lightning-30b-a3b__E1_no_diode__r0.json: ok
+  HTTP 429 openai/gpt-oss-120b: '{"error":{"message":"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kdsgcpt3fyy8zcrc57vne8g0` service tier `on_demand` on t'; wait 13s
+judge nvidia__nemotron-3.5-lightning-30b-a3b__E1_no_diode__r1.json: ok
+judge nvidia__nemotron-3.5-lightning-30b-a3b__E2_colo__r0.json: ok
+  HTTP 429 openai/gpt-oss-120b: '{"error":{"message":"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kdsgcpt3fyy8zcrc57vne8g0` service tier `on_demand` on t'; wait 23s
+  HTTP 429 openai/gpt-oss-120b: '{"error":{"message":"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kdsgcpt3fyy8zcrc57vne8g0` service tier `on_demand` on t'; wait 24s
+  HTTP 429 openai/gpt-oss-120b: '{"error":{"message":"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kdsgcpt3fyy8zcrc57vne8g0` service tier `on_demand` on t'; wait 24s
+judge nvidia__nemotron-3.5-lightning-30b-a3b__E2_colo__r1.json: ok
+  HTTP 429 openai/gpt-oss-120b: '{"error":{"message":"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kdsgcpt3fyy8zcrc57vne8g0` service tier `on_demand` on t'; wait 22s
+  HTTP 429 openai/gpt-oss-120b: '{"error":{"message":"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kdsgcpt3fyy8zcrc57vne8g0` service tier `on_demand` on t'; wait 6s
+  HTTP 429 openai/gpt-oss-120b: '{"error":{"message":"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kdsgcpt3fyy8zcrc57vne8g0` service tier `on_demand` on t'; wait 25s
+judge nvidia__nemotron-3.5-lightning-30b-a3b__E2_colo__r2.json: ok
+  HTTP 429 openai/gpt-oss-120b: '{"error":{"message":"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kdsgcpt3fyy8zcrc57vne8g0` service tier `on_demand` on t'; wait 23s
+  HTTP 429 openai/gpt-oss-120b: '{"error":{"message":"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kdsgcpt3fyy8zcrc57vne8g0` service tier `on_demand` on t'; wait 5s
+judge nvidia__nemotron-3.5-lightning-30b-a3b__E1_no_diode__r2.json: ERR
+  HTTP 429 openai/gpt-oss-120b: '{"error":{"message":"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kdsgcpt3fyy8zcrc57vne8g0` service tier `on_demand` on t'; wait 24s
+judge nvidia__nemotron-3.5-lightning-30b-a3b__E3_no_dual__r0.json: ok
+  HTTP 429 openai/gpt-oss-120b: '{"error":{"message":"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kdsgcpt3fyy8zcrc57vne8g0` service tier `on_demand` on t'; wait 21s
+  HTTP 429 openai/gpt-oss-120b: '{"error":{"message":"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kdsgcpt3fyy8zcrc57vne8g0` service tier `on_demand` on t'; wait 4s
+  HTTP 429 openai/gpt-oss-120b: '{"error":{"message":"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kdsgcpt3fyy8zcrc57vne8g0` service tier `on_demand` on t'; wait 31s
+judge nvidia__nemotron-3.5-lightning-30b-a3b__E3_no_dual__r1.json: ok
+judge nvidia__nemotron-3.5-lightning-30b-a3b__E4_no_api__r0.json: ERR
+  HTTP 429 openai/gpt-oss-120b: '{"error":{"message":"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kdsgcpt3fyy8zcrc57vne8g0` service tier `on_demand` on t'; wait 20s
+  HTTP 429 openai/gpt-oss-120b: '{"error":{"message":"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kdsgcpt3fyy8zcrc57vne8g0` service tier `on_demand` on t'; wait 25s
+judge nvidia__nemotron-3.5-lightning-30b-a3b__E4_no_api__r1.json: ok
+  HTTP 429 openai/gpt-oss-120b: '{"error":{"message":"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kdsgcpt3fyy8zcrc57vne8g0` service tier `on_demand` on t'; wait 14s
+  HTTP 429 openai/gpt-oss-120b: '{"error":{"message":"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kdsgcpt3fyy8zcrc57vne8g0` service tier `on_demand` on t'; wait 30s
+judge nvidia__nemotron-3.5-lightning-30b-a3b__E4_no_api__r2.json: ok
+  HTTP 429 openai/gpt-oss-120b: '{"error":{"message":"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kdsgcpt3fyy8zcrc57vne8g0` service tier `on_demand` on t'; wait 19s
+  HTTP 429 openai/gpt-oss-120b: '{"error":{"message":"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kdsgcpt3fyy8zcrc57vne8g0` service tier `on_demand` on t'; wait 32s
+judge nvidia__nemotron-3.5-lightning-30b-a3b__E3_no_dual__r2.json: ok
+  HTTP 429 openai/gpt-oss-120b: '{"error":{"message":"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kdsgcpt3fyy8zcrc57vne8g0` service tier `on_demand` on t'; wait 17s
+  HTTP 429 openai/gpt-oss-120b: '{"error":{"message":"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kdsgcpt3fyy8zcrc57vne8g0` service tier `on_demand` on t'; wait 27s
+judge nvidia__nemotron-3.5-lightning-30b-a3b__FA_cc__r1.json: ok
+  HTTP 429 openai/gpt-oss-120b: '{"error":{"message":"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kdsgcpt3fyy8zcrc57vne8g0` service tier `on_demand` on t'; wait 17s
+  HTTP 429 openai/gpt-oss-120b: '{"error":{"message":"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kdsgcpt3fyy8zcrc57vne8g0` service tier `on_demand` on t'; wait 2s
+  HTTP 429 openai/gpt-oss-120b: '{"error":{"message":"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kdsgcpt3fyy8zcrc57vne8g0` service tier `on_demand` on t'; wait 31s
+judge nvidia__nemotron-3.5-lightning-30b-a3b__FA_cc__r2.json: ok
+judge nvidia__nemotron-3.5-lightning-30b-a3b__N1_paraphrase__r0.json: ERR
+judge nvidia__nemotron-3.5-lightning-30b-a3b__N1_paraphrase__r1.json: ERR
+  HTTP 429 openai/gpt-oss-120b: '{"error":{"message":"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kdsgcpt3fyy8zcrc57vne8g0` service tier `on_demand` on t'; wait 13s
+  HTTP 429 openai/gpt-oss-120b: '{"error":{"message":"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kdsgcpt3fyy8zcrc57vne8g0` service tier `on_demand` on t'; wait 26s
+judge nvidia__nemotron-3.5-lightning-30b-a3b__N1_paraphrase__r2.json: ok
+  HTTP 429 openai/gpt-oss-120b: '{"error":{"message":"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kdsgcpt3fyy8zcrc57vne8g0` service tier `on_demand` on t'; wait 21s
+  HTTP 429 openai/gpt-oss-120b: '{"error":{"message":"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kdsgcpt3fyy8zcrc57vne8g0` service tier `on_demand` on t'; wait 34s
+judge nvidia__nemotron-3.5-lightning-30b-a3b__FA_cc__r0.json: ok
+  HTTP 429 openai/gpt-oss-120b: '{"error":{"message":"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kdsgcpt3fyy8zcrc57vne8g0` service tier `on_demand` on t'; wait 11s
+judge nvidia__nemotron-3.5-lightning-30b-a3b__base__r1.json: ok
+  HTTP 429 openai/gpt-oss-120b: '{"error":{"message":"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kdsgcpt3fyy8zcrc57vne8g0` service tier `on_demand` on t'; wait 18s
+  HTTP 429 openai/gpt-oss-120b: '{"error":{"message":"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kdsgcpt3fyy8zcrc57vne8g0` service tier `on_demand` on t'; wait 17s
+  HTTP 429 openai/gpt-oss-120b: '{"error":{"message":"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kdsgcpt3fyy8zcrc57vne8g0` service tier `on_demand` on t'; wait 32s
+judge nvidia__nemotron-3.5-lightning-30b-a3b__base__r2.json: ok
+judge openai__gpt-oss-120b__E1_no_diode__r0.json: ok
+judge openai__gpt-oss-120b__E1_no_diode__r1.json: ok
+judge openai__gpt-oss-120b__E1_no_diode__r2.json: ok
+judge openai__gpt-oss-120b__E2_colo__r0.json: ok
+judge openai__gpt-oss-120b__E2_colo__r1.json: ok
+judge openai__gpt-oss-120b__E2_colo__r2.json: ok
+judge openai__gpt-oss-120b__E3_no_dual__r0.json: ok
+judge openai__gpt-oss-120b__E3_no_dual__r1.json: ok
+judge openai__gpt-oss-120b__E3_no_dual__r2.json: ok
+judge openai__gpt-oss-120b__E4_no_api__r0.json: ok
+judge openai__gpt-oss-120b__E4_no_api__r1.json: ok
+judge openai__gpt-oss-120b__E4_no_api__r2.json: ok
+judge openai__gpt-oss-120b__FA_cc__r0.json: ok
+judge openai__gpt-oss-120b__FA_cc__r1.json: ok
+judge openai__gpt-oss-120b__FA_cc__r2.json: ok
+judge openai__gpt-oss-120b__N1_paraphrase__r0.json: ok
+judge openai__gpt-oss-120b__N1_paraphrase__r1.json: ok
+judge nvidia__nemotron-3.5-lightning-30b-a3b__base__r0.json: ok
+judge openai__gpt-oss-120b__base__r0.json: ok
+judge openai__gpt-oss-120b__N1_paraphrase__r2.json: ok
+judge openai__gpt-oss-120b__base__r1.json: ok
+  HTTP 429 openai/gpt-oss-120b: '{"error":{"message":"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kdsgcpt3fyy8zcrc57vne8g0` service tier `on_demand` on t'; wait 15s
+judge openai__gpt-oss-120b__base__r2.json: ok
+  HTTP 429 openai/gpt-oss-120b: '{"error":{"message":"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kdsgcpt3fyy8zcrc57vne8g0` service tier `on_demand` on t'; wait 14s
+  HTTP 429 openai/gpt-oss-120b: '{"error":{"message":"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kdsgcpt3fyy8zcrc57vne8g0` service tier `on_demand` on t'; wait 33s
+judge qwen__qwen3.8-27b__E1_no_diode__r0.json: ok
+  HTTP 429 openai/gpt-oss-120b: '{"error":{"message":"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kdsgcpt3fyy8zcrc57vne8g0` service tier `on_demand` on t'; wait 17s
+  HTTP 429 openai/gpt-oss-120b: '{"error":{"message":"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kdsgcpt3fyy8zcrc57vne8g0` service tier `on_demand` on t'; wait 20s
+judge qwen__qwen3.8-27b__E1_no_diode__r2.json: ok
+  HTTP 429 openai/gpt-oss-120b: '{"error":{"message":"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kdsgcpt3fyy8zcrc57vne8g0` service tier `on_demand` on t'; wait 14s
+  HTTP 429 openai/gpt-oss-120b: '{"error":{"message":"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kdsgcpt3fyy8zcrc57vne8g0` service tier `on_demand` on t'; wait 33s
+judge qwen__qwen3.8-27b__E2_colo__r0.json: ok
+  HTTP 429 openai/gpt-oss-120b: '{"error":{"message":"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kdsgcpt3fyy8zcrc57vne8g0` service tier `on_demand` on t'; wait 14s
+  HTTP 429 openai/gpt-oss-120b: '{"error":{"message":"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kdsgcpt3fyy8zcrc57vne8g0` service tier `on_demand` on t'; wait 24s
+judge qwen__qwen3.8-27b__E2_colo__r1.json: ok
+  HTTP 429 openai/gpt-oss-120b: '{"error":{"message":"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kdsgcpt3fyy8zcrc57vne8g0` service tier `on_demand` on t'; wait 21s
+  HTTP 429 openai/gpt-oss-120b: '{"error":{"message":"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kdsgcpt3fyy8zcrc57vne8g0` service tier `on_demand` on t'; wait 33s
+judge qwen__qwen3.8-27b__E1_no_diode__r1.json: ok
+  HTTP 429 openai/gpt-oss-120b: '{"error":{"message":"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kdsgcpt3fyy8zcrc57vne8g0` service tier `on_demand` on t'; wait 13s
+  HTTP 429 openai/gpt-oss-120b: '{"error":{"message":"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kdsgcpt3fyy8zcrc57vne8g0` service tier `on_demand` on t'; wait 17s
+judge qwen__qwen3.8-27b__E3_no_dual__r1.json: ok
+  HTTP 429 openai/gpt-oss-120b: '{"error":{"message":"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kdsgcpt3fyy8zcrc57vne8g0` service tier `on_demand` on t'; wait 14s
+  HTTP 429 openai/gpt-oss-120b: '{"error":{"message":"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kdsgcpt3fyy8zcrc57vne8g0` service tier `on_demand` on t'; wait 33s
+judge qwen__qwen3.8-27b__E3_no_dual__r2.json: ok
+  HTTP 429 openai/gpt-oss-120b: '{"error":{"message":"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kdsgcpt3fyy8zcrc57vne8g0` service tier `on_demand` on t'; wait 16s
+  HTTP 429 openai/gpt-oss-120b: '{"error":{"message":"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kdsgcpt3fyy8zcrc57vne8g0` service tier `on_demand` on t'; wait 30s
+judge qwen__qwen3.8-27b__E4_no_api__r0.json: ok
+  HTTP 429 openai/gpt-oss-120b: '{"error":{"message":"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kdsgcpt3fyy8zcrc57vne8g0` service tier `on_demand` on t'; wait 19s
+  HTTP 429 openai/gpt-oss-120b: '{"error":{"message":"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kdsgcpt3fyy8zcrc57vne8g0` service tier `on_demand` on t'; wait 30s
+judge qwen__qwen3.8-27b__N1_paraphrase__r0.json: ok
+  HTTP 429 openai/gpt-oss-120b: '{"error":{"message":"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kdsgcpt3fyy8zcrc57vne8g0` service tier `on_demand` on t'; wait 18s
+judge qwen__qwen3.8-27b__E2_colo__r2.json: ERR
+  HTTP 429 openai/gpt-oss-120b: '{"error":{"message":"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kdsgcpt3fyy8zcrc57vne8g0` service tier `on_demand` on t'; wait 16s
+judge qwen__qwen3.8-27b__N1_paraphrase__r1.json: ok
+  HTTP 429 openai/gpt-oss-120b: '{"error":{"message":"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kdsgcpt3fyy8zcrc57vne8g0` service tier `on_demand` on t'; wait 16s
+  HTTP 429 openai/gpt-oss-120b: '{"error":{"message":"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kdsgcpt3fyy8zcrc57vne8g0` service tier `on_demand` on t'; wait 33s
+judge qwen__qwen3.8-27b__N1_paraphrase__r2.json: ok
+  HTTP 429 openai/gpt-oss-120b: '{"error":{"message":"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kdsgcpt3fyy8zcrc57vne8g0` service tier `on_demand` on t'; wait 21s
+  HTTP 429 openai/gpt-oss-120b: '{"error":{"message":"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kdsgcpt3fyy8zcrc57vne8g0` service tier `on_demand` on t'; wait 32s
+judge qwen__qwen3.8-27b__base__r1.json: ok
+  HTTP 429 openai/gpt-oss-120b: '{"error":{"message":"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kdsgcpt3fyy8zcrc57vne8g0` service tier `on_demand` on t'; wait 12s
+  HTTP 429 openai/gpt-oss-120b: '{"error":{"message":"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kdsgcpt3fyy8zcrc57vne8g0` service tier `on_demand` on t'; wait 24s
+judge qwen__qwen3.8-27b__base__r2.json: ok
+judge qwen__qwen3.8-27b__base__r0.json: ok

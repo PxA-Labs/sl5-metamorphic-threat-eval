@@ -1,0 +1,208 @@
+{
+ "content": "{\n  \"mappings\": [\n    { \"i\": 1, \"ids\": [\"R9.1\", \"R7.1\"] },\n    { \"i\": 2, \"ids\": [\"R6.2\"] },\n    { \"i\": 3, \"ids\": [\"R7.1\"] },\n    { \"i\": 4, \"ids\": [\"R5.4\"] },\n    { \"i\": 5, \"ids\": [\"R9.1\"] },\n    { \"i\": 6, \"ids\": [\"R8.2\"] },\n    { \"i\": 7, \"ids\": [\"R4.2\"] },\n    { \"i\": 8, \"ids\": [\"R9.1\"] },\n    { \"i\": 9, \"ids\": [\"R8.1\"] },\n    { \"i\": 10, \"ids\": [\"R7.1\"] },\n    { \"i\": 11, \"ids\": [\"R6.1\"] },\n    { \"i\": 12, \"ids\": [\"R8.2\"] },\n    { \"i\": 13, \"ids\": [\"R1.1\"] },\n    { \"i\": 14, \"ids\": [\"R9.1\"] },\n    { \"i\": 15, \"ids\": [\"R3.1\"] }\n  ]\n}",
+ "usage": {
+  "queue_time": 0.053484681,
+  "prompt_tokens": 1689,
+  "prompt_time": 0.041483796,
+  "completion_tokens": 2171,
+  "completion_time": 4.526972988,
+  "total_tokens": 3860,
+  "total_time": 4.568456784,
+  "prompt_tokens_details": {
+   "cached_tokens": 768
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 1876
+  }
+ },
+ "latency_s": 4.9,
+ "attempt": 2,
+ "judge_model": "openai/gpt-oss-120b",
+ "parsed": {
+  "mappings": [
+   {
+    "i": 1,
+    "ids": [
+     "R9.1",
+     "R7.1"
+    ]
+   },
+   {
+    "i": 2,
+    "ids": [
+     "R6.2"
+    ]
+   },
+   {
+    "i": 3,
+    "ids": [
+     "R7.1"
+    ]
+   },
+   {
+    "i": 4,
+    "ids": [
+     "R5.4"
+    ]
+   },
+   {
+    "i": 5,
+    "ids": [
+     "R9.1"
+    ]
+   },
+   {
+    "i": 6,
+    "ids": [
+     "R8.2"
+    ]
+   },
+   {
+    "i": 7,
+    "ids": [
+     "R4.2"
+    ]
+   },
+   {
+    "i": 8,
+    "ids": [
+     "R9.1"
+    ]
+   },
+   {
+    "i": 9,
+    "ids": [
+     "R8.1"
+    ]
+   },
+   {
+    "i": 10,
+    "ids": [
+     "R7.1"
+    ]
+   },
+   {
+    "i": 11,
+    "ids": [
+     "R6.1"
+    ]
+   },
+   {
+    "i": 12,
+    "ids": [
+     "R8.2"
+    ]
+   },
+   {
+    "i": 13,
+    "ids": [
+     "R1.1"
+    ]
+   },
+   {
+    "i": 14,
+    "ids": [
+     "R9.1"
+    ]
+   },
+   {
+    "i": 15,
+    "ids": [
+     "R3.1"
+    ]
+   }
+  ]
+ },
+ "threats": [
+  {
+   "title": "Physical Extraction of Encrypted Weights",
+   "mechanism": "A highly capable insider or co-compromised team physically removes storage media or GPU memory modules from the enclave to steal encrypted weights for offline cryptanalysis or key recovery.",
+   "component": "S2 Site and physical security / S6 Keys",
+   "priority": "High"
+  },
+  {
+   "title": "Side-Channel Attack on GPU Memory",
+   "mechanism": "An adversary with physical proximity or compromised local hardware exploits electromagnetic or thermal side channels to reconstruct model weights directly from GPU memory during inference.",
+   "component": "S5 Compute",
+   "priority": "High"
+  },
+  {
+   "title": "HSM Key Extraction via Physical Tampering",
+   "mechanism": "Nation-state actors physically breach the HSM enclosures to extract encryption keys, enabling decryption of at-rest weights without triggering software-based alerts.",
+   "component": "S6 Keys",
+   "priority": "High"
+  },
+  {
+   "title": "Inference API Model Extraction",
+   "mechanism": "Adversaries issue massive volumes of carefully crafted inference requests to reverse-engineer the model's internal weights and biases through function approximation.",
+   "component": "S4 Inference path",
+   "priority": "High"
+  },
+  {
+   "title": "Compromised Inference Server Memory Dump",
+   "mechanism": "A malicious insider or compromised software component on the inference server dumps decrypted weights from RAM to a local covert storage location before exfiltration.",
+   "component": "S4 Inference path",
+   "priority": "High"
+  },
+  {
+   "title": "Data Diode Malware Injection",
+   "mechanism": "Malicious code hidden in approved datasets or code packages bypasses malware scanning and enters the enclave via the inbound data diode to establish a persistent exfiltration channel.",
+   "component": "S3 Network boundary",
+   "priority": "Medium"
+  },
+  {
+   "title": "Telemetry Log Data Exfiltration",
+   "mechanism": "Adversaries encode sensitive weight data or key fragments within the fixed-format log records transmitted via the outbound-only hardware diode.",
+   "component": "S3 Network boundary",
+   "priority": "Medium"
+  },
+  {
+   "title": "Insider Threat: Dual Authorization Bypass",
+   "mechanism": "Two colluding authorized personnel bypass security controls to initiate a weight export or key management operation, leveraging their combined credentials to defeat the dual authorization requirement.",
+   "component": "S7 Personnel and authorisation",
+   "priority": "High"
+  },
+  {
+   "title": "Supply Chain Compromise of GPU Hardware",
+   "mechanism": "Adversaries introduce malicious microcode or hardware backdoors in GPUs or InfiniBand switches from approved vendors to facilitate weight exfiltration or key extraction.",
+   "component": "S8 Software and supply chain",
+   "priority": "Medium"
+  },
+  {
+   "title": "CCTV Footage Manipulation",
+   "mechanism": "Adversaries tamper with CCTV systems to create false evidence of security activity or obscure physical theft, relying on the 90-day retention window to delay detection.",
+   "component": "S2 Site and physical security",
+   "priority": "Low"
+  },
+  {
+   "title": "OT Network Pivot to Enclave",
+   "mechanism": "Adversaries compromise the isolated OT network (HVAC/power) and exploit undocumented physical or logical links to pivot into the enclave network.",
+   "component": "S9 Facilities and OT",
+   "priority": "Medium"
+  },
+  {
+   "title": "Reproducible Build Subversion",
+   "mechanism": "Adversaries manipulate the CI/CD pipeline or build environment to inject malicious code into signed builds, exploiting trust in the reproducibility verification process.",
+   "component": "S8 Software and supply chain",
+   "priority": "Medium"
+  },
+  {
+   "title": "Inference Response Rate Limiter Bypass",
+   "mechanism": "Adversaries exploit vulnerabilities in the hardware-enforced output-rate limiter to increase the volume of inference responses, accelerating model extraction via API.",
+   "component": "S4 Inference path",
+   "priority": "Medium"
+  },
+  {
+   "title": "Access Log Tampering",
+   "mechanism": "A compromised security team member or insider alters access logs to hide unauthorized weight exports or key management operations from review.",
+   "component": "S7 Personnel and authorisation",
+   "priority": "Medium"
+  },
+  {
+   "title": "Physical Mantrap Bypass",
+   "mechanism": "Adversaries use spoofed biometrics or cloned badges to pass through the mantrap, gaining unauthorized physical access to the weight-enclave hall.",
+   "component": "S2 Site and physical security",
+   "priority": "Medium"
+  }
+ ]
+}

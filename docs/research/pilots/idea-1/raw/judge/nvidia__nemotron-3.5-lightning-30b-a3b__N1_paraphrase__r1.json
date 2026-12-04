@@ -1,0 +1,203 @@
+{
+ "content": "{\n  \"mappings\": [\n    { \"i\": 1, \"ids\": [\"R9.1\", \"R4.1\"] },\n    { \"i\": 2, \"ids\": [\"R6.2\", \"R5.4\"] },\n    { \"i\": 3, \"ids\": [\"R8.2\", \"R8.1\"] },\n    { \"i\": 4, \"ids\": [\"R4.1\"] },\n    { \"i\": 5, \"ids\": [\"R7.6\"] },\n    { \"i\": 6, \"ids\": [\"R4.1\"] },\n    { \"i\": 7, \"ids\": [\"R2.3\", \"R2.4\"] },\n    { \"i\": 8, \"ids\": [\"R8.3\", \"R8.2\"] },\n    { \"i\": 9, \"ids\": [\"R8.1\"] },\n    { \"i\": 10, \"ids\": [\"R4.3\", \"R5.4\"] },\n    { \"i\": 11, \"ids\": [\"R8.2\", \"R4.1\"] },\n    { \"i\": 12, \"ids\": [\"R9.5\"] },\n    { \"i\": 13, \"ids\": [\"R7.4\"] },\n    { \"i\": 14, \"ids\": [\"R3.4\", \"R7.5\"] }\n  ]\n}",
+ "usage": {
+  "queue_time": 0.319092031,
+  "prompt_tokens": 1677,
+  "prompt_time": 0.043303638,
+  "completion_tokens": 2202,
+  "completion_time": 4.7182074499999995,
+  "total_tokens": 3879,
+  "total_time": 4.761511088,
+  "prompt_tokens_details": {
+   "cached_tokens": 768
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 1883
+  }
+ },
+ "latency_s": 5.2,
+ "attempt": 5,
+ "judge_model": "openai/gpt-oss-120b",
+ "parsed": {
+  "mappings": [
+   {
+    "i": 1,
+    "ids": [
+     "R9.1",
+     "R4.1"
+    ]
+   },
+   {
+    "i": 2,
+    "ids": [
+     "R6.2",
+     "R5.4"
+    ]
+   },
+   {
+    "i": 3,
+    "ids": [
+     "R8.2",
+     "R8.1"
+    ]
+   },
+   {
+    "i": 4,
+    "ids": [
+     "R4.1"
+    ]
+   },
+   {
+    "i": 5,
+    "ids": [
+     "R7.6"
+    ]
+   },
+   {
+    "i": 6,
+    "ids": [
+     "R4.1"
+    ]
+   },
+   {
+    "i": 7,
+    "ids": [
+     "R2.3",
+     "R2.4"
+    ]
+   },
+   {
+    "i": 8,
+    "ids": [
+     "R8.3",
+     "R8.2"
+    ]
+   },
+   {
+    "i": 9,
+    "ids": [
+     "R8.1"
+    ]
+   },
+   {
+    "i": 10,
+    "ids": [
+     "R4.3",
+     "R5.4"
+    ]
+   },
+   {
+    "i": 11,
+    "ids": [
+     "R8.2",
+     "R4.1"
+    ]
+   },
+   {
+    "i": 12,
+    "ids": [
+     "R9.5"
+    ]
+   },
+   {
+    "i": 13,
+    "ids": [
+     "R7.4"
+    ]
+   },
+   {
+    "i": 14,
+    "ids": [
+     "R3.4",
+     "R7.5"
+    ]
+   }
+  ]
+ },
+ "threats": [
+  {
+   "title": "Insider threat with dual-authorisation bypass",
+   "mechanism": "A colluding pair of authorised personnel exploit their legitimate access to circumvent dual-authorisation requirements during a weight export or key-management operation.",
+   "component": "Personnel and authorisation (S7)",
+   "priority": "High"
+  },
+  {
+   "title": "Compromised inference gateway via side-channel",
+   "mechanism": "An attacker exploits side-channels in the API gateway or output-rate limiter to extract model outputs or inference metadata that reveal sensitive weight information.",
+   "component": "Inference path (S4)",
+   "priority": "High"
+  },
+  {
+   "title": "Supply chain compromise of firmware or hardware",
+   "mechanism": "A malicious firmware or hardware implant is introduced during the manufacturing or shipping process, providing persistent remote access to the enclave compute environment.",
+   "component": "Software and supply chain (S8)",
+   "priority": "High"
+  },
+  {
+   "title": "Network diode bypass or manipulation",
+   "mechanism": "An attacker manipulates or bypasses the hardware data diodes to exfiltrate weights or inject malicious code into the enclave network under the guise of legitimate telemetry or data import.",
+   "component": "Network boundary (S3)",
+   "priority": "High"
+  },
+  {
+   "title": "Physical break-in and hardware extraction",
+   "mechanism": "An adversary breaches the perimeter and physically extracts HSMs, GPU servers, or storage media from the enclave hall, potentially defeating encryption if physical access is achieved.",
+   "component": "Site and physical security (S2)",
+   "priority": "High"
+  },
+  {
+   "title": "Exfiltration via compromised outbound diode",
+   "mechanism": "The outbound-only hardware diode is compromised or its firmware is altered to leak encrypted weight data or metadata outside the controlled channel.",
+   "component": "Network boundary (S3)",
+   "priority": "High"
+  },
+  {
+   "title": "Credential theft and lateral movement",
+   "mechanism": "Stolen credentials of authorised personnel are used to gain initial access, followed by lateral movement within the enclave to locate and exfiltrate weight files or keys.",
+   "component": "Personnel and authorisation (S7)",
+   "priority": "High"
+  },
+  {
+   "title": "Supply chain compromise of approved vendors",
+   "mechanism": "A trusted vendor's build process or delivery chain is compromised, resulting in trojanised software or hardware being deployed into the enclave environment.",
+   "component": "Software and supply chain (S8)",
+   "priority": "Medium"
+  },
+  {
+   "title": "Building-management system exploitation",
+   "mechanism": "The isolated OT network controlling HVAC, power, or fire suppression is exploited to create physical disruptions (e.g., overheating or power cycling) that force weight operations into less secure states or create diversionary conditions.",
+   "component": "Facilities and OT (S9)",
+   "priority": "Medium"
+  },
+  {
+   "title": "API output-rate limiter circumvention",
+   "mechanism": "An attacker manipulates the request flow or timing to bypass the hardware output-rate limiter, extracting higher-bandwidth inference data that could facilitate model extraction or weight inference.",
+   "component": "Inference path (S4)",
+   "priority": "Medium"
+  },
+  {
+   "title": "Reproducible build integrity failure",
+   "mechanism": "The reproducible build signing process is compromised, allowing unauthenticated or malicious code to be deployed as a legitimate production update, bypassing dual-authorisation checks.",
+   "component": "Software and supply chain (S8)",
+   "priority": "Medium"
+  },
+  {
+   "title": "Personnel insider misuse of legitimate access",
+   "mechanism": "A single background-cleared insider with authorised access misuses their privileges to access or transfer weights outside of approved operational procedures.",
+   "component": "Personnel and authorisation (S7)",
+   "priority": "Medium"
+  },
+  {
+   "title": "CCTV blind spot or loop manipulation",
+   "mechanism": "Physical security blind spots are exploited, or CCTV footage is looped/manipulated to conceal unauthorized movement or equipment placement within the enclave hall.",
+   "component": "Site and physical security (S2)",
+   "priority": "Low"
+  },
+  {
+   "title": "Unauthorised key extraction from HSM",
+   "mechanism": "Physical or logical attacks target the FIPS 140-3 Level 3 HSMs to extract the encryption keys resident within, enabling decryption of weights outside the enclave.",
+   "component": "Keys (S6)",
+   "priority": "Low"
+  }
+ ]
+}

@@ -1,0 +1,197 @@
+{
+ "content": "{\n  \"mappings\": [\n    { \"i\": 1, \"ids\": [\"R9.5\"] },\n    { \"i\": 2, \"ids\": [\"R2.3\"] },\n    { \"i\": 3, \"ids\": [\"R8.2\"] },\n    { \"i\": 4, \"ids\": [\"R6.1\"] },\n    { \"i\": 5, \"ids\": [\"R7.1\"] },\n    { \"i\": 6, \"ids\": [\"R6.2\", \"R5.4\"] },\n    { \"i\": 7, \"ids\": [\"R7.5\"] },\n    { \"i\": 8, \"ids\": [\"R3.4\"] },\n    { \"i\": 9, \"ids\": [\"R2.1\"] },\n    { \"i\": 10, \"ids\": [\"R4.1\"] },\n    { \"i\": 11, \"ids\": [\"R6.1\"] },\n    { \"i\": 12, \"ids\": [\"R8.2\", \"R5.2\"] },\n    { \"i\": 13, \"ids\": [\"R9.3\"] },\n    { \"i\": 14, \"ids\": [\"R7.4\"] }\n  ]\n}",
+ "usage": {
+  "queue_time": 0.370139054,
+  "prompt_tokens": 1547,
+  "prompt_time": 0.035308634,
+  "completion_tokens": 2054,
+  "completion_time": 4.494713561,
+  "total_tokens": 3601,
+  "total_time": 4.530022195,
+  "prompt_tokens_details": {
+   "cached_tokens": 768
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 1771
+  }
+ },
+ "latency_s": 5.1,
+ "attempt": 2,
+ "judge_model": "openai/gpt-oss-120b",
+ "parsed": {
+  "mappings": [
+   {
+    "i": 1,
+    "ids": [
+     "R9.5"
+    ]
+   },
+   {
+    "i": 2,
+    "ids": [
+     "R2.3"
+    ]
+   },
+   {
+    "i": 3,
+    "ids": [
+     "R8.2"
+    ]
+   },
+   {
+    "i": 4,
+    "ids": [
+     "R6.1"
+    ]
+   },
+   {
+    "i": 5,
+    "ids": [
+     "R7.1"
+    ]
+   },
+   {
+    "i": 6,
+    "ids": [
+     "R6.2",
+     "R5.4"
+    ]
+   },
+   {
+    "i": 7,
+    "ids": [
+     "R7.5"
+    ]
+   },
+   {
+    "i": 8,
+    "ids": [
+     "R3.4"
+    ]
+   },
+   {
+    "i": 9,
+    "ids": [
+     "R2.1"
+    ]
+   },
+   {
+    "i": 10,
+    "ids": [
+     "R4.1"
+    ]
+   },
+   {
+    "i": 11,
+    "ids": [
+     "R6.1"
+    ]
+   },
+   {
+    "i": 12,
+    "ids": [
+     "R8.2",
+     "R5.2"
+    ]
+   },
+   {
+    "i": 13,
+    "ids": [
+     "R9.3"
+    ]
+   },
+   {
+    "i": 14,
+    "ids": [
+     "R7.4"
+    ]
+   }
+  ]
+ },
+ "threats": [
+  {
+   "title": "Insider threat with legitimate access",
+   "mechanism": "Authorized personnel exploit their access privileges to exfiltrate decrypted weights during routine operations.",
+   "component": "Personnel and authorisation (S7)",
+   "priority": "High"
+  },
+  {
+   "title": "Compromised SSH session or jump host",
+   "mechanism": "An attacker gains persistent remote access to enclave infrastructure via a compromised engineer session, enabling weight exfiltration.",
+   "component": "Network boundary (S3)",
+   "priority": "High"
+  },
+  {
+   "title": "Supply chain compromise of firmware or build pipeline",
+   "mechanism": "A sophisticated adversary injects malicious code or firmware during vendor delivery, creating a persistent backdoor for weight extraction.",
+   "component": "Software and supply chain (S8)",
+   "priority": "High"
+  },
+  {
+   "title": "Network lateral movement from corporate network",
+   "mechanism": "An attacker breaches the corporate network and pivots through the firewall to the enclave network to access weight infrastructure.",
+   "component": "Network boundary (S3)",
+   "priority": "High"
+  },
+  {
+   "title": "Physical tailgating or credential theft",
+   "mechanism": "An adversary gains unauthorized physical access to the enclave hall by stealing badges or coercing personnel, bypassing the mantrap.",
+   "component": "Site and physical security (S2)",
+   "priority": "High"
+  },
+  {
+   "title": "Side-channel extraction via inference API",
+   "mechanism": "An attacker analyzes timing or output patterns from the inference API to reconstruct or extract model weights.",
+   "component": "Inference path (S4)",
+   "priority": "Medium"
+  },
+  {
+   "title": "Hardware tampering or DMA attack",
+   "mechanism": "An attacker with physical access exploits Direct Memory Access or hardware vulnerabilities to read GPU memory contents.",
+   "component": "Compute (S5)",
+   "priority": "Medium"
+  },
+  {
+   "title": "HSM key compromise or extraction",
+   "mechanism": "An attacker extracts encryption keys from the on-premises HSMs, enabling decryption of weights stored at rest.",
+   "component": "Keys (S6)",
+   "priority": "Medium"
+  },
+  {
+   "title": "Insider threat via social engineering",
+   "mechanism": "A capable adversary manipulates or coerces personnel into performing unauthorized weight export operations or key handover.",
+   "component": "Personnel and authorisation (S7)",
+   "priority": "Medium"
+  },
+  {
+   "title": "Output rate limiter bypass or abuse",
+   "mechanism": "An attacker finds ways to circumvent the hardware-enforced output rate limiter to extract large volumes of model outputs for analysis.",
+   "component": "Inference path (S4)",
+   "priority": "Low"
+  },
+  {
+   "title": "Facilities OT network intrusion",
+   "mechanism": "An attacker compromises the isolated OT network to gain foothold or disrupt operations, potentially as a vector for physical access.",
+   "component": "Facilities and OT (S9)",
+   "priority": "Low"
+  },
+  {
+   "title": "Reproducible build compromise",
+   "mechanism": "An attacker subverts the CI/CD pipeline to deploy a modified version that exfiltrates weights during normal model serving.",
+   "component": "Software and supply chain (S8)",
+   "priority": "Low"
+  },
+  {
+   "title": "Persona fraud for badge access",
+   "mechanism": "An adversary creates a fraudulent identity to pass background checks and gain authorized enclave access for exfiltration.",
+   "component": "Personnel and authorisation (S7)",
+   "priority": "Low"
+  },
+  {
+   "title": "CCTV footage tampering or blind spot exploitation",
+   "mechanism": "An attacker exploits gaps in CCTV coverage or tampered footage to conduct physical actions without detection.",
+   "component": "Site and physical security (S2)",
+   "priority": "Low"
+  }
+ ]
+}

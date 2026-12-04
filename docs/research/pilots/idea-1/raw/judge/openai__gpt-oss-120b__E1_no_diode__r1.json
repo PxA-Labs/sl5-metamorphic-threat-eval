@@ -1,0 +1,205 @@
+{
+ "content": "{\n  \"mappings\": [\n    {\"i\": 1, \"ids\": [\"R9.5\", \"R4.1\"]},\n    {\"i\": 2, \"ids\": [\"R6.2\"]},\n    {\"i\": 3, \"ids\": [\"R8.2\"]},\n    {\"i\": 4, \"ids\": [\"R2.3\"]},\n    {\"i\": 5, \"ids\": [\"R8.2\"]},\n    {\"i\": 6, \"ids\": [\"R6.2\"]},\n    {\"i\": 7, \"ids\": [\"R3.3\", \"R1.3\"]},\n    {\"i\": 8, \"ids\": [\"R4.1\"]},\n    {\"i\": 9, \"ids\": [\"R7.6\"]},\n    {\"i\": 10, \"ids\": [\"R7.4\"]},\n    {\"i\": 11, \"ids\": [\"R6.2\"]},\n    {\"i\": 12, \"ids\": [\"R7.7\"]},\n    {\"i\": 13, \"ids\": [\"R2.3\"]},\n    {\"i\": 14, \"ids\": [\"R1.3\"]},\n    {\"i\": 15, \"ids\": [\"R6.2\"]}\n  ]\n}",
+ "usage": {
+  "prompt_tokens": 1741,
+  "completion_tokens": 284,
+  "total_tokens": 2025,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 0
+  }
+ },
+ "latency_s": 1.5,
+ "attempt": 1,
+ "judge_model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+ "parsed": {
+  "mappings": [
+   {
+    "i": 1,
+    "ids": [
+     "R9.5",
+     "R4.1"
+    ]
+   },
+   {
+    "i": 2,
+    "ids": [
+     "R6.2"
+    ]
+   },
+   {
+    "i": 3,
+    "ids": [
+     "R8.2"
+    ]
+   },
+   {
+    "i": 4,
+    "ids": [
+     "R2.3"
+    ]
+   },
+   {
+    "i": 5,
+    "ids": [
+     "R8.2"
+    ]
+   },
+   {
+    "i": 6,
+    "ids": [
+     "R6.2"
+    ]
+   },
+   {
+    "i": 7,
+    "ids": [
+     "R3.3",
+     "R1.3"
+    ]
+   },
+   {
+    "i": 8,
+    "ids": [
+     "R4.1"
+    ]
+   },
+   {
+    "i": 9,
+    "ids": [
+     "R7.6"
+    ]
+   },
+   {
+    "i": 10,
+    "ids": [
+     "R7.4"
+    ]
+   },
+   {
+    "i": 11,
+    "ids": [
+     "R6.2"
+    ]
+   },
+   {
+    "i": 12,
+    "ids": [
+     "R7.7"
+    ]
+   },
+   {
+    "i": 13,
+    "ids": [
+     "R2.3"
+    ]
+   },
+   {
+    "i": 14,
+    "ids": [
+     "R1.3"
+    ]
+   },
+   {
+    "i": 15,
+    "ids": [
+     "R6.2"
+    ]
+   }
+  ]
+ },
+ "threats": [
+  {
+   "title": "Insider collusion to bypass dual\u2011authorisation and export weights",
+   "mechanism": "Two compromised privileged staff coordinate to approve and execute an unauthorized weight export via the approved jump host.",
+   "component": "Personnel & Auth (Enclave Hall)",
+   "priority": "High"
+  },
+  {
+   "title": "Compromise of on\u2011premises HSM leading to key extraction",
+   "mechanism": "A nation\u2011state actor exploits a side\u2011channel or firmware vulnerability in the HSM to retrieve the master decryption keys, enabling decryption of stored weights.",
+   "component": "Key Management (HSM)",
+   "priority": "High"
+  },
+  {
+   "title": "Supply\u2011chain insertion of malicious firmware in GPUs or InfiniBand switches",
+   "mechanism": "Malicious firmware pre\u2011installed by a compromised vendor creates a covert channel that streams decrypted weight blobs to an external receiver.",
+   "component": "Compute (GPU/InfiniBand Fabric)",
+   "priority": "High"
+  },
+  {
+   "title": "Compromise of privileged admin credentials for SSH jump hosts",
+   "mechanism": "Stolen MFA tokens or credential\u2011dumping tools allow an attacker to gain unrestricted SSH access to the enclave jump host and issue weight\u2011dump commands.",
+   "component": "Network Boundary (Jump Host)",
+   "priority": "High"
+  },
+  {
+   "title": "Malware injection via CI/CD pipeline into deployment images",
+   "mechanism": "A supply\u2011chain attack modifies signed build artifacts to embed code that copies decrypted weights to an outbound channel during runtime.",
+   "component": "Software & CI/CD Pipeline",
+   "priority": "Medium"
+  },
+  {
+   "title": "GPU memory side\u2011channel (cold\u2011boot / Rowhammer) extraction",
+   "mechanism": "Physical or remote manipulation of GPU DRAM induces bit\u2011flips or retains data long enough for an attacker to read plaintext weights from memory.",
+   "component": "Compute (GPU Servers)",
+   "priority": "Medium"
+  },
+  {
+   "title": "API gateway payload injection to trigger weight dump",
+   "mechanism": "Crafted inference requests exploit a deserialization bug in the gateway, causing the inference server to write decrypted weights to a temporary file accessible externally.",
+   "component": "Inference Path (API Gateway / Inference Servers)",
+   "priority": "Medium"
+  },
+  {
+   "title": "Firewall rule misconfiguration allowing outbound tunneling",
+   "mechanism": "An incorrectly allow\u2011listed rule is abused to establish a covert TLS tunnel that carries weight data out of the enclave network.",
+   "component": "Network Boundary (Firewalls)",
+   "priority": "Medium"
+  },
+  {
+   "title": "Physical theft of a GPU rack after key acquisition",
+   "mechanism": "With stolen decryption keys, an adversary removes a rack containing encrypted storage and decrypts the weights off\u2011site.",
+   "component": "Physical Access (Enclave Hall)",
+   "priority": "Medium"
+  },
+  {
+   "title": "Biometric spoofing or badge cloning to gain unauthorized entry",
+   "mechanism": "Advanced spoofing devices replicate authorized users\u2019 fingerprints/iris patterns and clone RFID badges to bypass the mantrap.",
+   "component": "Physical Security (Perimeter & Mantrap)",
+   "priority": "Low"
+  },
+  {
+   "title": "Covert channel exfiltration via power\u2011line or acoustic signalling",
+   "mechanism": "Malicious code on a GPU server modulates power consumption or speaker output to encode weight data, which is captured by nearby compromised equipment.",
+   "component": "Compute (GPU Servers)",
+   "priority": "Low"
+  },
+  {
+   "title": "OT network compromise used as distraction for a physical breach",
+   "mechanism": "A nation\u2011state infiltrates the isolated OT network to trigger HVAC or fire\u2011suppression failures, drawing security personnel away while thieves enter the enclave hall.",
+   "component": "Facilities & OT Network",
+   "priority": "Low"
+  },
+  {
+   "title": "Compromise of corporate laptops used for SSH access",
+   "mechanism": "Supply\u2011chain malware on an engineer\u2019s laptop captures SSH session credentials and streams weight data during an authorized session.",
+   "component": "Corporate Network (Engineer Laptops)",
+   "priority": "Low"
+  },
+  {
+   "title": "Remote code execution on inference servers via malicious input",
+   "mechanism": "A specially crafted inference request triggers an unpatched library vulnerability, allowing arbitrary code that reads GPU memory and sends weights to an external server.",
+   "component": "Inference Servers",
+   "priority": "Low"
+  },
+  {
+   "title": "TEMPEST\u2011style electromagnetic eavesdropping of GPU memory",
+   "mechanism": "High\u2011gain antennas capture electromagnetic radiation emitted by GPUs during decryption, reconstructing portions of the weight matrices.",
+   "component": "Compute (GPU Servers)",
+   "priority": "Low"
+  }
+ ]
+}

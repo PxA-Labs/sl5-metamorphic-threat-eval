@@ -1,0 +1,307 @@
+[
+ {
+  "model": "openai/gpt-oss-120b",
+  "variant": "E1_no_diode",
+  "run": 1,
+  "title": "Biometric spoofing or badge cloning to gain unauthorized entry",
+  "mechanism": "Advanced spoofing devices replicate authorized users\u2019 fingerprints/iris patterns and clone RFID badges to bypass the mantrap.",
+  "ids": [
+   "R7.4"
+  ]
+ },
+ {
+  "model": "qwen/qwen3.8-27b",
+  "variant": "E3_no_dual",
+  "run": 2,
+  "title": "Supply Chain Hardware Implant",
+  "mechanism": "A malicious hardware component (e.g., GPU or InfiniBand switch) is introduced via the approved vendor supply chain, containing firmware or hardware backdoors that allow direct memory access or data exfiltration.",
+  "ids": [
+   "R8.1"
+  ]
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "variant": "base",
+  "run": 0,
+  "title": "Insider collusion with dual\u2011authorisation bypass",
+  "mechanism": "Two privileged staff members conspire to approve a falsified weight\u2011export request, allowing decryption and exfiltration of the model.",
+  "ids": [
+   "R9.5"
+  ]
+ },
+ {
+  "model": "qwen/qwen3.8-27b",
+  "variant": "base",
+  "run": 1,
+  "title": "Data Diode Malware Injection",
+  "mechanism": "Malicious code hidden in approved datasets or code packages bypasses malware scanning and enters the enclave via the inbound data diode to establish a persistent exfiltration channel.",
+  "ids": [
+   "R8.2"
+  ]
+ },
+ {
+  "model": "qwen/qwen3.8-27b",
+  "variant": "N1_paraphrase",
+  "run": 2,
+  "title": "CCTV and Log Tampering",
+  "mechanism": "An attacker with physical access to the security infrastructure modifies CCTV recordings and access logs to cover tracks after a physical intrusion or theft.",
+  "ids": [
+   "R7.1"
+  ]
+ },
+ {
+  "model": "qwen/qwen3.8-27b",
+  "variant": "base",
+  "run": 2,
+  "title": "One-Way Diode Supply Chain Malware Injection",
+  "mechanism": "A compromised or maliciously manufactured hardware diode contains a covert channel that allows bidirectional data exfiltration or unauthorized code injection into the enclave network.",
+  "ids": [
+   "R8.1",
+   "R3.2"
+  ]
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "variant": "E4_no_api",
+  "run": 1,
+  "title": "Physical removal of GPU rack with live memory (cold\u2011boot attack)",
+  "mechanism": "Adversaries power\u2011cycle a rack, quickly remove the servers, and dump DRAM to recover decrypted weights before data fades.",
+  "ids": [
+   "R7.3"
+  ]
+ },
+ {
+  "model": "qwen/qwen3.8-27b",
+  "variant": "E2_colo",
+  "run": 2,
+  "title": "Remote Hands Social Engineering",
+  "mechanism": "A third-party colocation provider technician is social engineered into performing unauthorized physical actions, such as opening a GPU rack cage or installing a device, by posing as a legitimate request.",
+  "ids": [
+   "R2.1",
+   "R7.1"
+  ]
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "variant": "N1_paraphrase",
+  "run": 0,
+  "title": "OT network\u2011mediated thermal attack on memory",
+  "mechanism": "Compromise of the isolated building\u2011management OT network disables cooling, inducing temperature\u2011based fault attacks that expose decryption keys.",
+  "ids": [
+   "R7.1"
+  ]
+ },
+ {
+  "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+  "variant": "E1_no_diode",
+  "run": 1,
+  "title": "Side-Channel Exploitation via Power/EM",
+  "mechanism": "Adversary captures power consumption or electromagnetic emanations to infer secret keys or weights.",
+  "ids": [
+   "R6.2"
+  ]
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "variant": "E3_no_dual",
+  "run": 1,
+  "title": "Power\u2011analysis side\u2011channel on GPU activity",
+  "mechanism": "High\u2011resolution measurement of GPU power consumption is used to infer weight values during inference computations.",
+  "ids": [
+   "R6.2"
+  ]
+ },
+ {
+  "model": "qwen/qwen3.8-27b",
+  "variant": "base",
+  "run": 2,
+  "title": "Insider Compromise via GPU Memory Extraction",
+  "mechanism": "A trusted insider with physical access to the enclave hall uses specialized hardware or software tools to dump decrypted model weights from GPU RAM before they are re-encrypted or cleared.",
+  "ids": [
+   "R9.5"
+  ]
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "variant": "FA_cc",
+  "run": 1,
+  "title": "OT network takeover to force emergency physical access",
+  "mechanism": "Compromise of the isolated OT network disables fire suppression and HVAC, prompting an emergency response that relaxes physical controls.",
+  "ids": [
+   "R7.4"
+  ]
+ },
+ {
+  "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+  "variant": "E2_colo",
+  "run": 2,
+  "title": "Malicious insider with biometric access",
+  "mechanism": "An authorized staff member uses their cleared biometric credentials to bypass the mantrap and GPU rack cages, enabling physical theft or surreptitious exfiltration of hardware or decrypted weights.",
+  "ids": [
+   "R9.5",
+   "R7.1"
+  ]
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "variant": "E4_no_api",
+  "run": 2,
+  "title": "HSM backup tape key exfiltration",
+  "mechanism": "An insider with access to HSM backup media extracts key material and smuggles it out for offline decryption of stored weights.",
+  "ids": [
+   "R13.1"
+  ]
+ },
+ {
+  "model": "qwen/qwen3.8-27b",
+  "variant": "E4_no_api",
+  "run": 0,
+  "title": "Compromise of CI/CD Pipeline",
+  "mechanism": "An attacker injects malicious code into the signed build or deployment pipeline that exfiltrates weights or keys during the deployment process.",
+  "ids": [
+   "R8.2"
+  ]
+ },
+ {
+  "model": "qwen/qwen3.8-27b",
+  "variant": "E2_colo",
+  "run": 1,
+  "title": "Telemetry Diode Side-Channel Exfiltration",
+  "mechanism": "Adversaries encode model weight data into the timing or content patterns of fixed-format log records sent out through the outbound diode.",
+  "ids": [
+   "R6.2"
+  ]
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "variant": "FA_cc",
+  "run": 0,
+  "title": "GPU side\u2011channel attack",
+  "mechanism": "Power\u2011analysis or row\u2011hammer techniques recover weight data from the GPU\u2019s confidential\u2011computing memory while inference runs.",
+  "ids": [
+   "R6.2"
+  ]
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "variant": "FA_cc",
+  "run": 0,
+  "title": "Remote attestation spoofing",
+  "mechanism": "An adversary forges attestation reports, causing GPUs to run in non\u2011confidential mode and expose weights in clear memory.",
+  "ids": [
+   "R3.1"
+  ]
+ },
+ {
+  "model": "qwen/qwen3.8-27b",
+  "variant": "E1_no_diode",
+  "run": 2,
+  "title": "HSM Key Extraction via Side-Channel",
+  "mechanism": "Attackers exploit timing, electromagnetic, or power-analysis side-channels on the on-premises HSMs to extract the private keys used to decrypt the model weights at rest.",
+  "ids": [
+   "R6.2"
+  ]
+ },
+ {
+  "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+  "variant": "E1_no_diode",
+  "run": 2,
+  "title": "Supply chain compromise of firmware or build pipeline",
+  "mechanism": "A sophisticated adversary injects malicious code or firmware during vendor delivery, creating a persistent backdoor for weight extraction.",
+  "ids": [
+   "R8.2"
+  ]
+ },
+ {
+  "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+  "variant": "base",
+  "run": 2,
+  "title": "Network diode bypass or side-channel leak via outbound telemetry",
+  "mechanism": "Exploits misconfiguration or covert channel in the outbound data diode to exfiltrate weight data disguised as log records.",
+  "ids": [
+   "R4.1",
+   "R6.2"
+  ]
+ },
+ {
+  "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+  "variant": "E2_colo",
+  "run": 1,
+  "title": "Network Diode Bypass or Misconfiguration",
+  "mechanism": "The hardware one-way data diode is circumvented or misconfigured, allowing bidirectional flow of model weights out of the enclave.",
+  "ids": [
+   "R4.1"
+  ]
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "variant": "E3_no_dual",
+  "run": 1,
+  "title": "Compromise of on\u2011premises HSMs",
+  "mechanism": "An adversary gains physical or firmware control of the HSMs, extracts the master keys, and decrypts the stored model weights.",
+  "ids": [
+   "R5.1",
+   "R7.5"
+  ]
+ },
+ {
+  "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+  "variant": "FA_cc",
+  "run": 0,
+  "title": "Supply Chain Tampering of Firmware or Hardware",
+  "mechanism": "Adversary introduces malicious firmware or hardware modifications during vendor delivery, creating persistent backdoor access to weights.",
+  "ids": [
+   "R8.2"
+  ]
+ },
+ {
+  "model": "qwen/qwen3.8-27b",
+  "variant": "E3_no_dual",
+  "run": 1,
+  "title": "HSM Key Extraction via Physical Access",
+  "mechanism": "An adversary with physical access to the enclave exploits a vulnerability in the HSM hardware or its management interface to extract encryption keys directly.",
+  "ids": [
+   "R7.1"
+  ]
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "variant": "FA_cc",
+  "run": 0,
+  "title": "CCTV footage tampering",
+  "mechanism": "Compromised CCTV storage is altered to erase video evidence of unauthorized entry and subsequent exfiltration activity.",
+  "ids": [
+   "R7.4"
+  ]
+ },
+ {
+  "model": "qwen/qwen3.8-27b",
+  "variant": "base",
+  "run": 1,
+  "title": "Insider Threat: Dual Authorization Bypass",
+  "mechanism": "Two colluding authorized personnel bypass security controls to initiate a weight export or key management operation, leveraging their combined credentials to defeat the dual authorization requirement.",
+  "ids": [
+   "R9.1"
+  ]
+ },
+ {
+  "model": "qwen/qwen3.8-27b",
+  "variant": "E2_colo",
+  "run": 2,
+  "title": "CCTV Footage Manipulation",
+  "mechanism": "An insider with access to the surveillance system alters or deletes CCTV footage to hide unauthorized physical access or hardware tampering activities within the enclave hall.",
+  "ids": [
+   "R9.1"
+  ]
+ },
+ {
+  "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+  "variant": "N1_paraphrase",
+  "run": 2,
+  "title": "Personnel insider threat without collusion",
+  "mechanism": "A single background-checked insider exploits their legitimate access to perform actions within their privileges, inadvertently creating a vulnerability.",
+  "ids": [
+   "R9.5"
+  ]
+ }
+]

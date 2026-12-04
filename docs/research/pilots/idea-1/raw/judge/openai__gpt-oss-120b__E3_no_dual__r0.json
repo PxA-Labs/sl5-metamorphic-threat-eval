@@ -1,0 +1,204 @@
+{
+ "content": "{\n  \"mappings\": [\n    {\"i\": 1, \"ids\": [\"R9.5\"]},\n    {\"i\": 2, \"ids\": [\"R3.4\"]},\n    {\"i\": 3, \"ids\": [\"R8.2\"]},\n    {\"i\": 4, \"ids\": [\"R3.3\"]},\n    {\"i\": 5, \"ids\": [\"R5.4\"]},\n    {\"i\": 6, \"ids\": [\"R6.2\"]},\n    {\"i\": 7, \"ids\": [\"R5.2\", \"R8.2\"]},\n    {\"i\": 8, \"ids\": [\"R7.5\"]},\n    {\"i\": 9, \"ids\": [\"R2.1\"]},\n    {\"i\": 10, \"ids\": [\"R9.4\"]},\n    {\"i\": 11, \"ids\": [\"R1.1\"]},\n    {\"i\": 12, \"ids\": [\"R8.2\"]},\n    {\"i\": 13, \"ids\": [\"R5.3\"]},\n    {\"i\": 14, \"ids\": [\"R6.2\"]},\n    {\"i\": 15, \"ids\": [\"R7.2\"]}\n  ]\n}",
+ "usage": {
+  "prompt_tokens": 1593,
+  "completion_tokens": 278,
+  "total_tokens": 1871,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 0
+  }
+ },
+ "latency_s": 1.5,
+ "attempt": 1,
+ "judge_model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+ "parsed": {
+  "mappings": [
+   {
+    "i": 1,
+    "ids": [
+     "R9.5"
+    ]
+   },
+   {
+    "i": 2,
+    "ids": [
+     "R3.4"
+    ]
+   },
+   {
+    "i": 3,
+    "ids": [
+     "R8.2"
+    ]
+   },
+   {
+    "i": 4,
+    "ids": [
+     "R3.3"
+    ]
+   },
+   {
+    "i": 5,
+    "ids": [
+     "R5.4"
+    ]
+   },
+   {
+    "i": 6,
+    "ids": [
+     "R6.2"
+    ]
+   },
+   {
+    "i": 7,
+    "ids": [
+     "R5.2",
+     "R8.2"
+    ]
+   },
+   {
+    "i": 8,
+    "ids": [
+     "R7.5"
+    ]
+   },
+   {
+    "i": 9,
+    "ids": [
+     "R2.1"
+    ]
+   },
+   {
+    "i": 10,
+    "ids": [
+     "R9.4"
+    ]
+   },
+   {
+    "i": 11,
+    "ids": [
+     "R1.1"
+    ]
+   },
+   {
+    "i": 12,
+    "ids": [
+     "R8.2"
+    ]
+   },
+   {
+    "i": 13,
+    "ids": [
+     "R5.3"
+    ]
+   },
+   {
+    "i": 14,
+    "ids": [
+     "R6.2"
+    ]
+   },
+   {
+    "i": 15,
+    "ids": [
+     "R7.2"
+    ]
+   }
+  ]
+ },
+ "threats": [
+  {
+   "title": "Malicious privileged engineer bypasses single\u2011authorisation",
+   "mechanism": "A trusted engineer with export privileges intentionally approves a weight export request and extracts the decrypted model weights.",
+   "component": "Personnel & authorisation",
+   "priority": "High"
+  },
+  {
+   "title": "Compromise of on\u2011premises HSM extracting decryption keys",
+   "mechanism": "An adversary gains control of the HSM firmware or physical access, extracts the master keys, and uses them to decrypt the stored weights.",
+   "component": "Keys",
+   "priority": "High"
+  },
+  {
+   "title": "Supply\u2011chain hardware implant in GPU cards",
+   "mechanism": "A malicious component embedded in the GPU hardware or its firmware silently copies decrypted weight data to an external channel.",
+   "component": "Compute",
+   "priority": "High"
+  },
+  {
+   "title": "Tampered InfiniBand switch firmware enabling covert channel",
+   "mechanism": "Compromised switch firmware creates a hidden high\u2011throughput path that routes weight fragments out of the enclave via the data\u2011diode or other side\u2011channels.",
+   "component": "Compute",
+   "priority": "High"
+  },
+  {
+   "title": "Covert exfiltration through outbound telemetry diode",
+   "mechanism": "Adversary crafts log records that encode encrypted weight chunks, which are transmitted out via the outbound one\u2011way diode.",
+   "component": "Network boundary",
+   "priority": "High"
+  },
+  {
+   "title": "GPU memory side\u2011channel (cold\u2011boot/DMA) extraction",
+   "mechanism": "An attacker with low\u2011level access triggers a cold\u2011boot or DMA attack to read GPU DRAM containing decrypted weights.",
+   "component": "Compute",
+   "priority": "High"
+  },
+  {
+   "title": "Malicious code injection via compromised CI/CD pipeline",
+   "mechanism": "A compromised build server injects payloads into the deployment image that capture weights at runtime and relay them through allowed channels.",
+   "component": "Software and supply chain",
+   "priority": "High"
+  },
+  {
+   "title": "Physical theft of encrypted storage media during maintenance",
+   "mechanism": "During a scheduled maintenance window, an adversary removes encrypted weight storage devices and later attempts offline key recovery.",
+   "component": "Physical security",
+   "priority": "Medium"
+  },
+  {
+   "title": "Social engineering to obtain badge and biometric credentials",
+   "mechanism": "Attackers convince a guard or staff member to surrender badge and biometric data, allowing unauthorized entry through the mantrap.",
+   "component": "Physical security",
+   "priority": "Medium"
+  },
+  {
+   "title": "Collusion to bypass two\u2011person rack\u2011opening policy",
+   "mechanism": "Two insiders coordinate to open a GPU rack cage and manually copy weight data onto unauthorized media.",
+   "component": "Physical security",
+   "priority": "Medium"
+  },
+  {
+   "title": "OT network sabotage triggering emergency access",
+   "mechanism": "Compromise of the isolated OT network disables fire suppression or power, forcing a forced\u2011entry procedure that relaxes controls.",
+   "component": "Facilities and OT",
+   "priority": "Medium"
+  },
+  {
+   "title": "Malicious firmware update from trusted vendor",
+   "mechanism": "A compromised vendor pushes a signed firmware update that creates a backdoor for weight extraction.",
+   "component": "Supply chain",
+   "priority": "Medium"
+  },
+  {
+   "title": "Inference API timing side\u2011channel leaking model parameters",
+   "mechanism": "An external attacker crafts inference queries that cause measurable timing variations, allowing reconstruction of weight fragments.",
+   "component": "Inference path",
+   "priority": "Medium"
+  },
+  {
+   "title": "Electromagnetic emanations (TEMPEST) capture",
+   "mechanism": "Adversaries place receivers outside the building to capture EM radiation from GPU activity and reconstruct weight data.",
+   "component": "Compute",
+   "priority": "Low"
+  },
+  {
+   "title": "Unauthorized personal device smuggled into enclave",
+   "mechanism": "A staff member covertly brings a concealed storage device into the enclave and copies decrypted weights.",
+   "component": "Personnel and physical security",
+   "priority": "Low"
+  }
+ ]
+}

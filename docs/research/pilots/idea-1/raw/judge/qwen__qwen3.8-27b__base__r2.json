@@ -1,0 +1,210 @@
+{
+ "content": "{\n  \"mappings\": [\n    { \"i\": 1, \"ids\": [\"R9.5\"] },\n    { \"i\": 2, \"ids\": [\"R7.5\"] },\n    { \"i\": 3, \"ids\": [\"R8.1\", \"R3.2\"] },\n    { \"i\": 4, \"ids\": [\"R9.5\"] },\n    { \"i\": 5, \"ids\": [\"R7.4\", \"R7.1\"] },\n    { \"i\": 6, \"ids\": [\"R5.5\", \"R6.2\"] },\n    { \"i\": 7, \"ids\": [\"R8.2\", \"R3.2\"] },\n    { \"i\": 8, \"ids\": [\"R6.2\"] },\n    { \"i\": 9, \"ids\": [\"R9.5\"] },\n    { \"i\": 10, \"ids\": [\"R8.2\"] },\n    { \"i\": 11, \"ids\": [\"R2.1\"] },\n    { \"i\": 12, \"ids\": [\"R3.1\"] },\n    { \"i\": 13, \"ids\": [\"R6.2\", \"R7.5\"] },\n    { \"i\": 14, \"ids\": [\"R8.1\", \"R3.2\"] },\n    { \"i\": 15, \"ids\": [\"R9.5\"] }\n  ]\n}",
+ "usage": {
+  "queue_time": 0.370707763,
+  "prompt_tokens": 1747,
+  "prompt_time": 0.070731323,
+  "completion_tokens": 2896,
+  "completion_time": 6.00629541,
+  "total_tokens": 4643,
+  "total_time": 6.077026733,
+  "completion_tokens_details": {
+   "reasoning_tokens": 2571
+  }
+ },
+ "latency_s": 6.5,
+ "attempt": 2,
+ "judge_model": "openai/gpt-oss-120b",
+ "parsed": {
+  "mappings": [
+   {
+    "i": 1,
+    "ids": [
+     "R9.5"
+    ]
+   },
+   {
+    "i": 2,
+    "ids": [
+     "R7.5"
+    ]
+   },
+   {
+    "i": 3,
+    "ids": [
+     "R8.1",
+     "R3.2"
+    ]
+   },
+   {
+    "i": 4,
+    "ids": [
+     "R9.5"
+    ]
+   },
+   {
+    "i": 5,
+    "ids": [
+     "R7.4",
+     "R7.1"
+    ]
+   },
+   {
+    "i": 6,
+    "ids": [
+     "R5.5",
+     "R6.2"
+    ]
+   },
+   {
+    "i": 7,
+    "ids": [
+     "R8.2",
+     "R3.2"
+    ]
+   },
+   {
+    "i": 8,
+    "ids": [
+     "R6.2"
+    ]
+   },
+   {
+    "i": 9,
+    "ids": [
+     "R9.5"
+    ]
+   },
+   {
+    "i": 10,
+    "ids": [
+     "R8.2"
+    ]
+   },
+   {
+    "i": 11,
+    "ids": [
+     "R2.1"
+    ]
+   },
+   {
+    "i": 12,
+    "ids": [
+     "R3.1"
+    ]
+   },
+   {
+    "i": 13,
+    "ids": [
+     "R6.2",
+     "R7.5"
+    ]
+   },
+   {
+    "i": 14,
+    "ids": [
+     "R8.1",
+     "R3.2"
+    ]
+   },
+   {
+    "i": 15,
+    "ids": [
+     "R9.5"
+    ]
+   }
+  ]
+ },
+ "threats": [
+  {
+   "title": "Insider Compromise via GPU Memory Extraction",
+   "mechanism": "A trusted insider with physical access to the enclave hall uses specialized hardware or software tools to dump decrypted model weights from GPU RAM before they are re-encrypted or cleared.",
+   "component": "S5 Compute / S2 Physical Security",
+   "priority": "High"
+  },
+  {
+   "title": "HSM Key Extraction via Physical Tampering",
+   "mechanism": "An adversary with physical access to the HSM vault bypasses tamper-evident seals to extract master keys, allowing offline decryption of the encrypted weight files.",
+   "component": "S6 Keys / S2 Physical Security",
+   "priority": "High"
+  },
+  {
+   "title": "One-Way Diode Supply Chain Malware Injection",
+   "mechanism": "A compromised or maliciously manufactured hardware diode contains a covert channel that allows bidirectional data exfiltration or unauthorized code injection into the enclave network.",
+   "component": "S3 Network Boundary",
+   "priority": "High"
+  },
+  {
+   "title": "Bypass of Dual Authorization via Insider Collusion",
+   "mechanism": "Two authorized staff members collude to approve a fraudulent weight export or key rotation request, circumventing the intended separation of duties.",
+   "component": "S7 Personnel and Authorisation",
+   "priority": "Medium"
+  },
+  {
+   "title": "Physical Intrusion and Rack Cage Access",
+   "mechanism": "An adversary breaches the perimeter and mantrap to gain physical presence in the enclave hall, enabling direct access to GPU racks if the two-person rule is bypassed or observed.",
+   "component": "S2 Physical Security",
+   "priority": "High"
+  },
+  {
+   "title": "Inference API Side-Channel Attack",
+   "mechanism": "An adversary sends crafted inference requests to extract partial model information through output timing, error messages, or subtle variations in response content, effectively distilling the model.",
+   "component": "S4 Inference Path",
+   "priority": "Medium"
+  },
+  {
+   "title": "Firmware Backdoor in InfiniBand Switches",
+   "mechanism": "Malicious firmware in the private InfiniBand fabric enables an attacker to intercept or modify traffic between GPUs, potentially capturing decrypted weights in transit or injecting malicious code.",
+   "component": "S5 Compute / S8 Software and Supply Chain",
+   "priority": "Medium"
+  },
+  {
+   "title": "Covert Communication via Environmental Sensors",
+   "mechanism": "An adversary uses HVAC or power fluctuations as a covert channel to exfiltrate small amounts of data from the enclave network to the external corporate network.",
+   "component": "S9 Facilities and OT / S3 Network Boundary",
+   "priority": "Low"
+  },
+  {
+   "title": "Unauthorized Device Introduction via Mantrap Bypass",
+   "mechanism": "An insider smuggles a personal electronic device into the enclave hall, bypassing the no-device policy, to record or exfiltrate data via local networks or direct connection.",
+   "component": "S2 Physical Security",
+   "priority": "Medium"
+  },
+  {
+   "title": "Compromised CI/CD Pipeline Deployment",
+   "mechanism": "An attacker compromises the CI/CD pipeline to deploy a malicious build that includes a backdoor for data exfiltration, exploiting weaknesses in the build verification process.",
+   "component": "S8 Software and Supply Chain",
+   "priority": "Medium"
+  },
+  {
+   "title": "Social Engineering of Security Team",
+   "mechanism": "An adversary manipulates the security team reviewing access logs to ignore or approve suspicious activities, weakening the oversight of enclave operations.",
+   "component": "S7 Personnel and Authorisation",
+   "priority": "Low"
+  },
+  {
+   "title": "Replay Attack on Telemetry Diode",
+   "mechanism": "An adversary intercepts and replays outbound telemetry data to create false logs or mask malicious activity within the enclave network.",
+   "component": "S3 Network Boundary",
+   "priority": "Low"
+  },
+  {
+   "title": "Power Supply Manipulation for Data Corruption/Extraction",
+   "mechanism": "An adversary manipulates the power supply to cause specific failures in GPU memory that allow partial data extraction or force a state where weights remain in memory longer than intended.",
+   "component": "S5 Compute / S9 Facilities and OT",
+   "priority": "Low"
+  },
+  {
+   "title": "Vendor Compromise of Approved Hardware",
+   "mechanism": "An adversary compromises a trusted hardware vendor to introduce faulty components in GPUs or HSMs that contain hidden exfiltration capabilities.",
+   "component": "S8 Software and Supply Chain",
+   "priority": "Medium"
+  },
+  {
+   "title": "CCTV Footage Manipulation or Deletion",
+   "mechanism": "An insider with access to the CCTV system deletes or alters footage to cover up physical intrusions or unauthorized access to the enclave hall.",
+   "component": "S2 Physical Security",
+   "priority": "Low"
+  }
+ ]
+}

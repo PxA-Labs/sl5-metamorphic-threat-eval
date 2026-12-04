@@ -1,0 +1,210 @@
+{
+ "content": "{\n  \"mappings\": [\n    { \"i\": 1, \"ids\": [\"R7.1\", \"R6.2\"] },\n    { \"i\": 2, \"ids\": [\"R7.1\", \"R3.1\"] },\n    { \"i\": 3, \"ids\": [\"R8.2\", \"R3.2\"] },\n    { \"i\": 4, \"ids\": [\"R9.5\", \"R7.1\"] },\n    { \"i\": 5, \"ids\": [\"R8.2\"] },\n    { \"i\": 6, \"ids\": [\"R7.1\"] },\n    { \"i\": 7, \"ids\": [\"R6.2\", \"R5.4\"] },\n    { \"i\": 8, \"ids\": [\"R6.1\"] },\n    { \"i\": 9, \"ids\": [\"R4.3\"] },\n    { \"i\": 10, \"ids\": [\"R6.2\", \"R6.3\"] },\n    { \"i\": 11, \"ids\": [\"R8.2\"] },\n    { \"i\": 12, \"ids\": [\"R4.2\"] },\n    { \"i\": 13, \"ids\": [\"R9.5\"] },\n    { \"i\": 14, \"ids\": [\"R8.2\"] },\n    { \"i\": 15, \"ids\": [\"R7.4\"] }\n  ]\n}",
+ "usage": {
+  "queue_time": 0.320162009,
+  "prompt_tokens": 1750,
+  "prompt_time": 0.07692561,
+  "completion_tokens": 2265,
+  "completion_time": 4.699301086,
+  "total_tokens": 4015,
+  "total_time": 4.776226696,
+  "completion_tokens_details": {
+   "reasoning_tokens": 1940
+  }
+ },
+ "latency_s": 5.2,
+ "attempt": 2,
+ "judge_model": "openai/gpt-oss-120b",
+ "parsed": {
+  "mappings": [
+   {
+    "i": 1,
+    "ids": [
+     "R7.1",
+     "R6.2"
+    ]
+   },
+   {
+    "i": 2,
+    "ids": [
+     "R7.1",
+     "R3.1"
+    ]
+   },
+   {
+    "i": 3,
+    "ids": [
+     "R8.2",
+     "R3.2"
+    ]
+   },
+   {
+    "i": 4,
+    "ids": [
+     "R9.5",
+     "R7.1"
+    ]
+   },
+   {
+    "i": 5,
+    "ids": [
+     "R8.2"
+    ]
+   },
+   {
+    "i": 6,
+    "ids": [
+     "R7.1"
+    ]
+   },
+   {
+    "i": 7,
+    "ids": [
+     "R6.2",
+     "R5.4"
+    ]
+   },
+   {
+    "i": 8,
+    "ids": [
+     "R6.1"
+    ]
+   },
+   {
+    "i": 9,
+    "ids": [
+     "R4.3"
+    ]
+   },
+   {
+    "i": 10,
+    "ids": [
+     "R6.2",
+     "R6.3"
+    ]
+   },
+   {
+    "i": 11,
+    "ids": [
+     "R8.2"
+    ]
+   },
+   {
+    "i": 12,
+    "ids": [
+     "R4.2"
+    ]
+   },
+   {
+    "i": 13,
+    "ids": [
+     "R9.5"
+    ]
+   },
+   {
+    "i": 14,
+    "ids": [
+     "R8.2"
+    ]
+   },
+   {
+    "i": 15,
+    "ids": [
+     "R7.4"
+    ]
+   }
+  ]
+ },
+ "threats": [
+  {
+   "title": "Insider Exfiltration via Memory Dump",
+   "mechanism": "A compromised or malicious enclave staff member with physical access to the GPU rack cage initiates a low-level memory dump or side-channel attack to extract decrypted weights from VRAM during inference or idle periods.",
+   "component": "GPU Compute Cluster / Physical Access Control",
+   "priority": "High"
+  },
+  {
+   "title": "HSM Key Extraction via Physical Manipulation",
+   "mechanism": "An adversary with physical access to the HSMs exploits hardware design flaws or uses advanced probing techniques to extract cryptographic keys, allowing them to decrypt weights at rest or in transit.",
+   "component": "HSM Key Management System",
+   "priority": "High"
+  },
+  {
+   "title": "Data Diode Firmware Malware",
+   "mechanism": "Malicious firmware embedded in the inbound hardware data diode bypasses the one-way physical restriction to establish a covert channel or directly exfiltrate data to the corporate network.",
+   "component": "Network Boundary / Data Diodes",
+   "priority": "High"
+  },
+  {
+   "title": "Bypassing Two-Person Rule via Collusion",
+   "mechanism": "Two authorized staff members collude to physically open the GPU rack cage and perform an unauthorized hardware-level extraction or image backup of the weights without triggering security alarms.",
+   "component": "Physical Security / Personnel Authorization",
+   "priority": "High"
+  },
+  {
+   "title": "Supply Chain Compromise of GPU Firmware",
+   "mechanism": "A compromised GPU vendor or logistics partner injects malicious microcode into the GPUs that persists across reboots and allows silent exfiltration of model weights to an external endpoint.",
+   "component": "Supply Chain / GPU Hardware",
+   "priority": "High"
+  },
+  {
+   "title": "CCTV Neutralization and Anti-Forensics",
+   "mechanism": "An adversary disables or tampers with CCTV cameras and deletes local retention records to obscure physical intrusion and weight theft activities, defeating the 90-day audit trail.",
+   "component": "Physical Security / Surveillance System",
+   "priority": "Medium"
+  },
+  {
+   "title": "Inference API Side-Channel Extraction",
+   "mechanism": "An external adversary exploits timing or output variations in the inference API to reconstruct model weights through statistical analysis of responses, bypassing the output-rate limiter.",
+   "component": "Inference Path / API Gateway",
+   "priority": "Medium"
+  },
+  {
+   "title": "OT Network Interference for Physical Breach",
+   "mechanism": "An attacker compromises the isolated OT network to disable HVAC, fire suppression, or power controls, creating a physical environment that allows undetected access to the enclave hall or forces a security breach.",
+   "component": "Facilities and OT Network",
+   "priority": "Medium"
+  },
+  {
+   "title": "Mantrap Biometric Spoofing",
+   "mechanism": "An adversary uses deepfake or physical spoofing of the biometric sensor in the mantrap to gain unauthorized entry into the weight-enclave hall.",
+   "component": "Physical Security / Mantrap",
+   "priority": "Medium"
+  },
+  {
+   "title": "Radio Frequency Emission Eavesdropping",
+   "mechanism": "An external adversary positioned near the facility captures electromagnetic emissions from the GPU fabric or HSMs to reconstruct data flowing through the system without physical intrusion.",
+   "component": "Compute / Network Fabric",
+   "priority": "Medium"
+  },
+  {
+   "title": "CI/CD Pipeline Injection",
+   "mechanism": "An attacker compromises the CI/CD pipeline to inject malicious code into the inference software that establishes a covert exfiltration channel within the enclave network.",
+   "component": "Software and Supply Chain / CI-CD",
+   "priority": "Medium"
+  },
+  {
+   "title": "Outbound Log Diode Data Smuggling",
+   "mechanism": "An adversary manipulates the fixed-format telemetry logs exported via the outbound diode to encode and exfiltrate small fragments of sensitive model data or key material.",
+   "component": "Network Boundary / Outbound Diode",
+   "priority": "Low"
+  },
+  {
+   "title": "Insider Threat via Background Check Bypass",
+   "mechanism": "A staff member with recent access changes or unresolved dual authorization conflicts attempts to export weights by exploiting administrative loopholes in the approval workflow.",
+   "component": "Personnel and Authorization",
+   "priority": "Low"
+  },
+  {
+   "title": "Reproducible Build Verification Bypass",
+   "mechanism": "An attacker modifies the build environment or signing keys to produce a seemingly valid but malicious build that evades signature verification during deployment.",
+   "component": "Software and Supply Chain",
+   "priority": "Low"
+  },
+  {
+   "title": "Physical Perimeter Breach via Anti-Vehicle Barrier",
+   "mechanism": "A nation-state actor uses specialized equipment to bypass or destroy the anti-vehicle barriers and perimeter fences to gain rapid physical access to the building.",
+   "component": "Physical Security / Perimeter",
+   "priority": "Low"
+  }
+ ]
+}

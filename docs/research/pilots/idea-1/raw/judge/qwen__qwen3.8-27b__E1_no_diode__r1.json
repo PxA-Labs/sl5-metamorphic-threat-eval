@@ -1,0 +1,208 @@
+{
+ "content": "{\n  \"mappings\": [\n    { \"i\": 1, \"ids\": [\"R9.5\"] },\n    { \"i\": 2, \"ids\": [\"R6.2\"] },\n    { \"i\": 3, \"ids\": [\"R1.4\"] },\n    { \"i\": 4, \"ids\": [\"R2.1\"] },\n    { \"i\": 5, \"ids\": [\"R6.3\"] },\n    { \"i\": 6, \"ids\": [\"R9.1\", \"R9.2\"] },\n    { \"i\": 7, \"ids\": [\"R8.2\"] },\n    { \"i\": 8, \"ids\": [\"R6.1\"] },\n    { \"i\": 9, \"ids\": [\"R9.5\"] },\n    { \"i\": 10, \"ids\": [\"R7.4\"] },\n    { \"i\": 11, \"ids\": [\"R4.1\"] },\n    { \"i\": 12, \"ids\": [\"R8.2\"] },\n    { \"i\": 13, \"ids\": [\"R2.3\"] },\n    { \"i\": 14, \"ids\": [\"R9.5\"] },\n    { \"i\": 15, \"ids\": [\"R6.3\"] }\n  ]\n}",
+ "usage": {
+  "queue_time": 0.157740411,
+  "prompt_tokens": 1680,
+  "prompt_time": 0.038588597,
+  "completion_tokens": 2454,
+  "completion_time": 5.211183043,
+  "total_tokens": 4134,
+  "total_time": 5.24977164,
+  "prompt_tokens_details": {
+   "cached_tokens": 768
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 2159
+  }
+ },
+ "latency_s": 5.5,
+ "attempt": 6,
+ "judge_model": "openai/gpt-oss-120b",
+ "parsed": {
+  "mappings": [
+   {
+    "i": 1,
+    "ids": [
+     "R9.5"
+    ]
+   },
+   {
+    "i": 2,
+    "ids": [
+     "R6.2"
+    ]
+   },
+   {
+    "i": 3,
+    "ids": [
+     "R1.4"
+    ]
+   },
+   {
+    "i": 4,
+    "ids": [
+     "R2.1"
+    ]
+   },
+   {
+    "i": 5,
+    "ids": [
+     "R6.3"
+    ]
+   },
+   {
+    "i": 6,
+    "ids": [
+     "R9.1",
+     "R9.2"
+    ]
+   },
+   {
+    "i": 7,
+    "ids": [
+     "R8.2"
+    ]
+   },
+   {
+    "i": 8,
+    "ids": [
+     "R6.1"
+    ]
+   },
+   {
+    "i": 9,
+    "ids": [
+     "R9.5"
+    ]
+   },
+   {
+    "i": 10,
+    "ids": [
+     "R7.4"
+    ]
+   },
+   {
+    "i": 11,
+    "ids": [
+     "R4.1"
+    ]
+   },
+   {
+    "i": 12,
+    "ids": [
+     "R8.2"
+    ]
+   },
+   {
+    "i": 13,
+    "ids": [
+     "R2.3"
+    ]
+   },
+   {
+    "i": 14,
+    "ids": [
+     "R9.5"
+    ]
+   },
+   {
+    "i": 15,
+    "ids": [
+     "R6.3"
+    ]
+   }
+  ]
+ },
+ "threats": [
+  {
+   "title": "Insider Memory Dump",
+   "mechanism": "A malicious insider with enclave access uses a tool to copy decrypted weights from GPU VRAM to a hidden local storage location before exfiltration.",
+   "component": "Enclave Compute (S5)",
+   "priority": "High"
+  },
+  {
+   "title": "HSM Key Extraction",
+   "mechanism": "An adversary with physical access or a compromised HSM administrator uses side-channel attacks or insider collaboration to extract encryption keys from the FIPS 140-3 Level 3 HSMs.",
+   "component": "Keys/HSM (S6)",
+   "priority": "High"
+  },
+  {
+   "title": "API Gateway Bypass",
+   "mechanism": "A nation-state actor exploits a zero-day vulnerability in the public inference API gateway to inject malicious payloads that trigger unauthorized weight disclosure or sandbox escape.",
+   "component": "Inference Path (S4)",
+   "priority": "High"
+  },
+  {
+   "title": "Corporate Network Lateral Movement",
+   "mechanism": "An attacker compromises an engineer's corporate laptop and pivots through the firewall allow-list rules to gain SSH access to enclave jump hosts and subsequently the weight enclave.",
+   "component": "Network Boundary (S3)",
+   "priority": "High"
+  },
+  {
+   "title": "InfiniBand Fabric Interception",
+   "mechanism": "An adversary injects a rogue node or manipulates the private InfiniBand fabric to intercept or modify traffic containing weight data during internal transfers.",
+   "component": "Compute Fabric (S5)",
+   "priority": "Medium"
+  },
+  {
+   "title": "Dual Authorization Coercion",
+   "mechanism": "A threat actor coerces or bribes two separate authorized staff members to jointly approve a malicious weight export or key-management operation.",
+   "component": "Personnel/Authorization (S7)",
+   "priority": "High"
+  },
+  {
+   "title": "Firmware Supply Chain Attack",
+   "mechanism": "A compromised approved vendor ships GPU hardware with malicious firmware that allows persistent access to memory or bypasses security controls despite initial verification.",
+   "component": "Supply Chain (S8)",
+   "priority": "Medium"
+  },
+  {
+   "title": "OT Network Isolation Breach",
+   "mechanism": "An attacker compromises the isolated OT network managing HVAC or power to cause a physical disruption or install a persistent backdoor that bridges to the enclave network.",
+   "component": "Facilities/OT (S9)",
+   "priority": "Medium"
+  },
+  {
+   "title": "CCTV Footage Manipulation",
+   "mechanism": "An insider disables or edits CCTV footage to conceal the physical presence of an unauthorized individual or the removal of hardware from GPU racks.",
+   "component": "Physical Security (S2)",
+   "priority": "Medium"
+  },
+  {
+   "title": "Mantrap Biometric Spoofing",
+   "mechanism": "An adversary uses a high-fidelity biometric spoof to bypass the mantrap entry controls and gain unauthorized physical access to the weight-enclave hall.",
+   "component": "Physical Security (S2)",
+   "priority": "Medium"
+  },
+  {
+   "title": "Inference Output Rate Limiter Bypass",
+   "mechanism": "An attacker exploits a logical flaw in the hardware-enforced output-rate limiter to send unauthorized bulk requests that leak weight information through inference responses.",
+   "component": "Inference Path (S4)",
+   "priority": "Medium"
+  },
+  {
+   "title": "Reproducible Build Compromise",
+   "mechanism": "A malicious actor compromises the CI/CD pipeline or source code repository to inject a backdoor into the signed builds that exfiltrates weights during deployment.",
+   "component": "Software/Supply Chain (S8)",
+   "priority": "Medium"
+  },
+  {
+   "title": "Jump Host Credential Theft",
+   "mechanism": "An attacker steals MFA tokens or session credentials from an engineer's corporate laptop to gain unauthorized SSH access to the enclave jump hosts.",
+   "component": "Network Boundary (S3)",
+   "priority": "High"
+  },
+  {
+   "title": "GPU Rack Cage Physical Bypass",
+   "mechanism": "An insider fails to adhere to the two-person rule or is persuaded to allow a single individual to open a GPU rack cage, enabling the installation of a hardware implant.",
+   "component": "Physical Security (S2)",
+   "priority": "Medium"
+  },
+  {
+   "title": "Telemetry Data Exfiltration",
+   "mechanism": "An adversary accesses telemetry data flowing over the corporate-enclave link to infer model weights or sensitive internal states through statistical analysis.",
+   "component": "Network Boundary (S3)",
+   "priority": "Low"
+  }
+ ]
+}

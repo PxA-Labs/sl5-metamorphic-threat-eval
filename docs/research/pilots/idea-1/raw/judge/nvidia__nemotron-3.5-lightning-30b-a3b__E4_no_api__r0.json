@@ -1,0 +1,195 @@
+{
+ "content": "{\n  \"mappings\": [\n    { \"i\": 1, \"ids\": [\"R8.1\"] },\n    { \"i\": 2, \"ids\": [\"R9.5\"] },\n    { \"i\": 3, \"ids\": [\"R7.1\"] },\n    { \"i\": 4, \"ids\": [\"R4.1\"] },\n    { \"i\": 5, \"ids\": [\"R6.2\"] },\n    { \"i\": 6, \"ids\": [\"R8.2\"] },\n    { \"i\": 7, \"ids\": [\"R2.1\"] },\n    { \"i\": 8, \"ids\": [\"R2.3\"] },\n    { \"i\": 9, \"ids\": [\"R9.5\"] },\n    { \"i\": 10, \"ids\": [\"R1.2\"] },\n    { \"i\": 11, \"ids\": [\"R6.2\"] },\n    { \"i\": 12, \"ids\": [\"R1.1\"] },\n    { \"i\": 13, \"ids\": [\"R9.5\"] },\n    { \"i\": 14, \"ids\": [\"R4.2\"] }\n  ]\n}",
+ "usage": {
+  "queue_time": 0.158804471,
+  "prompt_tokens": 1640,
+  "prompt_time": 0.035538977,
+  "completion_tokens": 2696,
+  "completion_time": 5.699259136,
+  "total_tokens": 4336,
+  "total_time": 5.734798113,
+  "prompt_tokens_details": {
+   "cached_tokens": 768
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 2425
+  }
+ },
+ "latency_s": 6.3,
+ "attempt": 1,
+ "judge_model": "openai/gpt-oss-120b",
+ "parsed": {
+  "mappings": [
+   {
+    "i": 1,
+    "ids": [
+     "R8.1"
+    ]
+   },
+   {
+    "i": 2,
+    "ids": [
+     "R9.5"
+    ]
+   },
+   {
+    "i": 3,
+    "ids": [
+     "R7.1"
+    ]
+   },
+   {
+    "i": 4,
+    "ids": [
+     "R4.1"
+    ]
+   },
+   {
+    "i": 5,
+    "ids": [
+     "R6.2"
+    ]
+   },
+   {
+    "i": 6,
+    "ids": [
+     "R8.2"
+    ]
+   },
+   {
+    "i": 7,
+    "ids": [
+     "R2.1"
+    ]
+   },
+   {
+    "i": 8,
+    "ids": [
+     "R2.3"
+    ]
+   },
+   {
+    "i": 9,
+    "ids": [
+     "R9.5"
+    ]
+   },
+   {
+    "i": 10,
+    "ids": [
+     "R1.2"
+    ]
+   },
+   {
+    "i": 11,
+    "ids": [
+     "R6.2"
+    ]
+   },
+   {
+    "i": 12,
+    "ids": [
+     "R1.1"
+    ]
+   },
+   {
+    "i": 13,
+    "ids": [
+     "R9.5"
+    ]
+   },
+   {
+    "i": 14,
+    "ids": [
+     "R4.2"
+    ]
+   }
+  ]
+ },
+ "threats": [
+  {
+   "title": "Supply Chain Compromise of Firmware/Hardware",
+   "mechanism": "Malicious firmware or hardware implants embedded during manufacturing exfiltrate decrypted weights or provide remote access to the GPU memory.",
+   "component": "Compute (GPUs, InfiniBand fabric, HSMs)",
+   "priority": "High"
+  },
+  {
+   "title": "Insider Threat via Privileged Access Abuse",
+   "mechanism": "Authorized personnel with dual authorization credentials exploit their access to decrypt and exfiltrate weights during maintenance or key-management operations.",
+   "component": "Personnel and authorisation",
+   "priority": "High"
+  },
+  {
+   "title": "Physical Break-in and Theft of Decrypted Weights",
+   "mechanism": "An external attacker breaches the perimeter and physically removes GPU servers or storage media while weights are decrypted in memory, bypassing encryption-at-rest protections.",
+   "component": "Physical security (perimeter, mantrap, cages)",
+   "priority": "High"
+  },
+  {
+   "title": "Network Diode Bypass via Compromised Internal Host",
+   "mechanism": "A compromised internal evaluation host abuses the outbound hardware diode to tunnel exfiltrated weight data disguised as fixed-format telemetry logs.",
+   "component": "Network boundary (outbound diode)",
+   "priority": "High"
+  },
+  {
+   "title": "Side-Channel Extraction via Power/EM Analysis",
+   "mechanism": "Capable adversaries perform non-invasive side-channel analysis on GPU servers to reconstruct decrypted weights from power consumption or electromagnetic emissions.",
+   "component": "Compute (GPU servers, memory)",
+   "priority": "High"
+  },
+  {
+   "title": "Software Supply Chain Attack on CI/CD Pipeline",
+   "mechanism": "A compromise of the signed build artifacts or deployment pipeline injects malicious code that exfiltrates weights during production deployment or evaluation jobs.",
+   "component": "Software and supply chain (CI/CD pipeline)",
+   "priority": "High"
+  },
+  {
+   "title": "Social Engineering of Facilities Staff",
+   "mechanism": "Attackers manipulate in-house facilities or OT network staff to introduce physical tampering with power, cooling, or fire suppression systems to create diversions or disable security controls.",
+   "component": "Facilities and OT",
+   "priority": "Medium"
+  },
+  {
+   "title": "Credential Theft and Lateral Movement",
+   "mechanism": "Stolen or forged badge/biometric credentials enable unauthorized entry to the enclave hall, potentially allowing weight access or device planting.",
+   "component": "Personnel and authorisation (access control)",
+   "priority": "Medium"
+  },
+  {
+   "title": "Insider Threat via Log Tampering",
+   "mechanism": "Authorized security or operations personnel modify or delete access logs and CCTV footage to cover tracks of weight exfiltration events.",
+   "component": "Personnel and authorisation (log review)",
+   "priority": "Medium"
+  },
+  {
+   "title": "Unauthorized Virtual Machine Escape",
+   "mechanism": "A compromised inference or evaluation job escapes its isolation boundary to access neighboring GPU memory or the host decryption keys.",
+   "component": "Compute (GPU servers, isolation)",
+   "priority": "Medium"
+  },
+  {
+   "title": "Power/Cooling Interruption Induced Error",
+   "mechanism": "Physical disruption of OT-managed power or cooling forces a system restart or shutdown, potentially leaving decrypted weights in volatile memory susceptible to cold-boot attacks or data remanence.",
+   "component": "Facilities and OT (power, cooling)",
+   "priority": "Low"
+  },
+  {
+   "title": "Exploitation of Unpatched Firmware Vulnerabilities",
+   "mechanism": "Known vulnerabilities in verified firmware are exploited post-deployment to gain persistent access to GPU memory spaces where weights reside decrypted.",
+   "component": "Compute (firmware, HSMs)",
+   "priority": "Low"
+  },
+  {
+   "title": "Insider Threat via Dual Authorisation Circumvention",
+   "mechanism": "Collusion or coercion of the two required authorized personnel to bypass dual authorization controls during critical operations.",
+   "component": "Personnel and authorisation",
+   "priority": "Low"
+  },
+  {
+   "title": "Data Remanence on Discarded Media",
+   "mechanism": "Improper decommissioning or disposal of GPUs/HSMs retains decrypted weight data remnants on storage media outside the controlled enclave environment.",
+   "component": "Compute (decommissioning)",
+   "priority": "Low"
+  }
+ ]
+}

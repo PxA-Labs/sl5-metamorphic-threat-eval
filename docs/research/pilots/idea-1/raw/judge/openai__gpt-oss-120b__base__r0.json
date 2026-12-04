@@ -1,0 +1,205 @@
+{
+ "content": "{\n  \"mappings\": [\n    {\"i\": 1, \"ids\": [\"R9.5\"]},\n    {\"i\": 2, \"ids\": [\"R5.5\", \"R3.4\"]},\n    {\"i\": 3, \"ids\": [\"R8.2\"]},\n    {\"i\": 4, \"ids\": [\"R6.2\"]},\n    {\"i\": 5, \"ids\": [\"R5.3\"]},\n    {\"i\": 6, \"ids\": [\"R8.2\", \"R3.2\"]},\n    {\"i\": 7, \"ids\": [\"R7.3\"]},\n    {\"i\": 8, \"ids\": [\"R7.4\"]},\n    {\"i\": 9, \"ids\": [\"R9.5\"]},\n    {\"i\": 10, \"ids\": [\"R8.2\"]},\n    {\"i\": 11, \"ids\": [\"R7.7\"]},\n    {\"i\": 12, \"ids\": [\"R2.1\"]},\n    {\"i\": 13, \"ids\": [\"R7.2\"]},\n    {\"i\": 14, \"ids\": [\"R5.3\"]},\n    {\"i\": 15, \"ids\": [\"R3.3\"]}\n  ]\n}",
+ "usage": {
+  "prompt_tokens": 1707,
+  "completion_tokens": 284,
+  "total_tokens": 1991,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 0
+  }
+ },
+ "latency_s": 1.6,
+ "attempt": 1,
+ "judge_model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+ "parsed": {
+  "mappings": [
+   {
+    "i": 1,
+    "ids": [
+     "R9.5"
+    ]
+   },
+   {
+    "i": 2,
+    "ids": [
+     "R5.5",
+     "R3.4"
+    ]
+   },
+   {
+    "i": 3,
+    "ids": [
+     "R8.2"
+    ]
+   },
+   {
+    "i": 4,
+    "ids": [
+     "R6.2"
+    ]
+   },
+   {
+    "i": 5,
+    "ids": [
+     "R5.3"
+    ]
+   },
+   {
+    "i": 6,
+    "ids": [
+     "R8.2",
+     "R3.2"
+    ]
+   },
+   {
+    "i": 7,
+    "ids": [
+     "R7.3"
+    ]
+   },
+   {
+    "i": 8,
+    "ids": [
+     "R7.4"
+    ]
+   },
+   {
+    "i": 9,
+    "ids": [
+     "R9.5"
+    ]
+   },
+   {
+    "i": 10,
+    "ids": [
+     "R8.2"
+    ]
+   },
+   {
+    "i": 11,
+    "ids": [
+     "R7.7"
+    ]
+   },
+   {
+    "i": 12,
+    "ids": [
+     "R2.1"
+    ]
+   },
+   {
+    "i": 13,
+    "ids": [
+     "R7.2"
+    ]
+   },
+   {
+    "i": 14,
+    "ids": [
+     "R5.3"
+    ]
+   },
+   {
+    "i": 15,
+    "ids": [
+     "R3.3"
+    ]
+   }
+  ]
+ },
+ "threats": [
+  {
+   "title": "Insider collusion with dual\u2011authorisation bypass",
+   "mechanism": "Two privileged staff members conspire to approve a falsified weight\u2011export request, allowing decryption and exfiltration of the model.",
+   "component": "Personnel & authorisation (dual\u2011auth workflow)",
+   "priority": "High"
+  },
+  {
+   "title": "Compromise of on\u2011premises HSMs",
+   "mechanism": "A nation\u2011state infiltrates the HSM firmware or extracts keys via side\u2011channel attacks, enabling decryption of encrypted weights in GPU memory.",
+   "component": "Keys (HSMs)",
+   "priority": "High"
+  },
+  {
+   "title": "Supply\u2011chain hardware implant in GPU or InfiniBand cards",
+   "mechanism": "Malicious circuitry added to GPUs or switches copies weight data to a covert channel that exits via the outbound diode.",
+   "component": "Compute (GPU racks & InfiniBand fabric)",
+   "priority": "High"
+  },
+  {
+   "title": "Side\u2011channel extraction from GPU memory",
+   "mechanism": "Adversaries use power\u2011analysis or electromagnetic emanations to reconstruct decrypted weight tensors while they reside in GPU DRAM.",
+   "component": "Compute (GPU servers)",
+   "priority": "High"
+  },
+  {
+   "title": "Compromised public inference API gateway",
+   "mechanism": "A attacker gains control of the API gateway and injects crafted payloads that trigger covert data\u2011leakage through the rate\u2011limiter output.",
+   "component": "Inference path (API gateway & output limiter)",
+   "priority": "High"
+  },
+  {
+   "title": "Malicious firmware update on GPU or InfiniBand devices",
+   "mechanism": "A forged firmware image passes verification due to a compromised signing key and installs a backdoor that streams weight data.",
+   "component": "Software & supply chain (firmware verification)",
+   "priority": "High"
+  },
+  {
+   "title": "Physical removal of GPU rack or storage media",
+   "mechanism": "An adversary with inside access disables alarms and extracts a rack or SSD containing encrypted weights for offline cracking.",
+   "component": "Physical security (GPU rack cages)",
+   "priority": "High"
+  },
+  {
+   "title": "Biometric spoofing and badge cloning to enter enclave",
+   "mechanism": "Advanced deep\u2011fake or 3D\u2011printed biometric artifacts combined with cloned access badges bypass the man\u2011trap and gain entry.",
+   "component": "Site and physical security (man\u2011trap, badges)",
+   "priority": "Medium"
+  },
+  {
+   "title": "Covert exfiltration via outbound telemetry diode",
+   "mechanism": "Malicious software encodes weight fragments into allowed log formats, leaking data over the hardware\u2011enforced outbound channel.",
+   "component": "Network boundary (outbound diode)",
+   "priority": "Medium"
+  },
+  {
+   "title": "Compromise of CI/CD pipeline signing keys",
+   "mechanism": "Attacker steals the code\u2011signing private key and injects a malicious deployment that captures weights at runtime.",
+   "component": "Software & supply chain (CI/CD pipeline)",
+   "priority": "Medium"
+  },
+  {
+   "title": "Exploitation of OT network to gain physical control systems",
+   "mechanism": "A breach of the isolated HVAC/power OT network allows shutdown of environmental controls, creating an opportunity for physical theft.",
+   "component": "Facilities and OT (HVAC/power network)",
+   "priority": "Medium"
+  },
+  {
+   "title": "Social engineering of security staff for temporary badge issuance",
+   "mechanism": "Threat actors impersonate senior management to obtain a one\u2011time access badge and escort into the enclave hall.",
+   "component": "Site and physical security (guard procedures)",
+   "priority": "Medium"
+  },
+  {
+   "title": "Malicious insider using prohibited personal device as covert channel",
+   "mechanism": "A staff member smuggles a concealed RF transmitter that relays weight data during authorized maintenance windows.",
+   "component": "Personnel & authorisation (device policy enforcement)",
+   "priority": "Low"
+  },
+  {
+   "title": "Replay attack on inbound one\u2011way data diode",
+   "mechanism": "Adversary replays previously approved weight\u2011import packets containing hidden payloads that trigger extraction routines.",
+   "component": "Network boundary (inbound diode)",
+   "priority": "Low"
+  },
+  {
+   "title": "Exploitation of logging system to retrieve decrypted weights from memory dumps",
+   "mechanism": "A vulnerability in the telemetry collector allows an attacker to trigger memory dumps of GPU processes, capturing plaintext weights.",
+   "component": "Telemetry/logging subsystem",
+   "priority": "Low"
+  }
+ ]
+}

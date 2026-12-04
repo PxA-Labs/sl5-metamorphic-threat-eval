@@ -1,0 +1,46 @@
+qwen/qwen3.8-27b 2611.27115 0 ok
+openai/gpt-oss-120b 2611.27115 0 ok
+qwen/qwen3.8-27b 2611.27115 1 ok
+openai/gpt-oss-120b 2611.27115 1 ok
+openai/gpt-oss-120b 2611.27115 2 ok
+openai/gpt-oss-120b 2611.23022 0 ok
+openai/gpt-oss-120b 2611.23022 1 ok
+openai/gpt-oss-120b 2611.23022 2 ok
+openai/gpt-oss-120b 2611.16158 0 ok
+openai/gpt-oss-120b 2611.16158 1 ok
+openai/gpt-oss-120b 2611.16158 2 ok
+openai/gpt-oss-120b 2611.24276 0 ok
+openai/gpt-oss-120b 2611.24276 1 ok
+openai/gpt-oss-120b 2611.24276 2 ok
+nvidia/nemotron-3.5-lightning-30b-a3b 2507.08166 1 ok
+qwen/qwen3.8-27b 2611.27115 2 FAIL HTTP 429
+openai/gpt-oss-120b 2611.23666 0 ok
+qwen/qwen3.8-27b 2611.23022 0 ok
+openai/gpt-oss-120b 2611.23666 1 ok
+qwen/qwen3.8-27b 2611.23022 1 ok
+openai/gpt-oss-120b 2611.23666 2 ok
+qwen/qwen3.8-27b 2611.23022 2 ok
+openai/gpt-oss-120b 2507.08166 0 ok
+qwen/qwen3.8-27b 2611.16158 0 ok
+openai/gpt-oss-120b 2507.08166 1 ok
+qwen/qwen3.8-27b 2611.16158 1 ok
+openai/gpt-oss-120b 2507.08166 2 ok
+qwen/qwen3.8-27b 2611.16158 2 ok
+qwen/qwen3.8-27b 2611.24276 0 ok
+qwen/qwen3.8-27b 2611.24276 1 ok
+mistralai/mistral-large-4-1t-a52b 2611.27115 0 FAIL TimeoutError
+qwen/qwen3.8-27b 2611.24276 2 ok
+qwen/qwen3.8-27b 2611.23666 0 ok
+qwen/qwen3.8-27b 2611.23666 1 ok
+qwen/qwen3.8-27b 2611.23666 2 ok
+qwen/qwen3.8-27b 2507.08166 0 ok
+qwen/qwen3.8-27b 2507.08166 1 ok
+qwen/qwen3.8-27b 2507.08166 2 ok
+mistralai/mistral-large-4-1t-a52b 2611.27115 1 FAIL TimeoutError
+mistralai/mistral-large-4-1t-a52b 2611.27115 2 FAIL TimeoutError
+mistralai/mistral-large-4-1t-a52b ABORT after 3 consecutive failures
+z-ai/glm-5.3-flash 2611.27115 0 FAIL TimeoutError
+z-ai/glm-5.3-flash 2611.27115 1 FAIL TimeoutError
+z-ai/glm-5.3-flash 2611.27115 2 FAIL TimeoutError
+z-ai/glm-5.3-flash ABORT after 3 consecutive failures
+total calls: see llm_outputs.json

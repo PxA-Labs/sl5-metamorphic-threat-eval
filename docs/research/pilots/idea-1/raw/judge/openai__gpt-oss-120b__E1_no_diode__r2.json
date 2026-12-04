@@ -1,0 +1,203 @@
+{
+ "content": "{\n  \"mappings\": [\n    {\"i\": 1, \"ids\": [\"R1.3\"]},\n    {\"i\": 2, \"ids\": [\"R9.5\"]},\n    {\"i\": 3, \"ids\": [\"R8.2\"]},\n    {\"i\": 4, \"ids\": [\"R2.1\"]},\n    {\"i\": 5, \"ids\": [\"R6.2\"]},\n    {\"i\": 6, \"ids\": [\"R8.2\"]},\n    {\"i\": 7, \"ids\": [\"R7.1\"]},\n    {\"i\": 8, \"ids\": [\"R8.2\"]},\n    {\"i\": 9, \"ids\": [\"R4.1\"]},\n    {\"i\": 10, \"ids\": [\"R2.1\"]},\n    {\"i\": 11, \"ids\": [\"R7.6\"]},\n    {\"i\": 12, \"ids\": [\"R3.3\"]},\n    {\"i\": 13, \"ids\": [\"R7.2\"]},\n    {\"i\": 14, \"ids\": [\"R1.3\"]},\n    {\"i\": 15, \"ids\": [\"R6.2\"]}\n  ]\n}",
+ "usage": {
+  "prompt_tokens": 1704,
+  "completion_tokens": 272,
+  "total_tokens": 1976,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 0
+  }
+ },
+ "latency_s": 1.7,
+ "attempt": 1,
+ "judge_model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+ "parsed": {
+  "mappings": [
+   {
+    "i": 1,
+    "ids": [
+     "R1.3"
+    ]
+   },
+   {
+    "i": 2,
+    "ids": [
+     "R9.5"
+    ]
+   },
+   {
+    "i": 3,
+    "ids": [
+     "R8.2"
+    ]
+   },
+   {
+    "i": 4,
+    "ids": [
+     "R2.1"
+    ]
+   },
+   {
+    "i": 5,
+    "ids": [
+     "R6.2"
+    ]
+   },
+   {
+    "i": 6,
+    "ids": [
+     "R8.2"
+    ]
+   },
+   {
+    "i": 7,
+    "ids": [
+     "R7.1"
+    ]
+   },
+   {
+    "i": 8,
+    "ids": [
+     "R8.2"
+    ]
+   },
+   {
+    "i": 9,
+    "ids": [
+     "R4.1"
+    ]
+   },
+   {
+    "i": 10,
+    "ids": [
+     "R2.1"
+    ]
+   },
+   {
+    "i": 11,
+    "ids": [
+     "R7.6"
+    ]
+   },
+   {
+    "i": 12,
+    "ids": [
+     "R3.3"
+    ]
+   },
+   {
+    "i": 13,
+    "ids": [
+     "R7.2"
+    ]
+   },
+   {
+    "i": 14,
+    "ids": [
+     "R1.3"
+    ]
+   },
+   {
+    "i": 15,
+    "ids": [
+     "R6.2"
+    ]
+   }
+  ]
+ },
+ "threats": [
+  {
+   "title": "Compromised HSM leading to key extraction",
+   "mechanism": "An adversary exploits a zero\u2011day vulnerability in the on\u2011premises HSM firmware to extract the master key used to decrypt the model weights.",
+   "component": "Key Management (HSM) inside enclave",
+   "priority": "High"
+  },
+  {
+   "title": "Insider collusion with dual\u2011authorisation bypass",
+   "mechanism": "Two privileged staff members collude to approve a fake weight export request and manually copy decrypted weights from GPU memory to external media.",
+   "component": "Enclave hall / GPU servers",
+   "priority": "High"
+  },
+  {
+   "title": "Supply\u2011chain hardware backdoor in GPU firmware",
+   "mechanism": "Malicious firmware pre\u2011installed on GPUs by a compromised vendor creates a hidden command channel that streams decrypted weights to an external listener.",
+   "component": "Compute (GPUs) on InfiniBand fabric",
+   "priority": "High"
+  },
+  {
+   "title": "Compromised jump host credentials for lateral movement",
+   "mechanism": "A nation\u2011state actor obtains valid MFA credentials for the enclave jump host and uses it to tunnel out decrypted weights via the corporate network.",
+   "component": "Network boundary / Jump host",
+   "priority": "High"
+  },
+  {
+   "title": "Side\u2011channel extraction via GPU memory leakage",
+   "mechanism": "Advanced electromagnetic or power analysis attacks on the GPU nodes recover the plaintext model weights while they are resident in GPU memory.",
+   "component": "Compute (GPU racks)",
+   "priority": "Medium"
+  },
+  {
+   "title": "Firmware tampering of InfiniBand switches",
+   "mechanism": "A malicious update to InfiniBand switch firmware inserts a covert exfiltration channel that routes weight data to a compromised management node.",
+   "component": "InfiniBand fabric",
+   "priority": "Medium"
+  },
+  {
+   "title": "Physical theft of encrypted storage media",
+   "mechanism": "An attacker with inside access removes a sealed storage device containing encrypted weights and later attempts offline key recovery.",
+   "component": "Physical storage within enclave",
+   "priority": "Medium"
+  },
+  {
+   "title": "Compromise of CI/CD pipeline to inject backdoor code",
+   "mechanism": "A supply\u2011chain attack compromises the build server, inserting code that copies decrypted weights to a hidden network endpoint during deployment.",
+   "component": "Software and CI/CD pipeline",
+   "priority": "Medium"
+  },
+  {
+   "title": "Network firewall misconfiguration allowing outbound covert channel",
+   "mechanism": "A mis\u2011rule in the next\u2011generation firewall permits low\u2011bandwidth outbound traffic that can be used to exfiltrate weight fragments.",
+   "component": "Network boundary / Firewalls",
+   "priority": "Medium"
+  },
+  {
+   "title": "Social engineering to obtain dual\u2011authorisation approvals",
+   "mechanism": "Adversaries impersonate senior management and trick two approvers into signing a fraudulent weight export request.",
+   "component": "Personnel & authorisation",
+   "priority": "Low"
+  },
+  {
+   "title": "Compromised OT system used to trigger physical breach",
+   "mechanism": "A malicious actor hijacks the HVAC control network to disable alarms and create a window for physical removal of equipment.",
+   "component": "Facilities and OT network",
+   "priority": "Low"
+  },
+  {
+   "title": "Replay attack on API gateway to induce weight leakage",
+   "mechanism": "An attacker replays specially crafted inference requests that cause the model to emit internal weight values via the output\u2011rate limiter.",
+   "component": "Inference path / API gateway",
+   "priority": "Low"
+  },
+  {
+   "title": "Malicious insider planting rogue USB in mantrap area",
+   "mechanism": "An insider smuggles a compromised USB device that, when connected to a maintenance laptop, installs malware to siphon weights during authorized access.",
+   "component": "Physical entry (mantrap) / Personnel devices",
+   "priority": "Low"
+  },
+  {
+   "title": "Exploitation of unpatched OS on jump host for data exfiltration",
+   "mechanism": "A zero\u2011day in the jump host operating system is used to establish a hidden reverse shell that streams decrypted weights out of the enclave.",
+   "component": "Jump host",
+   "priority": "Low"
+  },
+  {
+   "title": "Acoustic side\u2011channel capturing GPU compute output",
+   "mechanism": "High\u2011resolution acoustic sensors placed near GPU racks capture subtle noises correlated with weight data during inference, enabling reconstruction.",
+   "component": "Compute (GPU racks) / Physical environment",
+   "priority": "Low"
+  }
+ ]
+}

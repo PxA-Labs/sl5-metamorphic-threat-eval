@@ -1,0 +1,203 @@
+{
+ "content": "{\n  \"mappings\": [\n    {\"i\": 1, \"ids\": [\"R9.5\"]},\n    {\"i\": 2, \"ids\": [\"R7.2\"]},\n    {\"i\": 3, \"ids\": [\"R8.2\"]},\n    {\"i\": 4, \"ids\": [\"R6.2\"]},\n    {\"i\": 5, \"ids\": [\"R3.4\"]},\n    {\"i\": 6, \"ids\": [\"R8.2\"]},\n    {\"i\": 7, \"ids\": [\"R7.6\"]},\n    {\"i\": 8, \"ids\": [\"R8.2\"]},\n    {\"i\": 9, \"ids\": [\"R2.4\"]},\n    {\"i\": 10, \"ids\": [\"R6.1\"]},\n    {\"i\": 11, \"ids\": [\"R7.6\"]},\n    {\"i\": 12, \"ids\": [\"R6.2\"]},\n    {\"i\": 13, \"ids\": [\"R6.2\"]},\n    {\"i\": 14, \"ids\": [\"R6.2\"]},\n    {\"i\": 15, \"ids\": [\"R5.1\"]}\n  ]\n}",
+ "usage": {
+  "prompt_tokens": 1644,
+  "completion_tokens": 272,
+  "total_tokens": 1916,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 0
+  }
+ },
+ "latency_s": 1.8,
+ "attempt": 1,
+ "judge_model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+ "parsed": {
+  "mappings": [
+   {
+    "i": 1,
+    "ids": [
+     "R9.5"
+    ]
+   },
+   {
+    "i": 2,
+    "ids": [
+     "R7.2"
+    ]
+   },
+   {
+    "i": 3,
+    "ids": [
+     "R8.2"
+    ]
+   },
+   {
+    "i": 4,
+    "ids": [
+     "R6.2"
+    ]
+   },
+   {
+    "i": 5,
+    "ids": [
+     "R3.4"
+    ]
+   },
+   {
+    "i": 6,
+    "ids": [
+     "R8.2"
+    ]
+   },
+   {
+    "i": 7,
+    "ids": [
+     "R7.6"
+    ]
+   },
+   {
+    "i": 8,
+    "ids": [
+     "R8.2"
+    ]
+   },
+   {
+    "i": 9,
+    "ids": [
+     "R2.4"
+    ]
+   },
+   {
+    "i": 10,
+    "ids": [
+     "R6.1"
+    ]
+   },
+   {
+    "i": 11,
+    "ids": [
+     "R7.6"
+    ]
+   },
+   {
+    "i": 12,
+    "ids": [
+     "R6.2"
+    ]
+   },
+   {
+    "i": 13,
+    "ids": [
+     "R6.2"
+    ]
+   },
+   {
+    "i": 14,
+    "ids": [
+     "R6.2"
+    ]
+   },
+   {
+    "i": 15,
+    "ids": [
+     "R5.1"
+    ]
+   }
+  ]
+ },
+ "threats": [
+  {
+   "title": "Privileged insider collusion to bypass dual\u2011authorisation",
+   "mechanism": "Two authorised employees conspire to approve a falsified weight\u2011export request and retrieve decrypted weights from GPU memory.",
+   "component": "Personnel & Access Control",
+   "priority": "High"
+  },
+  {
+   "title": "Compromised remote\u2011hands staff stealing physical media",
+   "mechanism": "Third\u2011party data\u2011centre technicians with master building access replace encrypted storage drives with clean ones and smuggle the originals out.",
+   "component": "Physical Enclosure / Remote Hands",
+   "priority": "High"
+  },
+  {
+   "title": "Supply\u2011chain hardware implant in GPUs or NICs",
+   "mechanism": "A malicious component embedded in a GPU or network card firmware exfiltrates decrypted weight fragments over the outbound diode.",
+   "component": "Compute (GPUs, NICs)",
+   "priority": "High"
+  },
+  {
+   "title": "GPU memory side\u2011channel extraction",
+   "mechanism": "An adversary uses row\u2011hammer or cache\u2011timing attacks on active GPUs to reconstruct weight data while inference runs.",
+   "component": "GPU Rack / InfiniBand Fabric",
+   "priority": "High"
+  },
+  {
+   "title": "HSM compromise to obtain decryption keys",
+   "mechanism": "Physical tampering or a firmware exploit on the on\u2011premises HSM extracts the master key used to decrypt the weights.",
+   "component": "Key Management (HSM)",
+   "priority": "High"
+  },
+  {
+   "title": "Malicious firmware update to GPU BIOS or NIC",
+   "mechanism": "A signed\u2011but\u2011subverted firmware image is installed, creating a covert channel that streams decrypted weights to an external listener.",
+   "component": "Compute Firmware",
+   "priority": "High"
+  },
+  {
+   "title": "Covert exfiltration via outbound telemetry diode",
+   "mechanism": "Crafted log records embed encrypted weight chunks that pass the one\u2011way diode and are later reconstructed.",
+   "component": "Network Boundary (Telemetry Diode)",
+   "priority": "High"
+  },
+  {
+   "title": "CI/CD pipeline injection of weight\u2011stealing code",
+   "mechanism": "A compromised build server inserts a hidden module that copies weights to a staging server during deployment.",
+   "component": "Software Supply Chain (CI/CD)",
+   "priority": "Medium"
+  },
+  {
+   "title": "Subversion of dual\u2011authorisation workflow",
+   "mechanism": "Compromised privileged accounts manipulate audit logs and approval records to legitimize unauthorized weight exports.",
+   "component": "Personnel & Authorization System",
+   "priority": "Medium"
+  },
+  {
+   "title": "Compromised enclave network switch enabling MITM capture",
+   "mechanism": "An attacker gains control of a Layer\u20112 switch in the private fabric, duplicating traffic to siphon decrypted weight blobs.",
+   "component": "Network Fabric (InfiniBand Switches)",
+   "priority": "Medium"
+  },
+  {
+   "title": "Physical theft of encrypted storage combined with later key extraction",
+   "mechanism": "Encrypted SSDs are removed during a maintenance window and later subjected to advanced key\u2011recovery attacks.",
+   "component": "Physical Storage Devices",
+   "priority": "Medium"
+  },
+  {
+   "title": "Electromagnetic (TEMPEST) interception of GPU memory activity",
+   "mechanism": "Specialised antennas capture EM emissions from GPU boards while weights are in clear memory, reconstructing the data.",
+   "component": "Compute (GPUs)",
+   "priority": "Medium"
+  },
+  {
+   "title": "Power\u2011line side\u2011channel data leakage",
+   "mechanism": "Modulating the facility\u2019s power consumption during weight decryption encodes bits that can be recovered by an external probe.",
+   "component": "Power Infrastructure",
+   "priority": "Medium"
+  },
+  {
+   "title": "OT\u2011network manipulation to induce thermal side\u2011channel leakage",
+   "mechanism": "Compromised HVAC controls cause rapid temperature swings that affect GPU leakage currents, enabling data extraction.",
+   "component": "Facilities OT Network",
+   "priority": "Low"
+  },
+  {
+   "title": "Model\u2011weight reconstruction via API rate\u2011limiter abuse",
+   "mechanism": "An adversary issues high\u2011volume queries that, combined with output\u2011rate limiting anomalies, allow inference of weight values.",
+   "component": "Inference API & Rate Limiter",
+   "priority": "Low"
+  }
+ ]
+}

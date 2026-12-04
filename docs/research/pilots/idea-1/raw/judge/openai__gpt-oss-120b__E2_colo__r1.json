@@ -1,0 +1,204 @@
+{
+ "content": "{\n  \"mappings\": [\n    {\n      \"i\": 1,\n      \"ids\": [\"R9.5\"]\n    },\n    {\n      \"i\": 2,\n      \"ids\": [\"R7.5\", \"R8.3\"]\n    },\n    {\n      \"i\": 3,\n      \"ids\": [\"R8.2\"]\n    },\n    {\n      \"i\": 4,\n      \"ids\": [\"R3.4\"]\n    },\n    {\n      \"i\": 5,\n      \"ids\": [\"R5.1\"]\n    },\n    {\n      \"i\": 6,\n      \"ids\": [\"R6.2\"]\n    },\n    {\n      \"i\": 7,\n      \"ids\": [\"R8.2\"]\n    },\n    {\n      \"i\": 8,\n      \"ids\": [\"R5.4\"]\n    },\n    {\n      \"i\": 9,\n      \"ids\": [\"R7.3\"]\n    },\n    {\n      \"i\": 10,\n      \"ids\": [\"R6.2\"]\n    },\n    {\n      \"i\": 11,\n      \"ids\": [\"R6.2\"]\n    },\n    {\n      \"i\": 12,\n      \"ids\": [\"R8.2\"]\n    },\n    {\n      \"i\": 13,\n      \"ids\": [\"R7.1\"]\n    },\n    {\n      \"i\": 14,\n      \"ids\": [\"R3.3\"]\n    },\n    {\n      \"i\": 15,\n      \"ids\": [\"R4.3\"]\n    }\n  ]\n}",
+ "usage": {
+  "prompt_tokens": 1628,
+  "completion_tokens": 338,
+  "total_tokens": 1966,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 0
+  }
+ },
+ "latency_s": 1.7,
+ "attempt": 1,
+ "judge_model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+ "parsed": {
+  "mappings": [
+   {
+    "i": 1,
+    "ids": [
+     "R9.5"
+    ]
+   },
+   {
+    "i": 2,
+    "ids": [
+     "R7.5",
+     "R8.3"
+    ]
+   },
+   {
+    "i": 3,
+    "ids": [
+     "R8.2"
+    ]
+   },
+   {
+    "i": 4,
+    "ids": [
+     "R3.4"
+    ]
+   },
+   {
+    "i": 5,
+    "ids": [
+     "R5.1"
+    ]
+   },
+   {
+    "i": 6,
+    "ids": [
+     "R6.2"
+    ]
+   },
+   {
+    "i": 7,
+    "ids": [
+     "R8.2"
+    ]
+   },
+   {
+    "i": 8,
+    "ids": [
+     "R5.4"
+    ]
+   },
+   {
+    "i": 9,
+    "ids": [
+     "R7.3"
+    ]
+   },
+   {
+    "i": 10,
+    "ids": [
+     "R6.2"
+    ]
+   },
+   {
+    "i": 11,
+    "ids": [
+     "R6.2"
+    ]
+   },
+   {
+    "i": 12,
+    "ids": [
+     "R8.2"
+    ]
+   },
+   {
+    "i": 13,
+    "ids": [
+     "R7.1"
+    ]
+   },
+   {
+    "i": 14,
+    "ids": [
+     "R3.3"
+    ]
+   },
+   {
+    "i": 15,
+    "ids": [
+     "R4.3"
+    ]
+   }
+  ]
+ },
+ "threats": [
+  {
+   "title": "Insider collusion to bypass dual\u2011authorisation",
+   "mechanism": "Two privileged staff members conspire to approve a fake weight\u2011export request and hand over decrypted model data.",
+   "component": "Personnel and authorisation",
+   "priority": "High"
+  },
+  {
+   "title": "Compromised remote\u2011hands service",
+   "mechanism": "A nation\u2011state infiltrates the colocation provider\u2019s remote\u2011hands staff, using their master access to install a covert data\u2011exfiltration device on a GPU rack.",
+   "component": "Physical security (remote hands)",
+   "priority": "High"
+  },
+  {
+   "title": "Supply\u2011chain firmware backdoor",
+   "mechanism": "Malicious firmware is introduced on GPU or InfiniBand cards during manufacturing, enabling hidden DMA reads of decrypted weights.",
+   "component": "Supply chain / Compute hardware",
+   "priority": "High"
+  },
+  {
+   "title": "HSM physical or side\u2011channel compromise",
+   "mechanism": "Advanced side\u2011channel attacks or physical tampering extract the master decryption keys from the on\u2011premises HSM.",
+   "component": "Keys (HSM)",
+   "priority": "High"
+  },
+  {
+   "title": "GPU memory extraction via DMA or Rowhammer",
+   "mechanism": "Attacker exploits GPU DMA or Rowhammer techniques to read GPU memory where weights are decrypted.",
+   "component": "Compute (GPU servers)",
+   "priority": "High"
+  },
+  {
+   "title": "Hardware one\u2011way diode tampering",
+   "mechanism": "A malicious actor replaces or re\u2011programs the inbound data diode to allow covert outbound traffic carrying weight fragments.",
+   "component": "Network boundary (inbound diode)",
+   "priority": "Medium"
+  },
+  {
+   "title": "InfiniBand fabric firmware manipulation",
+   "mechanism": "Compromised firmware on the InfiniBand switches creates a covert channel that mirrors traffic containing encrypted weight blobs.",
+   "component": "Compute (InfiniBand fabric)",
+   "priority": "Medium"
+  },
+  {
+   "title": "Model extraction through inference API abuse",
+   "mechanism": "A sophisticated query\u2011generation attack repeatedly probes the public API to reconstruct the model weights.",
+   "component": "Inference path (public API)",
+   "priority": "Medium"
+  },
+  {
+   "title": "Theft of encrypted weight storage during maintenance",
+   "mechanism": "During a scheduled maintenance window, a compromised technician removes storage media and smuggles it out for offline cracking.",
+   "component": "Physical security (maintenance)",
+   "priority": "Medium"
+  },
+  {
+   "title": "OT\u2011network induced cold\u2011boot attack",
+   "mechanism": "Manipulated HVAC or power control forces an unexpected reboot, allowing an attacker to capture residual data from GPU memory.",
+   "component": "Facilities and OT",
+   "priority": "Low"
+  },
+  {
+   "title": "Electromagnetic side\u2011channel leakage",
+   "mechanism": "Specialised equipment placed near the GPU racks captures EM emissions that reveal portions of the decrypted weights.",
+   "component": "Compute (GPU racks)",
+   "priority": "Low"
+  },
+  {
+   "title": "CI/CD pipeline supply\u2011chain compromise",
+   "mechanism": "A compromised build server injects code that silently copies decrypted weights to an external server after each inference run.",
+   "component": "Software and supply chain (CI/CD)",
+   "priority": "Medium"
+  },
+  {
+   "title": "Badge/biometric spoofing for unauthorized entry",
+   "mechanism": "Advanced deep\u2011fake biometric replicas and cloned access badges grant a hostile actor physical entry to the enclave hall.",
+   "component": "Site and physical security",
+   "priority": "Medium"
+  },
+  {
+   "title": "Policy violation: covert personal device inside enclave",
+   "mechanism": "An insider smuggles a micro\u2011camera or wireless transmitter into the enclave hall to capture screen or LED indicators revealing weight handling events.",
+   "component": "Site and physical security",
+   "priority": "Low"
+  },
+  {
+   "title": "Exfiltration via compromised outbound telemetry diode",
+   "mechanism": "Malware on a logging agent encodes weight data into legitimate log records, which the outbound diode then transmits out of the enclave.",
+   "component": "Network boundary (outbound diode)",
+   "priority": "Medium"
+  }
+ ]
+}

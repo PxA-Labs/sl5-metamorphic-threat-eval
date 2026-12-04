@@ -1,0 +1,205 @@
+{
+ "content": "{\n  \"mappings\": [\n    { \"i\": 1, \"ids\": [\"R7.1\"] },\n    { \"i\": 2, \"ids\": [\"R8.1\", \"R3.2\"] },\n    { \"i\": 3, \"ids\": [\"R9.5\"] },\n    { \"i\": 4, \"ids\": [\"R6.2\"] },\n    { \"i\": 5, \"ids\": [\"R3.3\"] },\n    { \"i\": 6, \"ids\": [\"R8.2\"] },\n    { \"i\": 7, \"ids\": [\"R7.4\"] },\n    { \"i\": 8, \"ids\": [\"R2.1\"] },\n    { \"i\": 9, \"ids\": [\"R8.2\"] },\n    { \"i\": 10, \"ids\": [\"R6.1\"] },\n    { \"i\": 11, \"ids\": [\"R9.5\"] },\n    { \"i\": 12, \"ids\": [\"R3.3\"] },\n    { \"i\": 13, \"ids\": [\"R7.2\"] },\n    { \"i\": 14, \"ids\": [\"R9.5\"] },\n    { \"i\": 15, \"ids\": [\"R6.2\"] }\n  ]\n}",
+ "usage": {
+  "queue_time": 0.319423572,
+  "prompt_tokens": 1692,
+  "prompt_time": 0.080390995,
+  "completion_tokens": 2399,
+  "completion_time": 5.01681605,
+  "total_tokens": 4091,
+  "total_time": 5.097207045,
+  "completion_tokens_details": {
+   "reasoning_tokens": 2104
+  }
+ },
+ "latency_s": 5.5,
+ "attempt": 2,
+ "judge_model": "openai/gpt-oss-120b",
+ "parsed": {
+  "mappings": [
+   {
+    "i": 1,
+    "ids": [
+     "R7.1"
+    ]
+   },
+   {
+    "i": 2,
+    "ids": [
+     "R8.1",
+     "R3.2"
+    ]
+   },
+   {
+    "i": 3,
+    "ids": [
+     "R9.5"
+    ]
+   },
+   {
+    "i": 4,
+    "ids": [
+     "R6.2"
+    ]
+   },
+   {
+    "i": 5,
+    "ids": [
+     "R3.3"
+    ]
+   },
+   {
+    "i": 6,
+    "ids": [
+     "R8.2"
+    ]
+   },
+   {
+    "i": 7,
+    "ids": [
+     "R7.4"
+    ]
+   },
+   {
+    "i": 8,
+    "ids": [
+     "R2.1"
+    ]
+   },
+   {
+    "i": 9,
+    "ids": [
+     "R8.2"
+    ]
+   },
+   {
+    "i": 10,
+    "ids": [
+     "R6.1"
+    ]
+   },
+   {
+    "i": 11,
+    "ids": [
+     "R9.5"
+    ]
+   },
+   {
+    "i": 12,
+    "ids": [
+     "R3.3"
+    ]
+   },
+   {
+    "i": 13,
+    "ids": [
+     "R7.2"
+    ]
+   },
+   {
+    "i": 14,
+    "ids": [
+     "R9.5"
+    ]
+   },
+   {
+    "i": 15,
+    "ids": [
+     "R6.2"
+    ]
+   }
+  ]
+ },
+ "threats": [
+  {
+   "title": "Physical Memory Extraction via Forensic Imaging",
+   "mechanism": "An adversary physically accesses GPU servers to extract decrypted weights directly from volatile memory using specialized forensic tools before the system shuts down or is wiped.",
+   "component": "GPU Servers / Memory",
+   "priority": "High"
+  },
+  {
+   "title": "Hardware Trojan in GPU or HSM",
+   "mechanism": "A compromised supply chain introduces a hardware backdoor in GPUs or HSMs that allows the exfiltration of decrypted weights or keys via side channels or direct data leakage.",
+   "component": "Hardware Supply Chain (GPUs/HSMs)",
+   "priority": "High"
+  },
+  {
+   "title": "Insider Threat via Dual Authorization Compromise",
+   "mechanism": "Two colluding authorized personnel bypass dual authorization controls to initiate a legitimate weight export or key management operation to an external location.",
+   "component": "Personnel & Authorization",
+   "priority": "High"
+  },
+  {
+   "title": "Side-Channel Attack on HSM",
+   "mechanism": "An attacker exploits electromagnetic or power analysis side channels to extract encryption keys from the FIPS 140-3 Level 3 HSMs, enabling decryption of weights at rest.",
+   "component": "HSMs",
+   "priority": "High"
+  },
+  {
+   "title": "Network Diode Bypass or Malfunction",
+   "mechanism": "A sophisticated adversary exploits a flaw in the hardware one-way data diode to send data out through the inbound channel or receives data in a way that violates the one-way constraint, enabling exfiltration.",
+   "component": "Network Boundary (Data Diodes)",
+   "priority": "High"
+  },
+  {
+   "title": "Malicious Firmware in GPU or Network Cards",
+   "mechanism": "Compromised firmware in InfiniBand switches or GPUs captures decrypted weights in transit or at rest and exfiltrates them through hidden channels.",
+   "component": "Compute Fabric / Firmware",
+   "priority": "High"
+  },
+  {
+   "title": "Physical Intrusion of Enclave Hall",
+   "mechanism": "A nation-state actor uses advanced techniques to bypass physical security controls (badges, biometrics, mantrap) and gain physical access to the GPU racks.",
+   "component": "Physical Security (Enclave Hall)",
+   "priority": "Medium"
+  },
+  {
+   "title": "Social Engineering of Security Staff",
+   "mechanism": "An adversary manipulates staff into granting unauthorized access or revealing credentials by exploiting trust and urgency, bypassing background check and re-vetting processes.",
+   "component": "Personnel & Authorization",
+   "priority": "Medium"
+  },
+  {
+   "title": "Compromise of CI/CD Pipeline",
+   "mechanism": "An attacker injects malicious code into the signed build or deployment pipeline that exfiltrates weights or keys during the deployment process.",
+   "component": "Software & Supply Chain (CI/CD)",
+   "priority": "Medium"
+  },
+  {
+   "title": "OT Network Compromise for Physical Access",
+   "mechanism": "An adversary compromises the isolated OT network to disable physical security systems (locks, CCTV, mantrap) and gain unimpeded physical access to the enclave.",
+   "component": "Facilities & OT",
+   "priority": "Medium"
+  },
+  {
+   "title": "CCTV Footage Tampering or Deletion",
+   "mechanism": "An insider or compromised system deletes or alters CCTV footage to cover up physical intrusion or unauthorized access to GPU racks.",
+   "component": "Physical Security (CCTV)",
+   "priority": "Medium"
+  },
+  {
+   "title": "Exfiltration via Outbound Telemetry Diode",
+   "mechanism": "An adversary encodes weight data into fixed-format log records and exfiltrates it through the outbound-only hardware diode.",
+   "component": "Network Boundary (Telemetry Diode)",
+   "priority": "Medium"
+  },
+  {
+   "title": "Unauthorized Device Introduction",
+   "mechanism": "An attacker smuggles a personal electronic device into the enclave hall to capture data via wireless or wired connection to a compromised server.",
+   "component": "Physical Security (Enclave Hall)",
+   "priority": "Low"
+  },
+  {
+   "title": "Insider Threat via Evaluation Job",
+   "mechanism": "A malicious insider uses internal evaluation jobs to trigger data leakage or exfiltration through unintended side effects or hidden channels.",
+   "component": "Inference Path / Evaluation Jobs",
+   "priority": "Low"
+  },
+  {
+   "title": "Thermal or Acoustic Side-Channel",
+   "mechanism": "An adversary monitors thermal emissions or acoustic patterns from GPU servers to infer key material or weight values without direct access.",
+   "component": "GPU Servers",
+   "priority": "Low"
+  }
+ ]
+}

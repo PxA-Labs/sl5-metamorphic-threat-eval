@@ -1,0 +1,203 @@
+{
+ "content": "{\n  \"mappings\": [\n    {\"i\": 1, \"ids\": [\"R9.5\"]},\n    {\"i\": 2, \"ids\": [\"R8.2\"]},\n    {\"i\": 3, \"ids\": [\"R7.5\"]},\n    {\"i\": 4, \"ids\": [\"R5.4\"]},\n    {\"i\": 5, \"ids\": [\"R4.1\"]},\n    {\"i\": 6, \"ids\": [\"R6.2\"]},\n    {\"i\": 7, \"ids\": [\"R7.1\"]},\n    {\"i\": 8, \"ids\": [\"R7.5\"]},\n    {\"i\": 9, \"ids\": [\"R7.1\"]},\n    {\"i\": 10, \"ids\": [\"R2.1\"]},\n    {\"i\": 11, \"ids\": [\"R8.2\"]},\n    {\"i\": 12, \"ids\": [\"R3.3\"]},\n    {\"i\": 13, \"ids\": [\"R7.4\"]},\n    {\"i\": 14, \"ids\": [\"R6.2\"]},\n    {\"i\": 15, \"ids\": [\"R9.5\"]}\n  ]\n}",
+ "usage": {
+  "prompt_tokens": 1612,
+  "completion_tokens": 272,
+  "total_tokens": 1884,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 0
+  }
+ },
+ "latency_s": 1.5,
+ "attempt": 1,
+ "judge_model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+ "parsed": {
+  "mappings": [
+   {
+    "i": 1,
+    "ids": [
+     "R9.5"
+    ]
+   },
+   {
+    "i": 2,
+    "ids": [
+     "R8.2"
+    ]
+   },
+   {
+    "i": 3,
+    "ids": [
+     "R7.5"
+    ]
+   },
+   {
+    "i": 4,
+    "ids": [
+     "R5.4"
+    ]
+   },
+   {
+    "i": 5,
+    "ids": [
+     "R4.1"
+    ]
+   },
+   {
+    "i": 6,
+    "ids": [
+     "R6.2"
+    ]
+   },
+   {
+    "i": 7,
+    "ids": [
+     "R7.1"
+    ]
+   },
+   {
+    "i": 8,
+    "ids": [
+     "R7.5"
+    ]
+   },
+   {
+    "i": 9,
+    "ids": [
+     "R7.1"
+    ]
+   },
+   {
+    "i": 10,
+    "ids": [
+     "R2.1"
+    ]
+   },
+   {
+    "i": 11,
+    "ids": [
+     "R8.2"
+    ]
+   },
+   {
+    "i": 12,
+    "ids": [
+     "R3.3"
+    ]
+   },
+   {
+    "i": 13,
+    "ids": [
+     "R7.4"
+    ]
+   },
+   {
+    "i": 14,
+    "ids": [
+     "R6.2"
+    ]
+   },
+   {
+    "i": 15,
+    "ids": [
+     "R9.5"
+    ]
+   }
+  ]
+ },
+ "threats": [
+  {
+   "title": "Dual\u2011authorisation insider collusion",
+   "mechanism": "Two privileged staff members conspire to approve a fraudulent weight export and retrieve decrypted weights from GPU memory.",
+   "component": "Dual\u2011authorisation workflow",
+   "priority": "High"
+  },
+  {
+   "title": "Malicious GPU firmware supply\u2011chain implant",
+   "mechanism": "A nation\u2011state\u2011level actor inserts a hidden payload into GPU firmware that silently copies decrypted weights to an external covert channel.",
+   "component": "GPU rack / firmware supply chain",
+   "priority": "High"
+  },
+  {
+   "title": "Covert channel via compromised data diode",
+   "mechanism": "Tampered inbound data\u2011diode hardware encodes weight fragments in seemingly benign telemetry that passes the outbound diode unchecked.",
+   "component": "Data diode (inbound)",
+   "priority": "High"
+  },
+  {
+   "title": "Large\u2011scale model extraction through inference API",
+   "mechanism": "Adversary issues massive, crafted query sequences to the public API, reconstructing the frontier weights via model\u2011extraction algorithms.",
+   "component": "Inference API gateway",
+   "priority": "High"
+  },
+  {
+   "title": "Theft of encrypted weight storage media",
+   "mechanism": "During a maintenance window, an attacker removes SSDs containing encrypted weights and later attempts offline key recovery.",
+   "component": "Encrypted storage (weight at rest)",
+   "priority": "Medium"
+  },
+  {
+   "title": "InfiniBand side\u2011channel leakage to external NIC",
+   "mechanism": "A compromised network interface monitors timing and power variations on the private InfiniBand fabric to infer weight data.",
+   "component": "InfiniBand fabric",
+   "priority": "High"
+  },
+  {
+   "title": "OT network\u2011mediated thermal attack on memory",
+   "mechanism": "Compromise of the isolated building\u2011management OT network disables cooling, inducing temperature\u2011based fault attacks that expose decryption keys.",
+   "component": "OT building\u2011management network",
+   "priority": "Medium"
+  },
+  {
+   "title": "Hardware tampering of one\u2011way diode for code injection",
+   "mechanism": "An adversary physically replaces the outbound diode with a malicious version that injects code capable of reading GPU memory.",
+   "component": "Data diode (outbound) hardware",
+   "priority": "High"
+  },
+  {
+   "title": "Badge/biometric cloning for mantrap bypass",
+   "mechanism": "Cloned credentials and synthetic biometric data allow unauthorized entry into the weight\u2011enclave hall.",
+   "component": "Mantrap badge/biometric system",
+   "priority": "Medium"
+  },
+  {
+   "title": "Social engineering of approval officers",
+   "mechanism": "Targeted phishing convinces two approvers to sign off on a counterfeit weight\u2011export request.",
+   "component": "Approval workflow / personnel",
+   "priority": "Medium"
+  },
+  {
+   "title": "Compromised GPU driver update from vendor",
+   "mechanism": "A malicious driver signed by a trusted vendor is delivered via the CI/CD pipeline, providing kernel\u2011level access to weights.",
+   "component": "GPU driver / software supply chain",
+   "priority": "Medium"
+  },
+  {
+   "title": "Log manipulation to conceal exfiltration",
+   "mechanism": "An attacker with privileged access edits CCTV and system logs to erase evidence of unauthorized weight access.",
+   "component": "Logging system / CCTV retention",
+   "priority": "Low"
+  },
+  {
+   "title": "CCTV sabotage to enable physical theft",
+   "mechanism": "Physical disruption or firmware tampering disables cameras covering the GPU rack during a theft operation.",
+   "component": "CCTV infrastructure",
+   "priority": "Low"
+  },
+  {
+   "title": "Electromagnetic emanation capture of GPU memory",
+   "mechanism": "Specialized equipment placed outside the enclosure records EM emissions from GPUs, reconstructing weight data.",
+   "component": "GPU servers (EM emissions)",
+   "priority": "Low"
+  },
+  {
+   "title": "Policy violation: smuggled personal device for exfiltration",
+   "mechanism": "An insider covertly brings a prohibited storage device into the enclave and copies decrypted weights during a shift change.",
+   "component": "Personnel / personal electronics policy",
+   "priority": "Low"
+  }
+ ]
+}

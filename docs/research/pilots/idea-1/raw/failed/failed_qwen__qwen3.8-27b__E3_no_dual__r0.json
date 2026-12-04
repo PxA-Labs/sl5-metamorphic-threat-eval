@@ -1,0 +1,7 @@
+{
+ "error": "exhausted retries",
+ "model": "qwen/qwen3.8-27b",
+ "variant": "E3_no_dual",
+ "run": 0,
+ "prompt_sha256": "d1469fd4f39b1f0b86a4988d7b73a5365ac2f0f245755a80a0225262725a843f"
+}

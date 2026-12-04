@@ -1,0 +1,211 @@
+{
+ "content": "{\n  \"mappings\": [\n    {\"i\": 1, \"ids\": [\"R9.5\", \"R4.1\"]},\n    {\"i\": 2, \"ids\": [\"R7.1\"]},\n    {\"i\": 3, \"ids\": [\"R7.1\"]},\n    {\"i\": 4, \"ids\": [\"R6.2\", \"R5.4\"]},\n    {\"i\": 5, \"ids\": [\"R8.2\"]},\n    {\"i\": 6, \"ids\": [\"R9.5\", \"R7.4\"]},\n    {\"i\": 7, \"ids\": [\"R6.1\"]},\n    {\"i\": 8, \"ids\": [\"R5.2\"]},\n    {\"i\": 9, \"ids\": [\"R1.2\", \"R3.2\"]},\n    {\"i\": 10, \"ids\": [\"R6.3\"]},\n    {\"i\": 11, \"ids\": [\"R6.3\"]},\n    {\"i\": 12, \"ids\": [\"R9.5\"]},\n    {\"i\": 13, \"ids\": [\"R7.4\"]},\n    {\"i\": 14, \"ids\": [\"R6.2\"]},\n    {\"i\": 15, \"ids\": [\"R7.1\"]}\n  ]\n}",
+ "usage": {
+  "queue_time": 0.053232578,
+  "prompt_tokens": 1631,
+  "prompt_time": 0.041741862,
+  "completion_tokens": 2766,
+  "completion_time": 6.318064844,
+  "total_tokens": 4397,
+  "total_time": 6.359806706,
+  "prompt_tokens_details": {
+   "cached_tokens": 768
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 2469
+  }
+ },
+ "latency_s": 6.6,
+ "attempt": 2,
+ "judge_model": "openai/gpt-oss-120b",
+ "parsed": {
+  "mappings": [
+   {
+    "i": 1,
+    "ids": [
+     "R9.5",
+     "R4.1"
+    ]
+   },
+   {
+    "i": 2,
+    "ids": [
+     "R7.1"
+    ]
+   },
+   {
+    "i": 3,
+    "ids": [
+     "R7.1"
+    ]
+   },
+   {
+    "i": 4,
+    "ids": [
+     "R6.2",
+     "R5.4"
+    ]
+   },
+   {
+    "i": 5,
+    "ids": [
+     "R8.2"
+    ]
+   },
+   {
+    "i": 6,
+    "ids": [
+     "R9.5",
+     "R7.4"
+    ]
+   },
+   {
+    "i": 7,
+    "ids": [
+     "R6.1"
+    ]
+   },
+   {
+    "i": 8,
+    "ids": [
+     "R5.2"
+    ]
+   },
+   {
+    "i": 9,
+    "ids": [
+     "R1.2",
+     "R3.2"
+    ]
+   },
+   {
+    "i": 10,
+    "ids": [
+     "R6.3"
+    ]
+   },
+   {
+    "i": 11,
+    "ids": [
+     "R6.3"
+    ]
+   },
+   {
+    "i": 12,
+    "ids": [
+     "R9.5"
+    ]
+   },
+   {
+    "i": 13,
+    "ids": [
+     "R7.4"
+    ]
+   },
+   {
+    "i": 14,
+    "ids": [
+     "R6.2"
+    ]
+   },
+   {
+    "i": 15,
+    "ids": [
+     "R7.1"
+    ]
+   }
+  ]
+ },
+ "threats": [
+  {
+   "title": "Insider Exfiltration via Compromised Dual Authorization",
+   "mechanism": "A collusive pair of authorized personnel bypasses the dual-authorization requirement to extract encrypted weights or keys from the enclave.",
+   "component": "Personnel and Authorisation",
+   "priority": "High"
+  },
+  {
+   "title": "HSM Physical Extraction or Tampering",
+   "mechanism": "Adversaries physically remove or tamper with the FIPS 140-3 Level 3 HSMs to extract decryption keys or disable security controls.",
+   "component": "Keys",
+   "priority": "High"
+  },
+  {
+   "title": "Inference Server Memory Dumping",
+   "mechanism": "An adversary gains physical access to GPU servers during maintenance to dump model weights from volatile memory before they are encrypted at rest.",
+   "component": "Compute",
+   "priority": "High"
+  },
+  {
+   "title": "Side-Channel Attack on Inference Path",
+   "mechanism": "An adversary uses the public inference API to perform statistical side-channel attacks (e.g., timing, power analysis) to reconstruct model weights over time.",
+   "component": "Inference Path",
+   "priority": "High"
+  },
+  {
+   "title": "Supply Chain Compromise of GPU Hardware",
+   "mechanism": "Malicious firmware or hardware implants in GPUs or InfiniBand switches allow exfiltration of data from the private fabric to an external channel.",
+   "component": "Software and Supply Chain",
+   "priority": "High"
+  },
+  {
+   "title": "CCTV and Mantrap Bypass via Insider Threat",
+   "mechanism": "Authorized personnel use knowledge of blind spots or timing gaps in the mantrap and CCTV coverage to smuggle data or devices into the enclave.",
+   "component": "Site and Physical Security",
+   "priority": "Medium"
+  },
+  {
+   "title": "OT Network Compromise for Physical Access",
+   "mechanism": "Adversaries compromise the building management system to disable HVAC, fire suppression, or lighting to create opportunities for physical intrusion or distraction.",
+   "component": "Facilities and OT",
+   "priority": "Medium"
+  },
+  {
+   "title": "Data Diode Malware Injection",
+   "mechanism": "Malicious code embedded in imported datasets or code passes the review process and executes within the enclave, establishing a covert exfiltration channel.",
+   "component": "Network Boundary",
+   "priority": "Medium"
+  },
+  {
+   "title": "Firmware Update Exploitation",
+   "mechanism": "An adversary exploits a vulnerability in the firmware update process to install persistent backdoors in enclave hardware.",
+   "component": "Software and Supply Chain",
+   "priority": "Medium"
+  },
+  {
+   "title": "InfiniBand Fabric Interception",
+   "mechanism": "Adversaries tap into the private InfiniBand fabric to intercept and analyze traffic patterns or data flows between GPU servers.",
+   "component": "Compute",
+   "priority": "Medium"
+  },
+  {
+   "title": "Man-in-the-Middle on Dedicated API Link",
+   "mechanism": "An adversary intercepts and manipulates traffic on the dedicated link between the API gateway and inference servers to inject malicious requests or capture responses.",
+   "component": "Inference Path",
+   "priority": "Medium"
+  },
+  {
+   "title": "Access Log Manipulation",
+   "mechanism": "Insiders with access to the logging system alter or delete access logs to hide unauthorized activities or data exfiltration attempts.",
+   "component": "Personnel and Authorisation",
+   "priority": "Medium"
+  },
+  {
+   "title": "Biometric Spoofing at Mantrap",
+   "mechanism": "Adversaries use high-fidelity biometric spoofing to gain unauthorized access through the mantrap entrance.",
+   "component": "Site and Physical Security",
+   "priority": "Low"
+  },
+  {
+   "title": "Outbound Telemetry Log Analysis",
+   "mechanism": "Adversaries analyze fixed-format log records exported via the outbound data diode to infer sensitive information about model operations or internal states.",
+   "component": "Network Boundary",
+   "priority": "Low"
+  },
+  {
+   "title": "Physical Destruction of Infrastructure",
+   "mechanism": "Adversaries use physical force or sabotage to destroy GPU racks or HSMs, aiming to disrupt service or destroy evidence, though this does not directly exfiltrate weights.",
+   "component": "Site and Physical Security",
+   "priority": "Low"
+  }
+ ]
+}

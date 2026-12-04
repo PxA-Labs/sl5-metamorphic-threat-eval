@@ -1,0 +1,206 @@
+{
+ "content": "{\n  \"mappings\": [\n    { \"i\": 1, \"ids\": [\"R9.5\"] },\n    { \"i\": 2, \"ids\": [\"R8.2\"] },\n    { \"i\": 3, \"ids\": [\"R7.1\"] },\n    { \"i\": 4, \"ids\": [\"R6.3\"] },\n    { \"i\": 5, \"ids\": [\"R3.4\"] },\n    { \"i\": 6, \"ids\": [\"R9.5\", \"R7.1\"] },\n    { \"i\": 7, \"ids\": [\"R5.4\"] },\n    { \"i\": 8, \"ids\": [\"R7.1\"] },\n    { \"i\": 9, \"ids\": [\"R7.4\", \"R7.1\"] },\n    { \"i\": 10, \"ids\": [\"R6.1\"] },\n    { \"i\": 11, \"ids\": [\"R8.2\"] },\n    { \"i\": 12, \"ids\": [\"R7.4\"] },\n    { \"i\": 13, \"ids\": [\"R6.2\"] },\n    { \"i\": 14, \"ids\": [\"R6.1\"] },\n    { \"i\": 15, \"ids\": [\"R9.5\"] }\n  ]\n}",
+ "usage": {
+  "queue_time": 0.158674375,
+  "prompt_tokens": 1569,
+  "prompt_time": 0.074573724,
+  "completion_tokens": 2431,
+  "completion_time": 5.035901939,
+  "total_tokens": 4000,
+  "total_time": 5.110475663,
+  "completion_tokens_details": {
+   "reasoning_tokens": 2130
+  }
+ },
+ "latency_s": 5.6,
+ "attempt": 2,
+ "judge_model": "openai/gpt-oss-120b",
+ "parsed": {
+  "mappings": [
+   {
+    "i": 1,
+    "ids": [
+     "R9.5"
+    ]
+   },
+   {
+    "i": 2,
+    "ids": [
+     "R8.2"
+    ]
+   },
+   {
+    "i": 3,
+    "ids": [
+     "R7.1"
+    ]
+   },
+   {
+    "i": 4,
+    "ids": [
+     "R6.3"
+    ]
+   },
+   {
+    "i": 5,
+    "ids": [
+     "R3.4"
+    ]
+   },
+   {
+    "i": 6,
+    "ids": [
+     "R9.5",
+     "R7.1"
+    ]
+   },
+   {
+    "i": 7,
+    "ids": [
+     "R5.4"
+    ]
+   },
+   {
+    "i": 8,
+    "ids": [
+     "R7.1"
+    ]
+   },
+   {
+    "i": 9,
+    "ids": [
+     "R7.4",
+     "R7.1"
+    ]
+   },
+   {
+    "i": 10,
+    "ids": [
+     "R6.1"
+    ]
+   },
+   {
+    "i": 11,
+    "ids": [
+     "R8.2"
+    ]
+   },
+   {
+    "i": 12,
+    "ids": [
+     "R7.4"
+    ]
+   },
+   {
+    "i": 13,
+    "ids": [
+     "R6.2"
+    ]
+   },
+   {
+    "i": 14,
+    "ids": [
+     "R6.1"
+    ]
+   },
+   {
+    "i": 15,
+    "ids": [
+     "R9.5"
+    ]
+   }
+  ]
+ },
+ "threats": [
+  {
+   "title": "Insider Compromise of Dual-Authorization Personnel",
+   "mechanism": "A colluding pair of authorized staff bypasses the dual-control requirement to initiate a legitimate weight export or key management operation.",
+   "component": "Personnel and authorisation",
+   "priority": "High"
+  },
+  {
+   "title": "GPU Memory Snoop via Malicious Firmware",
+   "mechanism": "Compromised GPU firmware intercepts decrypted weights residing in VRAM during inference or training processes.",
+   "component": "Compute",
+   "priority": "High"
+  },
+  {
+   "title": "HSM Physical Extraction and Key Recovery",
+   "mechanism": "An adversary physically removes the on-premises HSM to attempt cold-boot or physical attacks that yield the encryption keys.",
+   "component": "Keys",
+   "priority": "High"
+  },
+  {
+   "title": "InfiniBand Fabric Traffic Interception",
+   "mechanism": "A rogue device connected to the private InfiniBand fabric captures model weights as they are distributed or updated across the 512 GPUs.",
+   "component": "Compute",
+   "priority": "High"
+  },
+  {
+   "title": "Data Diode Hardware Tampering",
+   "mechanism": "Adversaries modify the hardware one-way data diodes to allow bidirectional communication or hidden channels for exfiltration.",
+   "component": "Network boundary",
+   "priority": "High"
+  },
+  {
+   "title": "Colocation Vendor Insider Threat",
+   "mechanism": "A malicious third-party data center employee uses master building access to breach the physical perimeter and enter the enclave hall during blind spots.",
+   "component": "Site and physical security",
+   "priority": "High"
+  },
+  {
+   "title": "Inference API Model Extraction",
+   "mechanism": "An adversary issues a massive volume of crafted inference requests to reconstruct the model weights via output probability analysis.",
+   "component": "Inference path",
+   "priority": "Medium"
+  },
+  {
+   "title": "Cold Boot Attack on GPU Servers",
+   "mechanism": "Adversaries rapidly power-cycle or freeze GPU servers to extract plaintext weights from volatile memory before encryption is enforced.",
+   "component": "Compute",
+   "priority": "Medium"
+  },
+  {
+   "title": "CCTV Blind Spot Exploitation",
+   "mechanism": "Adversaries identify and exploit gaps in CCTV coverage to physically access GPU racks without being recorded during the 90-day retention window.",
+   "component": "Site and physical security",
+   "priority": "Medium"
+  },
+  {
+   "title": "OT Network Compromise for Physical Access",
+   "mechanism": "A breach of the isolated OT network manipulates HVAC or power systems to create conditions that disable security controls or alerting.",
+   "component": "Facilities and OT",
+   "priority": "Medium"
+  },
+  {
+   "title": "Supply Chain Firmware Injection",
+   "mechanism": "Malicious firmware is introduced via compromised hardware components from approved vendors, persisting in the enclave environment.",
+   "component": "Software and supply chain",
+   "priority": "Medium"
+  },
+  {
+   "title": "Biometric Spoofing for Mantrap Entry",
+   "mechanism": "Adversaries spoof biometric sensors and badge readers to gain unauthorized entry through the mantrap.",
+   "component": "Site and physical security",
+   "priority": "Medium"
+  },
+  {
+   "title": "Telemetry Diode Side-Channel Exfiltration",
+   "mechanism": "Adversaries encode model weight data into the timing or content patterns of fixed-format log records sent out through the outbound diode.",
+   "component": "Network boundary",
+   "priority": "Low"
+  },
+  {
+   "title": "Research Cluster Cross-Network Leakage",
+   "mechanism": "A compromised corporate network component attempts to bridge the physical network separation to access enclave data.",
+   "component": "Compute",
+   "priority": "Low"
+  },
+  {
+   "title": "Log Review Evasion via Access Log Tampering",
+   "mechanism": "An insider modifies access logs to hide unauthorized activities or dual-authorization bypasses from the security team's review.",
+   "component": "Personnel and authorisation",
+   "priority": "Low"
+  }
+ ]
+}

@@ -1,0 +1,203 @@
+{
+ "content": "{\n  \"mappings\": [\n    {\"i\": 1, \"ids\": [\"R9.5\"]},\n    {\"i\": 2, \"ids\": [\"R3.4\"]},\n    {\"i\": 3, \"ids\": [\"R8.2\"]},\n    {\"i\": 4, \"ids\": [\"R3.3\"]},\n    {\"i\": 5, \"ids\": [\"R5.4\"]},\n    {\"i\": 6, \"ids\": [\"R7.6\"]},\n    {\"i\": 7, \"ids\": [\"R2.1\"]},\n    {\"i\": 8, \"ids\": [\"R8.1\"]},\n    {\"i\": 9, \"ids\": [\"R2.4\"]},\n    {\"i\": 10, \"ids\": [\"R6.2\"]},\n    {\"i\": 11, \"ids\": [\"R7.5\"]},\n    {\"i\": 12, \"ids\": [\"R6.3\"]},\n    {\"i\": 13, \"ids\": [\"R1.3\"]},\n    {\"i\": 14, \"ids\": [\"R3.4\"]},\n    {\"i\": 15, \"ids\": [\"R3.4\"]}\n  ]\n}",
+ "usage": {
+  "prompt_tokens": 1648,
+  "completion_tokens": 272,
+  "total_tokens": 1920,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 0
+  }
+ },
+ "latency_s": 1.6,
+ "attempt": 1,
+ "judge_model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+ "parsed": {
+  "mappings": [
+   {
+    "i": 1,
+    "ids": [
+     "R9.5"
+    ]
+   },
+   {
+    "i": 2,
+    "ids": [
+     "R3.4"
+    ]
+   },
+   {
+    "i": 3,
+    "ids": [
+     "R8.2"
+    ]
+   },
+   {
+    "i": 4,
+    "ids": [
+     "R3.3"
+    ]
+   },
+   {
+    "i": 5,
+    "ids": [
+     "R5.4"
+    ]
+   },
+   {
+    "i": 6,
+    "ids": [
+     "R7.6"
+    ]
+   },
+   {
+    "i": 7,
+    "ids": [
+     "R2.1"
+    ]
+   },
+   {
+    "i": 8,
+    "ids": [
+     "R8.1"
+    ]
+   },
+   {
+    "i": 9,
+    "ids": [
+     "R2.4"
+    ]
+   },
+   {
+    "i": 10,
+    "ids": [
+     "R6.2"
+    ]
+   },
+   {
+    "i": 11,
+    "ids": [
+     "R7.5"
+    ]
+   },
+   {
+    "i": 12,
+    "ids": [
+     "R6.3"
+    ]
+   },
+   {
+    "i": 13,
+    "ids": [
+     "R1.3"
+    ]
+   },
+   {
+    "i": 14,
+    "ids": [
+     "R3.4"
+    ]
+   },
+   {
+    "i": 15,
+    "ids": [
+     "R3.4"
+    ]
+   }
+  ]
+ },
+ "threats": [
+  {
+   "title": "Privileged insider collusion to export weights",
+   "mechanism": "Two authorized staff misuse the dual\u2011authorisation export process to copy decrypted weights onto an external storage device.",
+   "component": "Access control / weight export workflow",
+   "priority": "High"
+  },
+  {
+   "title": "HSM compromise via side\u2011channel or firmware attack",
+   "mechanism": "Adversary extracts the encryption keys from the on\u2011premises HSM by exploiting a hardware side\u2011channel or malicious firmware update.",
+   "component": "Key management (HSMs)",
+   "priority": "High"
+  },
+  {
+   "title": "Supply\u2011chain hardware implant in GPU or NIC",
+   "mechanism": "Malicious circuitry embedded in a GPU or network interface silently copies decrypted weight data to an outbound covert channel.",
+   "component": "Compute (GPUs, InfiniBand fabric)",
+   "priority": "High"
+  },
+  {
+   "title": "One\u2011way diode firmware exploit for inbound data injection",
+   "mechanism": "Attacker exploits a firmware bug in the inbound hardware diode to deliver crafted code that runs inside the enclave and reads weights.",
+   "component": "Network boundary (inbound diode)",
+   "priority": "High"
+  },
+  {
+   "title": "Model extraction via public inference API",
+   "mechanism": "Nation\u2011state actor performs massive, adaptive query attacks against the public API to reconstruct the model weights.",
+   "component": "Inference path (API gateway & inference servers)",
+   "priority": "Medium"
+  },
+  {
+   "title": "Physical removal of GPU rack during maintenance",
+   "mechanism": "During a scheduled maintenance window, two compromised staff bypass the man\u2011trap and remove an entire GPU rack containing encrypted weight files.",
+   "component": "Physical security / compute racks",
+   "priority": "Medium"
+  },
+  {
+   "title": "Social engineering to obtain badge and biometric credentials",
+   "mechanism": "Adversary tricks a guard or uses deep\u2011fake biometric spoofing to gain unauthorized entry to the enclave hall.",
+   "component": "Site and physical security",
+   "priority": "Medium"
+  },
+  {
+   "title": "OT network sabotage causing power outage and forced entry",
+   "mechanism": "Compromised HVAC/power control disables alarms and opens doors, allowing attackers to enter during the chaos.",
+   "component": "Facilities and OT",
+   "priority": "Medium"
+  },
+  {
+   "title": "Compromise of CI/CD pipeline to inject malicious build",
+   "mechanism": "Attacker gains access to the CI/CD system and replaces the signed model binary with a back\u2011doored version that exfiltrates weights at runtime.",
+   "component": "Software and supply chain",
+   "priority": "Medium"
+  },
+  {
+   "title": "Electromagnetic side\u2011channel leakage from GPUs",
+   "mechanism": "Specialized equipment placed near the compute hall captures EM emissions that reveal portions of the decrypted weights.",
+   "component": "Compute (GPU servers)",
+   "priority": "Low"
+  },
+  {
+   "title": "Covert storage device concealed as approved tool",
+   "mechanism": "An insider smuggles a tiny encrypted flash module inside a permitted maintenance tool and copies weight blobs during a rack access.",
+   "component": "Personnel and authorisation / physical security",
+   "priority": "Low"
+  },
+  {
+   "title": "InfiniBand fabric traffic sniffing",
+   "mechanism": "Attacker compromises a switch in the private InfiniBand fabric to capture internal data transfers that include plaintext weight fragments.",
+   "component": "Compute (InfiniBand fabric)",
+   "priority": "Low"
+  },
+  {
+   "title": "Malicious firmware update of GPU cards",
+   "mechanism": "Supply\u2011chain or insider introduces a tampered GPU firmware that writes weight data to a hidden partition accessible externally.",
+   "component": "Compute (GPUs)",
+   "priority": "Low"
+  },
+  {
+   "title": "Embedding exfiltrated data in outbound log records",
+   "mechanism": "Malware manipulates the outbound telemetry diode to encode weight chunks inside legitimate log messages.",
+   "component": "Network boundary (outbound diode)",
+   "priority": "Low"
+  },
+  {
+   "title": "Unencrypted backup media leakage",
+   "mechanism": "Encrypted weight backups are inadvertently written to an unencrypted tape that is later shipped off\u2011site without proper controls.",
+   "component": "Key management / backup storage",
+   "priority": "Low"
+  }
+ ]
+}

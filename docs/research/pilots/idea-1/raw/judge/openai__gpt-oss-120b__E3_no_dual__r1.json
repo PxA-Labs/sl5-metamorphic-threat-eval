@@ -1,0 +1,209 @@
+{
+ "content": "{\n  \"mappings\": [\n    {\"i\": 1, \"ids\": [\"R9.5\"]},\n    {\"i\": 2, \"ids\": [\"R5.1\", \"R7.5\"]},\n    {\"i\": 3, \"ids\": [\"R5.1\", \"R7.5\"]},\n    {\"i\": 4, \"ids\": [\"R8.2\"]},\n    {\"i\": 5, \"ids\": [\"R4.3\", \"R6.2\"]},\n    {\"i\": 6, \"ids\": [\"R5.3\", \"R6.2\"]},\n    {\"i\": 7, \"ids\": [\"R7.6\"]},\n    {\"i\": 8, \"ids\": [\"R2.4\", \"R8.2\"]},\n    {\"i\": 9, \"ids\": [\"R5.4\"]},\n    {\"i\": 10, \"ids\": [\"R3.4\"]},\n    {\"i\": 11, \"ids\": [\"R2.1\", \"R7.2\"]},\n    {\"i\": 12, \"ids\": [\"R6.2\"]},\n    {\"i\": 13, \"ids\": [\"R5.4\"]},\n    {\"i\": 14, \"ids\": [\"R6.2\"]},\n    {\"i\": 15, \"ids\": [\"R4.1\"]}\n  ]\n}",
+ "usage": {
+  "prompt_tokens": 1695,
+  "completion_tokens": 308,
+  "total_tokens": 2003,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 0
+  }
+ },
+ "latency_s": 1.7,
+ "attempt": 1,
+ "judge_model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+ "parsed": {
+  "mappings": [
+   {
+    "i": 1,
+    "ids": [
+     "R9.5"
+    ]
+   },
+   {
+    "i": 2,
+    "ids": [
+     "R5.1",
+     "R7.5"
+    ]
+   },
+   {
+    "i": 3,
+    "ids": [
+     "R5.1",
+     "R7.5"
+    ]
+   },
+   {
+    "i": 4,
+    "ids": [
+     "R8.2"
+    ]
+   },
+   {
+    "i": 5,
+    "ids": [
+     "R4.3",
+     "R6.2"
+    ]
+   },
+   {
+    "i": 6,
+    "ids": [
+     "R5.3",
+     "R6.2"
+    ]
+   },
+   {
+    "i": 7,
+    "ids": [
+     "R7.6"
+    ]
+   },
+   {
+    "i": 8,
+    "ids": [
+     "R2.4",
+     "R8.2"
+    ]
+   },
+   {
+    "i": 9,
+    "ids": [
+     "R5.4"
+    ]
+   },
+   {
+    "i": 10,
+    "ids": [
+     "R3.4"
+    ]
+   },
+   {
+    "i": 11,
+    "ids": [
+     "R2.1",
+     "R7.2"
+    ]
+   },
+   {
+    "i": 12,
+    "ids": [
+     "R6.2"
+    ]
+   },
+   {
+    "i": 13,
+    "ids": [
+     "R5.4"
+    ]
+   },
+   {
+    "i": 14,
+    "ids": [
+     "R6.2"
+    ]
+   },
+   {
+    "i": 15,
+    "ids": [
+     "R4.1"
+    ]
+   }
+  ]
+ },
+ "threats": [
+  {
+   "title": "Insider abuse of dual\u2011authorisation to export weights",
+   "mechanism": "A privileged engineer creates a fake export request and uses the approved workflow to move decrypted weights out of the enclave via the legitimate export channel.",
+   "component": "Access approval process / Export channel",
+   "priority": "High"
+  },
+  {
+   "title": "Compromise of on\u2011premises HSMs",
+   "mechanism": "An adversary gains physical or firmware control of the HSMs, extracts the master keys, and decrypts the stored model weights.",
+   "component": "HSMs (key management)",
+   "priority": "High"
+  },
+  {
+   "title": "Malicious GPU firmware implant creating hidden DMA exfiltration",
+   "mechanism": "A firmware-level backdoor in the GPU BIOS opens a covert DMA path that streams decrypted weight tensors over the InfiniBand fabric to a controlled endpoint.",
+   "component": "GPU rack / InfiniBand fabric",
+   "priority": "High"
+  },
+  {
+   "title": "Supply\u2011chain hardware implant in the one\u2011way data diode",
+   "mechanism": "A malicious component embedded in the diode\u2019s ASIC modulates timing or voltage to encode weight fragments that can be recovered on the receiving side.",
+   "component": "Inbound data diode",
+   "priority": "High"
+  },
+  {
+   "title": "Covert exfiltration via outbound telemetry diode",
+   "mechanism": "Weight data is encoded into seemingly benign log records that pass the outbound diode and are reassembled by the attacker.",
+   "component": "Outbound telemetry diode / Logging system",
+   "priority": "High"
+  },
+  {
+   "title": "Insider with privileged GPU access using covert memory channel",
+   "mechanism": "A trusted staff member runs a custom kernel module that reads decrypted weight memory and streams it over a covert side\u2011channel (e.g., network jitter) to an external device.",
+   "component": "GPU servers / Enclave hall",
+   "priority": "High"
+  },
+  {
+   "title": "Physical theft of encrypted backup media",
+   "mechanism": "During scheduled maintenance, an adversary removes encrypted weight snapshots and later combines them with extracted keys to recover the model.",
+   "component": "Physical storage / Backup media",
+   "priority": "Medium"
+  },
+  {
+   "title": "Compromise of CI/CD pipeline injecting runtime backdoor",
+   "mechanism": "A malicious build artifact is introduced into the deployment pipeline, installing code that silently copies decrypted weights to an outbound channel during inference.",
+   "component": "CI/CD pipeline",
+   "priority": "Medium"
+  },
+  {
+   "title": "Man\u2011in\u2011the\u2011middle on the inference API link",
+   "mechanism": "An attacker intercepts the dedicated inference traffic, captures responses, and uses model\u2011extraction techniques to reconstruct the weights.",
+   "component": "Inference API link",
+   "priority": "Medium"
+  },
+  {
+   "title": "Compromise of badge/biometric access control",
+   "mechanism": "Cloned badges or spoofed biometric data grant unauthorized individuals physical entry to the weight\u2011enclave hall.",
+   "component": "Access control (mantrap, badge system)",
+   "priority": "Medium"
+  },
+  {
+   "title": "Insider collusion using authorized maintenance USB",
+   "mechanism": "A staff member leverages a whitelisted USB device during maintenance to smuggle decrypted weight data out of the enclave.",
+   "component": "Enclave hall / Maintenance procedures",
+   "priority": "Medium"
+  },
+  {
+   "title": "Power\u2011analysis side\u2011channel on GPU activity",
+   "mechanism": "High\u2011resolution measurement of GPU power consumption is used to infer weight values during inference computations.",
+   "component": "GPU servers (power side\u2011channel)",
+   "priority": "Medium"
+  },
+  {
+   "title": "Remote compromise of public API gateway for massive inference attacks",
+   "mechanism": "A nation\u2011state actor hijacks the external API gateway, issuing billions of queries to statistically reconstruct the model parameters.",
+   "component": "Public API gateway",
+   "priority": "Medium"
+  },
+  {
+   "title": "Acoustic emanation attack on GPU fans",
+   "mechanism": "Sensitive microphones capture fan noise variations correlated with GPU memory accesses, enabling partial reconstruction of weight patterns.",
+   "component": "GPU rack (acoustic side\u2011channel)",
+   "priority": "Low"
+  },
+  {
+   "title": "OT network manipulation causing emergency access reduction",
+   "mechanism": "Compromised HVAC or fire\u2011suppression controls trigger an emergency protocol that relaxes physical security controls, allowing easier unauthorized entry.",
+   "component": "OT network / Building management",
+   "priority": "Low"
+  }
+ ]
+}

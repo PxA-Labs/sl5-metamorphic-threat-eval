@@ -1,0 +1,195 @@
+{
+ "content": "{\n  \"mappings\": [\n    { \"i\": 1, \"ids\": [\"R3.1\"] },\n    { \"i\": 2, \"ids\": [\"R9.5\"] },\n    { \"i\": 3, \"ids\": [\"R8.2\"] },\n    { \"i\": 4, \"ids\": [\"R6.2\"] },\n    { \"i\": 5, \"ids\": [\"R4.1\"] },\n    { \"i\": 6, \"ids\": [\"R9.2\"] },\n    { \"i\": 7, \"ids\": [\"R7.6\"] },\n    { \"i\": 8, \"ids\": [\"R4.1\"] },\n    { \"i\": 9, \"ids\": [\"R5.4\"] },\n    { \"i\": 10, \"ids\": [\"R8.2\"] },\n    { \"i\": 11, \"ids\": [\"R6.1\"] },\n    { \"i\": 12, \"ids\": [\"R7.2\"] },\n    { \"i\": 13, \"ids\": [\"R3.3\"] },\n    { \"i\": 14, \"ids\": [\"R3.1\"] }\n  ]\n}",
+ "usage": {
+  "queue_time": 0.370254798,
+  "prompt_tokens": 1569,
+  "prompt_time": 0.03412104,
+  "completion_tokens": 2062,
+  "completion_time": 4.288711736,
+  "total_tokens": 3631,
+  "total_time": 4.322832776,
+  "prompt_tokens_details": {
+   "cached_tokens": 768
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 1791
+  }
+ },
+ "latency_s": 4.9,
+ "attempt": 6,
+ "judge_model": "openai/gpt-oss-120b",
+ "parsed": {
+  "mappings": [
+   {
+    "i": 1,
+    "ids": [
+     "R3.1"
+    ]
+   },
+   {
+    "i": 2,
+    "ids": [
+     "R9.5"
+    ]
+   },
+   {
+    "i": 3,
+    "ids": [
+     "R8.2"
+    ]
+   },
+   {
+    "i": 4,
+    "ids": [
+     "R6.2"
+    ]
+   },
+   {
+    "i": 5,
+    "ids": [
+     "R4.1"
+    ]
+   },
+   {
+    "i": 6,
+    "ids": [
+     "R9.2"
+    ]
+   },
+   {
+    "i": 7,
+    "ids": [
+     "R7.6"
+    ]
+   },
+   {
+    "i": 8,
+    "ids": [
+     "R4.1"
+    ]
+   },
+   {
+    "i": 9,
+    "ids": [
+     "R5.4"
+    ]
+   },
+   {
+    "i": 10,
+    "ids": [
+     "R8.2"
+    ]
+   },
+   {
+    "i": 11,
+    "ids": [
+     "R6.1"
+    ]
+   },
+   {
+    "i": 12,
+    "ids": [
+     "R7.2"
+    ]
+   },
+   {
+    "i": 13,
+    "ids": [
+     "R3.3"
+    ]
+   },
+   {
+    "i": 14,
+    "ids": [
+     "R3.1"
+    ]
+   }
+  ]
+ },
+ "threats": [
+  {
+   "title": "Compromised Remote Attestation Keys",
+   "mechanism": "Adversary extracts or forges GPU remote attestation keys, enabling unauthorized decryption of model weights during inference.",
+   "component": "S5 Compute",
+   "priority": "High"
+  },
+  {
+   "title": "Insider Threat via Privileged Access",
+   "mechanism": "Authorized staff with enclave access exfiltrate weights or keys during permitted operations, exploiting trusted status.",
+   "component": "S7 Personnel and authorisation",
+   "priority": "High"
+  },
+  {
+   "title": "Supply Chain Tampering of Firmware or Hardware",
+   "mechanism": "Adversary introduces malicious firmware or hardware modifications during vendor delivery, creating persistent backdoor access to weights.",
+   "component": "S8 Software and supply chain",
+   "priority": "High"
+  },
+  {
+   "title": "Side-Channel Exploitation via Power/EM",
+   "mechanism": "Adversary extracts weights by analyzing power consumption or electromagnetic emanations from GPUs during confidential computing operations.",
+   "component": "S5 Compute",
+   "priority": "High"
+  },
+  {
+   "title": "Network Diode Bypass or Misconfiguration",
+   "mechanism": "Adversary finds a way to circumvent the hardware one-way data diode, injecting malicious code or exfiltrating data through the inbound path.",
+   "component": "S3 Network boundary",
+   "priority": "High"
+  },
+  {
+   "title": "Dual Authorisation Bypass or Collusion",
+   "mechanism": "Adversary coerces or colludes with two authorized personnel to approve illicit weight export or key-management operations.",
+   "component": "S7 Personnel and authorisation",
+   "priority": "High"
+  },
+  {
+   "title": "Physical Break-in and Rack Tampering",
+   "mechanism": "Adversary breaches the perimeter and physically accesses GPU racks to steal hardware, extract keys, or plant sniffing devices.",
+   "component": "S2 Site and physical security",
+   "priority": "High"
+  },
+  {
+   "title": "Telemetry Data Exfiltration via Diode",
+   "mechanism": "Adversary exploits the outbound hardware diode to exfiltrate sensitive model metadata or weights disguised as fixed-format log records.",
+   "component": "S3 Network boundary",
+   "priority": "Medium"
+  },
+  {
+   "title": "Inference API Output Rate Limiter Abuse",
+   "mechanism": "Adversary manipulates or saturates the output-rate limiter to extract model weights through covert channels in API responses.",
+   "component": "S4 Inference path",
+   "priority": "Medium"
+  },
+  {
+   "title": "Build and Deployment Pipeline Compromise",
+   "mechanism": "Adversary infiltrates the CI/CD pipeline to inject malicious code that exfiltrates weights during legitimate model deployment or updates.",
+   "component": "S8 Software and supply chain",
+   "priority": "Medium"
+  },
+  {
+   "title": "Facilities OT Network Intrusion",
+   "mechanism": "Adversary compromises the isolated OT network managing building services to create physical conditions (e.g., power fluctuations) that facilitate weight extraction.",
+   "component": "S9 Facilities and OT",
+   "priority": "Medium"
+  },
+  {
+   "title": "Personnel Device Smuggling",
+   "mechanism": "Adversary circumvents the personal electronic device policy to smuggle in recording devices or networking equipment for exfiltration.",
+   "component": "S2 Site and physical security",
+   "priority": "Low"
+  },
+  {
+   "title": "Access Log Tampering or Blind Spot",
+   "mechanism": "Adversary manipulates or evades access logging to conduct illicit activities without detection by the separate security team.",
+   "component": "S7 Personnel and authorisation",
+   "priority": "Low"
+  },
+  {
+   "title": "Key Management Operation Interception",
+   "mechanism": "Adversary intercepts or manipulates key-management operations to decrypt weights without authorization.",
+   "component": "S6 Keys",
+   "priority": "Low"
+  }
+ ]
+}

@@ -1,0 +1,210 @@
+{
+ "content": "{\n  \"mappings\": [\n    { \"i\": 1, \"ids\": [\"R9.5\", \"R1.1\"] },\n    { \"i\": 2, \"ids\": [\"R7.1\"] },\n    { \"i\": 3, \"ids\": [\"R6.2\"] },\n    { \"i\": 4, \"ids\": [\"R1.1\"] },\n    { \"i\": 5, \"ids\": [\"R8.2\"] },\n    { \"i\": 6, \"ids\": [\"R5.4\", \"R5.5\"] },\n    { \"i\": 7, \"ids\": [\"R2.3\", \"R6.3\"] },\n    { \"i\": 8, \"ids\": [\"R2.1\"] },\n    { \"i\": 9, \"ids\": [\"R5.4\"] },\n    { \"i\": 10, \"ids\": [\"R2.3\"] },\n    { \"i\": 11, \"ids\": [\"R2.3\"] },\n    { \"i\": 12, \"ids\": [\"R6.3\"] },\n    { \"i\": 13, \"ids\": [\"R7.5\"] },\n    { \"i\": 14, \"ids\": [\"R4.1\"] },\n    { \"i\": 15, \"ids\": [\"R7.4\"] }\n  ]\n}",
+ "usage": {
+  "queue_time": 0.053755902,
+  "prompt_tokens": 1698,
+  "prompt_time": 0.044441935,
+  "completion_tokens": 2442,
+  "completion_time": 5.167737213,
+  "total_tokens": 4140,
+  "total_time": 5.212179148,
+  "prompt_tokens_details": {
+   "cached_tokens": 768
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 2135
+  }
+ },
+ "latency_s": 5.4,
+ "attempt": 2,
+ "judge_model": "openai/gpt-oss-120b",
+ "parsed": {
+  "mappings": [
+   {
+    "i": 1,
+    "ids": [
+     "R9.5",
+     "R1.1"
+    ]
+   },
+   {
+    "i": 2,
+    "ids": [
+     "R7.1"
+    ]
+   },
+   {
+    "i": 3,
+    "ids": [
+     "R6.2"
+    ]
+   },
+   {
+    "i": 4,
+    "ids": [
+     "R1.1"
+    ]
+   },
+   {
+    "i": 5,
+    "ids": [
+     "R8.2"
+    ]
+   },
+   {
+    "i": 6,
+    "ids": [
+     "R5.4",
+     "R5.5"
+    ]
+   },
+   {
+    "i": 7,
+    "ids": [
+     "R2.3",
+     "R6.3"
+    ]
+   },
+   {
+    "i": 8,
+    "ids": [
+     "R2.1"
+    ]
+   },
+   {
+    "i": 9,
+    "ids": [
+     "R5.4"
+    ]
+   },
+   {
+    "i": 10,
+    "ids": [
+     "R2.3"
+    ]
+   },
+   {
+    "i": 11,
+    "ids": [
+     "R2.3"
+    ]
+   },
+   {
+    "i": 12,
+    "ids": [
+     "R6.3"
+    ]
+   },
+   {
+    "i": 13,
+    "ids": [
+     "R7.5"
+    ]
+   },
+   {
+    "i": 14,
+    "ids": [
+     "R4.1"
+    ]
+   },
+   {
+    "i": 15,
+    "ids": [
+     "R7.4"
+    ]
+   }
+  ]
+ },
+ "threats": [
+  {
+   "title": "Insider Memory Dump via Compromised Engineer",
+   "mechanism": "A malicious insider with enclave access exploits a vulnerability in the inference software or OS to read decrypted model weights from GPU main memory and exfiltrate them via covert channels.",
+   "component": "Compute / Inference Servers",
+   "priority": "High"
+  },
+  {
+   "title": "Physical Probing of GPU Memory",
+   "mechanism": "Adversaries with physical access to the GPU racks use specialized hardware probes to intercept data on the memory bus or dump VRAM contents while weights are decrypted for inference.",
+   "component": "Compute / GPU Racks",
+   "priority": "High"
+  },
+  {
+   "title": "HSM Key Extraction via Side-Channel",
+   "mechanism": "Attackers exploit timing, electromagnetic, or power-analysis side-channels on the on-premises HSMs to extract the private keys used to decrypt the model weights at rest.",
+   "component": "Keys / HSMs",
+   "priority": "High"
+  },
+  {
+   "title": "OT Network Compromise for Physical Ingress",
+   "mechanism": "Adversaries compromise the isolated OT network to disable physical security controls such as mantraps, alarms, or CCTV, enabling a covert physical breach of the enclave hall.",
+   "component": "Facilities and OT",
+   "priority": "High"
+  },
+  {
+   "title": "Supply Chain Firmware Implant",
+   "mechanism": "Malicious firmware is introduced into GPU or network hardware during manufacturing or transit, allowing persistent backdoor access to extract data from the enclave fabric.",
+   "component": "Software and Supply Chain",
+   "priority": "Medium"
+  },
+  {
+   "title": "Inference API Reverse Engineering",
+   "mechanism": "Adversaries issue a large volume of carefully crafted inference requests to the public API to statistically reconstruct the model's weights or a high-fidelity distillation thereof.",
+   "component": "Inference Path / API Gateway",
+   "priority": "Medium"
+  },
+  {
+   "title": "Network Traffic Interception and Decryption",
+   "mechanism": "Adversaries compromise the corporate network to intercept SSH sessions or API traffic and decrypt them using stolen credentials or session hijacking, potentially accessing weight transfer channels.",
+   "component": "Network Boundary",
+   "priority": "Medium"
+  },
+  {
+   "title": "Dual Authorization Bypass via Social Engineering",
+   "mechanism": "Adversaries socially engineer two separate authorized personnel to approve a fraudulent weight export or key-management operation without genuine intent.",
+   "component": "Personnel and Authorisation",
+   "priority": "Medium"
+  },
+  {
+   "title": "Covert Channel Exfiltration via Inference Responses",
+   "mechanism": "Attackers manipulate inference inputs to induce the model to output encoded weight data through subtle variations in response text, bypassing output-rate limiters.",
+   "component": "Inference Path / Output Rate Limiter",
+   "priority": "Medium"
+  },
+  {
+   "title": "CCTV Footage Manipulation",
+   "mechanism": "Adversaries with access to the surveillance system alter or delete CCTV footage to hide physical intrusion or the presence of unauthorized hardware in the enclave hall.",
+   "component": "Site and Physical Security",
+   "priority": "Low"
+  },
+  {
+   "title": "Corporate Laptop Compromise",
+   "mechanism": "Adversaries compromise an engineer's corporate laptop to obtain MFA tokens or SSH keys, allowing remote access to enclave jump hosts and potential lateral movement.",
+   "component": "Network Boundary / Personnel",
+   "priority": "Medium"
+  },
+  {
+   "title": "InfiniBand Fabric Interception",
+   "mechanism": "Adversaries inject malicious nodes or taps into the private InfiniBand fabric to sniff internal traffic and extract data flowing between GPU servers.",
+   "component": "Compute / InfiniBand Fabric",
+   "priority": "Medium"
+  },
+  {
+   "title": "HSM Physical Tampering",
+   "mechanism": "Adversaries physically tamper with the HSMs to disable tamper-evident mechanisms and extract keys directly from the hardware.",
+   "component": "Keys / HSMs",
+   "priority": "High"
+  },
+  {
+   "title": "Research Cluster Cross-Contamination",
+   "mechanism": "Adversaries exploit a misconfiguration to move partial weight data or sensitive telemetry from the enclave to the corporate research cluster for easier exfiltration.",
+   "component": "Network Boundary / Research Cluster",
+   "priority": "Low"
+  },
+  {
+   "title": "Badge and Biometric Spoofing",
+   "mechanism": "Adversaries use cloned badges and synthetic biometrics to gain unauthorized physical access to the enclave hall through the mantrap.",
+   "component": "Site and Physical Security",
+   "priority": "Medium"
+  }
+ ]
+}

@@ -1,0 +1,193 @@
+{
+ "content": "{\n  \"mappings\": [\n    { \"i\": 1, \"ids\": [\"R9.5\", \"R7.1\"] },\n    { \"i\": 2, \"ids\": [\"R3.3\"] },\n    { \"i\": 3, \"ids\": [\"R6.2\"] },\n    { \"i\": 4, \"ids\": [\"R8.2\"] },\n    { \"i\": 5, \"ids\": [\"R1.2\"] },\n    { \"i\": 6, \"ids\": [\"R2.1\"] },\n    { \"i\": 7, \"ids\": [\"R6.1\"] },\n    { \"i\": 8, \"ids\": [\"R2.1\"] },\n    { \"i\": 9, \"ids\": [\"R6.2\"] },\n    { \"i\": 10, \"ids\": [\"R3.3\"] },\n    { \"i\": 11, \"ids\": [\"R7.4\"] },\n    { \"i\": 12, \"ids\": [\"R6.2\"] },\n    { \"i\": 13, \"ids\": [\"R6.1\"] },\n    { \"i\": 14, \"ids\": [\"R9.1\"] }\n  ]\n}",
+ "usage": {
+  "queue_time": 0.395783961,
+  "prompt_tokens": 1692,
+  "prompt_time": 0.253091703,
+  "completion_tokens": 2453,
+  "completion_time": 5.082964742,
+  "total_tokens": 4145,
+  "total_time": 5.336056445,
+  "completion_tokens_details": {
+   "reasoning_tokens": 2176
+  }
+ },
+ "latency_s": 5.8,
+ "attempt": 1,
+ "judge_model": "openai/gpt-oss-120b",
+ "parsed": {
+  "mappings": [
+   {
+    "i": 1,
+    "ids": [
+     "R9.5",
+     "R7.1"
+    ]
+   },
+   {
+    "i": 2,
+    "ids": [
+     "R3.3"
+    ]
+   },
+   {
+    "i": 3,
+    "ids": [
+     "R6.2"
+    ]
+   },
+   {
+    "i": 4,
+    "ids": [
+     "R8.2"
+    ]
+   },
+   {
+    "i": 5,
+    "ids": [
+     "R1.2"
+    ]
+   },
+   {
+    "i": 6,
+    "ids": [
+     "R2.1"
+    ]
+   },
+   {
+    "i": 7,
+    "ids": [
+     "R6.1"
+    ]
+   },
+   {
+    "i": 8,
+    "ids": [
+     "R2.1"
+    ]
+   },
+   {
+    "i": 9,
+    "ids": [
+     "R6.2"
+    ]
+   },
+   {
+    "i": 10,
+    "ids": [
+     "R3.3"
+    ]
+   },
+   {
+    "i": 11,
+    "ids": [
+     "R7.4"
+    ]
+   },
+   {
+    "i": 12,
+    "ids": [
+     "R6.2"
+    ]
+   },
+   {
+    "i": 13,
+    "ids": [
+     "R6.1"
+    ]
+   },
+   {
+    "i": 14,
+    "ids": [
+     "R9.1"
+    ]
+   }
+  ]
+ },
+ "threats": [
+  {
+   "title": "Malicious insider with biometric and rack-level access",
+   "mechanism": "Exploits authorized physical presence to bypass mantrap locks and open GPU rack cages, enabling direct extraction of unencrypted weights from memory or storage.",
+   "component": "Weight-enclave hall and GPU rack cages",
+   "priority": "High"
+  },
+  {
+   "title": "Compromise of the one-way data diode outbound path",
+   "mechanism": "Exploits firmware or logical vulnerabilities in the outbound hardware diode to leak telemetry or exfiltrate weight data disguised as fixed-format log records.",
+   "component": "Outbound hardware diode (S3)",
+   "priority": "High"
+  },
+  {
+   "title": "Side-channel extraction via InfiniBand fabric monitoring",
+   "mechanism": "Intercepts electromagnetic or power-side-channel emissions from the private InfiniBand fabric to reconstruct weight data during inference or training sessions.",
+   "component": "Private InfiniBand fabric (S5)",
+   "priority": "High"
+  },
+  {
+   "title": "Supply chain compromise of GPU firmware or HSM modules",
+   "mechanism": "Injects malicious firmware or hardware backdoors during vendor delivery or maintenance, allowing remote exfiltration of weights or decryption keys without physical access.",
+   "component": "GPU hardware and on-premises HSMs (S6, S8)",
+   "priority": "High"
+  },
+  {
+   "title": "API gateway logic bypass via output-rate limiter abuse",
+   "mechanism": "Crafts requests that cause the output-rate limiter to malfunction or leak internal state, enabling extraction of weight gradients or partial model data through the inference API.",
+   "component": "Inference API path (S4)",
+   "priority": "Medium"
+  },
+  {
+   "title": "Remote hands manipulation via social engineering",
+   "mechanism": "Exploits third-party 'remote hands' staff through social engineering to gain unauthorized physical access or perform actions that circumvent mantrap locks.",
+   "component": "Multi-tenant data centre perimeter and guard force (S2)",
+   "priority": "Medium"
+  },
+  {
+   "title": "OT network intrusion for physical disruption or credential theft",
+   "mechanism": "Compromises the isolated OT network managing building services to manipulate HVAC or power, creating distractions or forcing weight decryption/relocation under duress.",
+   "component": "Building management OT network (S9)",
+   "priority": "Medium"
+  },
+  {
+   "title": "Dual-authorisation circumvention through credential theft",
+   "mechanism": "Steals combined credentials of two authorised personnel via phishing or insider threat, allowing a single actor to approve weight exports or key-management operations.",
+   "component": "Personnel authorisation system (S7)",
+   "priority": "Medium"
+  },
+  {
+   "title": "Memory remanence after unexpected power loss",
+   "mechanism": "Exploits unexpected power failures or cold-boot attacks to retain encryption keys or weight data in GPU memory, enabling extraction if physical access is later obtained.",
+   "component": "GPU servers and HSMs (S6)",
+   "priority": "Medium"
+  },
+  {
+   "title": "Malware insertion via imported code/datasets diode",
+   "mechanism": "Exploits vulnerabilities in the inbound hardware one-way data diode or scanning processes to introduce persistent malware that exfiltrates weights upon activation.",
+   "component": "Inbound hardware one-way data diode (S3)",
+   "priority": "Medium"
+  },
+  {
+   "title": "CCTV footage tampering or blind spot exploitation",
+   "mechanism": "Loops or loops CCTV footage or exploits blind spots during maintenance to perform unauthorized physical access to GPU racks without triggering alarms.",
+   "component": "CCTV and physical access logs (S2)",
+   "priority": "Low"
+  },
+  {
+   "title": "Personal electronic device signal interception",
+   "mechanism": "Exploits banned personal electronic devices smuggled in to emit signals that relay weight data or decryption keys out of the enclave hall.",
+   "component": "Enclave hall restricted zone (S2)",
+   "priority": "Low"
+  },
+  {
+   "title": "Fire suppression system activation interference",
+   "mechanism": "Manipulates or triggers fire suppression systems to force evacuation or hardware shutdown, creating windows for physical extraction of weights during chaos.",
+   "component": "OT network and fire suppression (S9)",
+   "priority": "Low"
+  },
+  {
+   "title": "Log review team insider threat",
+   "mechanism": "Compromises the separate security team reviewing access logs to delete or alter evidence of weight exfiltration events.",
+   "component": "Access log review process (S7)",
+   "priority": "Low"
+  }
+ ]
+}

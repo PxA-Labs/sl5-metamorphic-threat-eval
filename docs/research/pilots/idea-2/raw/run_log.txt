@@ -1,0 +1,20 @@
+nvidia/nemotron-3.5-lightning-30b-a3b 2611.27115 0 ok
+nvidia/nemotron-3.5-lightning-30b-a3b 2611.27115 1 ok
+nvidia/nemotron-3.5-lightning-30b-a3b 2611.27115 2 ok
+nvidia/nemotron-3.5-lightning-30b-a3b 2611.23022 0 ok
+nvidia/nemotron-3.5-lightning-30b-a3b 2611.23022 1 ok
+nvidia/nemotron-3.5-lightning-30b-a3b 2611.23022 2 ok
+nvidia/nemotron-3.5-lightning-30b-a3b 2611.16158 0 ok
+nvidia/nemotron-3.5-lightning-30b-a3b 2611.16158 1 ok
+nvidia/nemotron-3.5-lightning-30b-a3b 2611.16158 2 ok
+nvidia/nemotron-3.5-lightning-30b-a3b 2611.24276 0 ok
+nvidia/nemotron-3.5-lightning-30b-a3b 2611.24276 1 ok
+nvidia/nemotron-3.5-lightning-30b-a3b 2611.24276 2 ok
+nvidia/nemotron-3.5-lightning-30b-a3b 2611.23666 0 ok
+nvidia/nemotron-3.5-lightning-30b-a3b 2611.23666 1 ok
+nvidia/nemotron-3.5-lightning-30b-a3b 2611.23666 2 ok
+nvidia/nemotron-3.5-lightning-30b-a3b 2507.08166 0 ok
+nvidia/nemotron-3.5-lightning-30b-a3b 2507.08166 1 FAIL empty_content finish=length
+nvidia/nemotron-3.5-lightning-30b-a3b 2507.08166 2 ok
+mistralai/mistral-large-4-1t-a52b 2611.27115 0 FAIL TimeoutError
+mistralai/mistral-large-4-1t-a52b 2611.27115 1 FAIL TimeoutError

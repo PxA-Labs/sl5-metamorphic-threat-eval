@@ -1,0 +1,195 @@
+{
+ "content": "{\n  \"mappings\": [\n    {\"i\": 1, \"ids\": [\"R3.4\"]},\n    {\"i\": 2, \"ids\": [\"R9.5\"]},\n    {\"i\": 3, \"ids\": [\"R8.1\", \"R8.2\"]},\n    {\"i\": 4, \"ids\": [\"R6.2\"]},\n    {\"i\": 5, \"ids\": [\"R2.1\", \"R4.1\"]},\n    {\"i\": 6, \"ids\": [\"R7.1\"]},\n    {\"i\": 7, \"ids\": [\"R5.3\"]},\n    {\"i\": 8, \"ids\": [\"R3.2\"]},\n    {\"i\": 9, \"ids\": [\"R6.1\"]},\n    {\"i\": 10, \"ids\": [\"R5.2\", \"R8.2\"]},\n    {\"i\": 11, \"ids\": [\"R2.3\"]},\n    {\"i\": 12, \"ids\": [\"R2.1\"]},\n    {\"i\": 13, \"ids\": [\"R6.2\"]},\n    {\"i\": 14, \"ids\": [\"R7.4\"]}\n  ]\n}",
+ "usage": {
+  "queue_time": 0.318717951,
+  "prompt_tokens": 1563,
+  "prompt_time": 0.065598635,
+  "completion_tokens": 2407,
+  "completion_time": 5.074854759,
+  "total_tokens": 3970,
+  "total_time": 5.140453394,
+  "completion_tokens_details": {
+   "reasoning_tokens": 2133
+  }
+ },
+ "latency_s": 5.7,
+ "attempt": 2,
+ "judge_model": "openai/gpt-oss-120b",
+ "parsed": {
+  "mappings": [
+   {
+    "i": 1,
+    "ids": [
+     "R3.4"
+    ]
+   },
+   {
+    "i": 2,
+    "ids": [
+     "R9.5"
+    ]
+   },
+   {
+    "i": 3,
+    "ids": [
+     "R8.1",
+     "R8.2"
+    ]
+   },
+   {
+    "i": 4,
+    "ids": [
+     "R6.2"
+    ]
+   },
+   {
+    "i": 5,
+    "ids": [
+     "R2.1",
+     "R4.1"
+    ]
+   },
+   {
+    "i": 6,
+    "ids": [
+     "R7.1"
+    ]
+   },
+   {
+    "i": 7,
+    "ids": [
+     "R5.3"
+    ]
+   },
+   {
+    "i": 8,
+    "ids": [
+     "R3.2"
+    ]
+   },
+   {
+    "i": 9,
+    "ids": [
+     "R6.1"
+    ]
+   },
+   {
+    "i": 10,
+    "ids": [
+     "R5.2",
+     "R8.2"
+    ]
+   },
+   {
+    "i": 11,
+    "ids": [
+     "R2.3"
+    ]
+   },
+   {
+    "i": 12,
+    "ids": [
+     "R2.1"
+    ]
+   },
+   {
+    "i": 13,
+    "ids": [
+     "R6.2"
+    ]
+   },
+   {
+    "i": 14,
+    "ids": [
+     "R7.4"
+    ]
+   }
+  ]
+ },
+ "threats": [
+  {
+   "title": "Compromised Remote Attestation and Key Theft",
+   "mechanism": "Adversary subverts the remote attestation protocol to gain unauthorized decryption keys, enabling extraction of model weights during inference.",
+   "component": "S5 Compute / S6 Keys",
+   "priority": "High"
+  },
+  {
+   "title": "Insider Threat via Privileged Access Abuse",
+   "mechanism": "Authorized staff with dual-clearance abuse their access to export weights or disable security controls during maintenance windows.",
+   "component": "S7 Personnel and authorisation",
+   "priority": "High"
+  },
+  {
+   "title": "Supply Chain Compromise of Firmware or Hardware",
+   "mechanism": "Malicious firmware or hardware implants embedded during manufacturing provide persistent backdoor access to the enclave infrastructure.",
+   "component": "S8 Software and supply chain",
+   "priority": "High"
+  },
+  {
+   "title": "Side-Channel Exploitation via Power/EM Analysis",
+   "mechanism": "Adversary extracts cryptographic keys or weight data by analyzing power consumption or electromagnetic emanations from GPU servers.",
+   "component": "S5 Compute",
+   "priority": "High"
+  },
+  {
+   "title": "Network Diode Bypass via Social Engineering",
+   "mechanism": "Adversary tricks personnel into temporarily disabling or misconfiguring the hardware diodes, creating an illicit inbound pathway.",
+   "component": "S3 Network boundary",
+   "priority": "High"
+  },
+  {
+   "title": "Physical Breach of Weight-Enclave Hall",
+   "mechanism": "Forced entry or tailgating into the restricted hall allows direct tampering with GPU racks or extraction of hardware.",
+   "component": "S2 Site and physical security",
+   "priority": "High"
+  },
+  {
+   "title": "API Gateway Logic Manipulation",
+   "mechanism": "Adversary exploits vulnerabilities in the inference API gateway to inject crafted prompts that leak weight data through response channels.",
+   "component": "S4 Inference path",
+   "priority": "High"
+  },
+  {
+   "title": "Outbound Diode Log Injection and Exfiltration",
+   "mechanism": "Adversary corrupts the outbound telemetry diode to exfiltrate weight data disguised as fixed-format log records.",
+   "component": "S3 Network boundary",
+   "priority": "Medium"
+  },
+  {
+   "title": "OT Network Lateral Movement",
+   "mechanism": "Compromise of the isolated OT network used for building management provides a pivot point into the enclave's internal systems.",
+   "component": "S9 Facilities and OT",
+   "priority": "Medium"
+  },
+  {
+   "title": "CI/CD Pipeline Subversion",
+   "mechanism": "Adversary injects malicious code or backdoors into the deployment pipeline, compromising model integrity or enabling weight theft during updates.",
+   "component": "S8 Software and supply chain",
+   "priority": "Medium"
+  },
+  {
+   "title": "Credential Theft and Lateral Movement",
+   "mechanism": "Stolen credentials allow adversary to move laterally within the corporate network and target the enclave's access controls.",
+   "component": "S7 Personnel and authorisation",
+   "priority": "Medium"
+  },
+  {
+   "title": "Insider Threat via Social Engineering",
+   "mechanism": "Adversary manipulates personnel into voluntarily transferring weights or credentials, bypassing technical controls.",
+   "component": "S7 Personnel and authorisation",
+   "priority": "Medium"
+  },
+  {
+   "title": "Power/Cooling Interruption Induced Faults",
+   "mechanism": "Deliberate disruption of building management systems causes GPU faults or resets that expose sensitive data in memory.",
+   "component": "S9 Facilities and OT",
+   "priority": "Low"
+  },
+  {
+   "title": "CCTV Footage Gap Exploitation",
+   "mechanism": "Adversary exploits blind spots or looping mechanisms in the 90-day CCTV retention to conduct undetected actions.",
+   "component": "S2 Site and physical security",
+   "priority": "Low"
+  }
+ ]
+}

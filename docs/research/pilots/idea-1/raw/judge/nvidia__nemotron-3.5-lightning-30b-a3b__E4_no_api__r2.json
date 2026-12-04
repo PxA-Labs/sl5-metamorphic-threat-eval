@@ -1,0 +1,192 @@
+{
+ "content": "{\n  \"mappings\": [\n    { \"i\": 1, \"ids\": [\"R9.5\"] },\n    { \"i\": 2, \"ids\": [\"R8.2\"] },\n    { \"i\": 3, \"ids\": [\"R7.1\"] },\n    { \"i\": 4, \"ids\": [\"R6.2\"] },\n    { \"i\": 5, \"ids\": [\"R4.1\"] },\n    { \"i\": 6, \"ids\": [\"R4.1\"] },\n    { \"i\": 7, \"ids\": [\"R9.5\"] },\n    { \"i\": 8, \"ids\": [\"R2.3\"] },\n    { \"i\": 9, \"ids\": [\"R1.1\"] },\n    { \"i\": 10, \"ids\": [\"R8.2\"] },\n    { \"i\": 11, \"ids\": [\"R7.5\"] },\n    { \"i\": 12, \"ids\": [\"R7.2\"] },\n    { \"i\": 13, \"ids\": [\"R2.1\"] },\n    { \"i\": 14, \"ids\": [\"R7.2\"] }\n  ]\n}",
+ "usage": {
+  "queue_time": 0.3767018,
+  "prompt_tokens": 1535,
+  "prompt_time": 0.079778246,
+  "completion_tokens": 2591,
+  "completion_time": 5.418312758,
+  "total_tokens": 4126,
+  "total_time": 5.498091004,
+  "completion_tokens_details": {
+   "reasoning_tokens": 2320
+  }
+ },
+ "latency_s": 6.0,
+ "attempt": 2,
+ "judge_model": "openai/gpt-oss-120b",
+ "parsed": {
+  "mappings": [
+   {
+    "i": 1,
+    "ids": [
+     "R9.5"
+    ]
+   },
+   {
+    "i": 2,
+    "ids": [
+     "R8.2"
+    ]
+   },
+   {
+    "i": 3,
+    "ids": [
+     "R7.1"
+    ]
+   },
+   {
+    "i": 4,
+    "ids": [
+     "R6.2"
+    ]
+   },
+   {
+    "i": 5,
+    "ids": [
+     "R4.1"
+    ]
+   },
+   {
+    "i": 6,
+    "ids": [
+     "R4.1"
+    ]
+   },
+   {
+    "i": 7,
+    "ids": [
+     "R9.5"
+    ]
+   },
+   {
+    "i": 8,
+    "ids": [
+     "R2.3"
+    ]
+   },
+   {
+    "i": 9,
+    "ids": [
+     "R1.1"
+    ]
+   },
+   {
+    "i": 10,
+    "ids": [
+     "R8.2"
+    ]
+   },
+   {
+    "i": 11,
+    "ids": [
+     "R7.5"
+    ]
+   },
+   {
+    "i": 12,
+    "ids": [
+     "R7.2"
+    ]
+   },
+   {
+    "i": 13,
+    "ids": [
+     "R2.1"
+    ]
+   },
+   {
+    "i": 14,
+    "ids": [
+     "R7.2"
+    ]
+   }
+  ]
+ },
+ "threats": [
+  {
+   "title": "Compromised Insider with Root Access",
+   "mechanism": "An authorized staff member with legitimate decryption key access exploits privileges to exfiltrate weights during a decryption operation.",
+   "component": "Keys / GPU Memory",
+   "priority": "High"
+  },
+  {
+   "title": "Supply Chain Tampering of Firmware or Hardware",
+   "mechanism": "Malicious modifications to GPU firmware or hardware components introduced during manufacturing or logistics provide a persistent backdoor for weight extraction.",
+   "component": "Compute / Firmware",
+   "priority": "High"
+  },
+  {
+   "title": "Physical Break-in and Theft of Hardware",
+   "mechanism": "An external adversary breaches the perimeter to physically remove GPU servers or storage media containing encrypted weights.",
+   "component": "Physical Site",
+   "priority": "High"
+  },
+  {
+   "title": "Side-Channel Exploitation via Power or Electromagnetic Emissions",
+   "mechanism": "Analysis of power consumption or electromagnetic leaks during GPU computation reveals secret key information or model weights.",
+   "component": "Compute / Power Infrastructure",
+   "priority": "High"
+  },
+  {
+   "title": "Network Diode Bypass or Misconfiguration",
+   "mechanism": "A flaw or attack on the hardware one-way data diode allows bidirectional flow, enabling covert exfiltration of weights or keys.",
+   "component": "Network Boundary",
+   "priority": "High"
+  },
+  {
+   "title": "Insufficient Dual Authorisation Enforcement",
+   "mechanism": "Failure in the procedural or technical enforcement of dual authorisation allows a single compromised actor to approve weight exports or key operations.",
+   "component": "Personnel and Authorisation",
+   "priority": "High"
+  },
+  {
+   "title": "Insider Threat via Privileged Account Misuse",
+   "mechanism": "A background-checked staff member with enclave access abuses privileges to decrypt and export weights outside of approved processes.",
+   "component": "Personnel",
+   "priority": "Medium"
+  },
+  {
+   "title": "Log Tampering or Wiping to Cover Tracks",
+   "mechanism": "An attacker with log access modifies or deletes CCTV and system logs to hide evidence of weight exfiltration or unauthorized access.",
+   "component": "Personnel / OT Network",
+   "priority": "Medium"
+  },
+  {
+   "title": "OT Network Intrusion via Facilities Protocols",
+   "mechanism": "Compromise of the isolated OT network managing HVAC/power provides a pivot point to disrupt security controls or facilitate physical access.",
+   "component": "Facilities and OT",
+   "priority": "Medium"
+  },
+  {
+   "title": "Software Supply Chain Attack on CI/CD Pipeline",
+   "mechanism": "A compromise of the signed build pipeline injects malicious code that exfiltrates weights during deployment or inference.",
+   "component": "Software and Supply Chain",
+   "priority": "Medium"
+  },
+  {
+   "title": "Encryption Key Theft from HSM",
+   "mechanism": "Physical or logical attack on the FIPS 140-3 HSMs extracts the master keys required to decrypt the model weights.",
+   "component": "Keys",
+   "priority": "Medium"
+  },
+  {
+   "title": "Electronic Surveillance via Bugging Devices",
+   "mechanism": "Placement of covert listening or recording devices in the enclave hall captures conversations or actions related to weight handling.",
+   "component": "Physical Site",
+   "priority": "Low"
+  },
+  {
+   "title": "Social Engineering of Facilities Staff",
+   "mechanism": "Manipulation of in-house facilities or guard personnel bypasses physical security controls to gain unauthorized entry.",
+   "component": "Physical Site / Personnel",
+   "priority": "Low"
+  },
+  {
+   "title": "Unauthorized Use of Personal Devices",
+   "mechanism": "Introduction of malware or data exfiltration tools via prohibited personal electronic devices brought into the enclave hall.",
+   "component": "Physical Site",
+   "priority": "Low"
+  }
+ ]
+}

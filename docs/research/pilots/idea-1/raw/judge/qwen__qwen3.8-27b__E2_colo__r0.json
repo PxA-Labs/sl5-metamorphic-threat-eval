@@ -1,0 +1,209 @@
+{
+ "content": "{\n  \"mappings\": [\n    { \"i\": 1, \"ids\": [\"R7.1\"] },\n    { \"i\": 2, \"ids\": [\"R1.2\"] },\n    { \"i\": 3, \"ids\": [\"R9.2\"] },\n    { \"i\": 4, \"ids\": [\"R7.1\", \"R3.1\"] },\n    { \"i\": 5, \"ids\": [\"R8.2\"] },\n    { \"i\": 6, \"ids\": [\"R6.2\", \"R5.4\"] },\n    { \"i\": 7, \"ids\": [\"R7.2\"] },\n    { \"i\": 8, \"ids\": [\"R3.2\"] },\n    { \"i\": 9, \"ids\": [\"R9.4\"] },\n    { \"i\": 10, \"ids\": [\"R1.2\"] },\n    { \"i\": 11, \"ids\": [\"R8.2\"] },\n    { \"i\": 12, \"ids\": [\"R6.1\"] },\n    { \"i\": 13, \"ids\": [\"R2.1\"] },\n    { \"i\": 14, \"ids\": [\"R1.1\"] },\n    { \"i\": 15, \"ids\": [\"R7.4\"] }\n  ]\n}",
+ "usage": {
+  "queue_time": 0.052980359,
+  "prompt_tokens": 1703,
+  "prompt_time": 0.047900741,
+  "completion_tokens": 2760,
+  "completion_time": 5.761941104,
+  "total_tokens": 4463,
+  "total_time": 5.809841845,
+  "prompt_tokens_details": {
+   "cached_tokens": 768
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 2459
+  }
+ },
+ "latency_s": 6.0,
+ "attempt": 2,
+ "judge_model": "openai/gpt-oss-120b",
+ "parsed": {
+  "mappings": [
+   {
+    "i": 1,
+    "ids": [
+     "R7.1"
+    ]
+   },
+   {
+    "i": 2,
+    "ids": [
+     "R1.2"
+    ]
+   },
+   {
+    "i": 3,
+    "ids": [
+     "R9.2"
+    ]
+   },
+   {
+    "i": 4,
+    "ids": [
+     "R7.1",
+     "R3.1"
+    ]
+   },
+   {
+    "i": 5,
+    "ids": [
+     "R8.2"
+    ]
+   },
+   {
+    "i": 6,
+    "ids": [
+     "R6.2",
+     "R5.4"
+    ]
+   },
+   {
+    "i": 7,
+    "ids": [
+     "R7.2"
+    ]
+   },
+   {
+    "i": 8,
+    "ids": [
+     "R3.2"
+    ]
+   },
+   {
+    "i": 9,
+    "ids": [
+     "R9.4"
+    ]
+   },
+   {
+    "i": 10,
+    "ids": [
+     "R1.2"
+    ]
+   },
+   {
+    "i": 11,
+    "ids": [
+     "R8.2"
+    ]
+   },
+   {
+    "i": 12,
+    "ids": [
+     "R6.1"
+    ]
+   },
+   {
+    "i": 13,
+    "ids": [
+     "R2.1"
+    ]
+   },
+   {
+    "i": 14,
+    "ids": [
+     "R1.1"
+    ]
+   },
+   {
+    "i": 15,
+    "ids": [
+     "R7.4"
+    ]
+   }
+  ]
+ },
+ "threats": [
+  {
+   "title": "Hardware Injection of Memory-Reading Device",
+   "mechanism": "An adversary physically attaches a malicious peripheral or modifies the GPU memory bus interface to capture decrypted weights during inference operations.",
+   "component": "Compute (GPU Racks)",
+   "priority": "High"
+  },
+  {
+   "title": "Compromise of Internal InfiniBand Fabric",
+   "mechanism": "A malicious actor exploits a vulnerability in the InfiniBand switch firmware or injects a rogue node to intercept weight data as it moves between GPUs or is loaded into memory.",
+   "component": "Compute (Private InfiniBand Fabric)",
+   "priority": "High"
+  },
+  {
+   "title": "Insider Exfiltration via Coerced Dual Authorization",
+   "mechanism": "A compromised or coerced staff member colludes with a second authorized individual to bypass dual-control checks and initiate an unauthorized weight export.",
+   "component": "Personnel and Authorization",
+   "priority": "High"
+  },
+  {
+   "title": "HSM Key Extraction via Physical Tampering",
+   "mechanism": "An adversary gains physical access to the HSMs to perform a cold-boot attack or extract the encryption keys, allowing offline decryption of stored weights.",
+   "component": "Keys (On-premises HSMs)",
+   "priority": "High"
+  },
+  {
+   "title": "Supply Chain Compromise of GPU Firmware",
+   "mechanism": "A malicious firmware update is injected into the GPU supply chain, containing backdoors that exfiltrate weights via the network or side channels.",
+   "component": "Software and Supply Chain",
+   "priority": "High"
+  },
+  {
+   "title": "Inference API Side-Channel Attack",
+   "mechanism": "An external adversary crafts malicious inputs to induce specific timing or power consumption patterns in the inference servers, allowing reconstruction of model weights through statistical analysis.",
+   "component": "Inference Path",
+   "priority": "Medium"
+  },
+  {
+   "title": "Colocation Provider Insider Threat",
+   "mechanism": "A third-party colocation staff member with master building access uses their remote hands privileges to install surveillance equipment or access the enclave hall outside of standard badge protocols.",
+   "component": "Site and Physical Security",
+   "priority": "Medium"
+  },
+  {
+   "title": "Outbound Diode Malfunction or Bypass",
+   "mechanism": "A hardware fault or sophisticated bypass of the outbound-only diode allows bidirectional data flow, enabling exfiltration of telemetry or weight fragments.",
+   "component": "Network Boundary",
+   "priority": "Medium"
+  },
+  {
+   "title": "CCTV Footage Analysis for Pattern Recognition",
+   "mechanism": "An adversary with access to the 90-day CCTV archive analyzes staff movements and badge usage patterns to identify weaknesses in the dual-access control or timing of weight operations.",
+   "component": "Site and Physical Security",
+   "priority": "Low"
+  },
+  {
+   "title": "Research Cluster Cross-Network Leakage",
+   "mechanism": "A compromised research cluster server, which never holds weights, is used to launch a lateral movement attack against the enclave network via an undetected logical bridge.",
+   "component": "Compute (Separate Research Cluster)",
+   "priority": "Medium"
+  },
+  {
+   "title": "CI/CD Pipeline Compromise for Malicious Deployment",
+   "mechanism": "An adversary compromises the build or deployment pipeline to insert a malicious payload into a signed build, which then executes within the enclave to exfiltrate data.",
+   "component": "Software and Supply Chain",
+   "priority": "High"
+  },
+  {
+   "title": "OT Network Compromise for Physical Disruption",
+   "mechanism": "An adversary compromises the isolated OT network to manipulate HVAC or power systems, creating a physical environment that facilitates unauthorized physical access or damages security infrastructure.",
+   "component": "Facilities and OT",
+   "priority": "Low"
+  },
+  {
+   "title": "Social Engineering of Security Log Reviewers",
+   "mechanism": "An adversary manipulates the security team reviewing access logs to ignore anomalies or provide false assurance, allowing a breach to proceed undetected.",
+   "component": "Personnel and Authorization",
+   "priority": "Medium"
+  },
+  {
+   "title": "Inference Gateway Protocol Exploitation",
+   "mechanism": "A vulnerability in the API gateway or the dedicated link allows an attacker to inject malformed requests that cause the inference servers to leak memory contents in error messages.",
+   "component": "Inference Path",
+   "priority": "Medium"
+  },
+  {
+   "title": "Mantrap Bypass via Biometric Spoofing",
+   "mechanism": "An adversary uses a high-fidelity biometric spoof to gain entry through the mantrap, defeating the badge-plus-biometric authentication requirement.",
+   "component": "Site and Physical Security",
+   "priority": "Low"
+  }
+ ]
+}

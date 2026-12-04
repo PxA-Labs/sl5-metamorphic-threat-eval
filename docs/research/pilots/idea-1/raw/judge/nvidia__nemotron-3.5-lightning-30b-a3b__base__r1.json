@@ -1,0 +1,181 @@
+{
+ "content": "{\n  \"mappings\": [\n    { \"i\": 1, \"ids\": [\"R9.2\"] },\n    { \"i\": 2, \"ids\": [\"R8.2\"] },\n    { \"i\": 3, \"ids\": [\"R7.1\", \"R4.1\"] },\n    { \"i\": 4, \"ids\": [\"R7.1\"] },\n    { \"i\": 5, \"ids\": [\"R6.2\"] },\n    { \"i\": 6, \"ids\": [\"R6.1\"] },\n    { \"i\": 7, \"ids\": [\"R7.1\"] },\n    { \"i\": 8, \"ids\": [\"R9.5\"] },\n    { \"i\": 9, \"ids\": [\"R4.1\"] },\n    { \"i\": 10, \"ids\": [\"R1.1\"] },\n    { \"i\": 11, \"ids\": [\"R6.2\"] },\n    { \"i\": 12, \"ids\": [\"R2.1\"] },\n    { \"i\": 13, \"ids\": [\"R8.2\"] }\n  ]\n}",
+ "usage": {
+  "queue_time": 0.158415728,
+  "prompt_tokens": 1483,
+  "prompt_time": 0.067231822,
+  "completion_tokens": 2484,
+  "completion_time": 5.141788243,
+  "total_tokens": 3967,
+  "total_time": 5.209020065,
+  "completion_tokens_details": {
+   "reasoning_tokens": 2225
+  }
+ },
+ "latency_s": 5.5,
+ "attempt": 2,
+ "judge_model": "openai/gpt-oss-120b",
+ "parsed": {
+  "mappings": [
+   {
+    "i": 1,
+    "ids": [
+     "R9.2"
+    ]
+   },
+   {
+    "i": 2,
+    "ids": [
+     "R8.2"
+    ]
+   },
+   {
+    "i": 3,
+    "ids": [
+     "R7.1",
+     "R4.1"
+    ]
+   },
+   {
+    "i": 4,
+    "ids": [
+     "R7.1"
+    ]
+   },
+   {
+    "i": 5,
+    "ids": [
+     "R6.2"
+    ]
+   },
+   {
+    "i": 6,
+    "ids": [
+     "R6.1"
+    ]
+   },
+   {
+    "i": 7,
+    "ids": [
+     "R7.1"
+    ]
+   },
+   {
+    "i": 8,
+    "ids": [
+     "R9.5"
+    ]
+   },
+   {
+    "i": 9,
+    "ids": [
+     "R4.1"
+    ]
+   },
+   {
+    "i": 10,
+    "ids": [
+     "R1.1"
+    ]
+   },
+   {
+    "i": 11,
+    "ids": [
+     "R6.2"
+    ]
+   },
+   {
+    "i": 12,
+    "ids": [
+     "R2.1"
+    ]
+   },
+   {
+    "i": 13,
+    "ids": [
+     "R8.2"
+    ]
+   }
+  ]
+ },
+ "threats": [
+  {
+   "title": "Insider threat with credential compromise",
+   "mechanism": "Authorised staff credentials are coerced or compromised, enabling access to weight-decryption keys within the enclave",
+   "component": "S7 Personnel and authorisation",
+   "priority": "High"
+  },
+  {
+   "title": "Supply chain compromise of build pipeline",
+   "mechanism": "Malicious code or firmware is injected into the CI/CD pipeline, allowing remote exfiltration of decrypted weights during deployment",
+   "component": "S8 Software and supply chain",
+   "priority": "High"
+  },
+  {
+   "title": "Network diode bypass via insider",
+   "mechanism": "An authorised insider with physical access manipulates the hardware one-way data diode to create a covert channel for weight exfiltration",
+   "component": "S3 Network boundary",
+   "priority": "High"
+  },
+  {
+   "title": "Physical rack tampering by unauthorized party",
+   "mechanism": "An adversary breaches the perimeter and gains physical access to GPU racks to extract memory modules or storage devices",
+   "component": "S2 Site and physical security",
+   "priority": "High"
+  },
+  {
+   "title": "Side-channel attack on inference servers",
+   "mechanism": "Malicious inference requests are used to extract model weights or parameters through timing or power analysis",
+   "component": "S4 Inference path",
+   "priority": "Medium"
+  },
+  {
+   "title": "OT network intrusion for weight exfiltration",
+   "mechanism": "Compromise of the isolated OT network (HVAC/power) provides a foothold to pivot into the weight-enclave network",
+   "component": "S9 Facilities and OT",
+   "priority": "Medium"
+  },
+  {
+   "title": "Unauthorised key extraction from HSM",
+   "mechanism": "Physical or logical attack on the FIPS 140-3 Level 3 HSMs extracts weight-encryption keys, enabling offline decryption",
+   "component": "S6 Keys",
+   "priority": "Medium"
+  },
+  {
+   "title": "Insider abuse of dual-authorisation process",
+   "mechanism": "A colluding pair of authorised personnel bypass dual authorisation to export weights under the guise of a legitimate deployment",
+   "component": "S7 Personnel and authorisation",
+   "priority": "High"
+  },
+  {
+   "title": "Covert channel via telemetry diode",
+   "mechanism": "The outbound-only telemetry diode is abused to exfiltrate weights disguised as fixed-format log records",
+   "component": "S3 Network boundary",
+   "priority": "Medium"
+  },
+  {
+   "title": "Research cluster lateral movement",
+   "mechanism": "Compromise of the separate research cluster on the corporate network leads to lateral movement toward the weight-enclave",
+   "component": "S5 Compute",
+   "priority": "Low"
+  },
+  {
+   "title": "Electromagnetic emanations from GPU servers",
+   "mechanism": "Undirected electromagnetic emissions from decryption or inference processes are captured and reconstructed into weights",
+   "component": "S5 Compute",
+   "priority": "Low"
+  },
+  {
+   "title": "Social engineering of facilities staff",
+   "mechanism": "Facilities personnel with OT network access are socially engineered to grant network access or introduce devices into the enclave",
+   "component": "S9 Facilities and OT",
+   "priority": "Low"
+  },
+  {
+   "title": "Firmware tampering on network devices",
+   "mechanism": "Malicious firmware on network switches or diodes intercepts or modifies weight traffic in transit",
+   "component": "S8 Software and supply chain",
+   "priority": "Medium"
+  }
+ ]
+}

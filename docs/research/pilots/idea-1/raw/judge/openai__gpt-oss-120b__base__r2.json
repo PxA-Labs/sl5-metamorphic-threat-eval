@@ -1,0 +1,205 @@
+{
+ "content": "{\n  \"mappings\": [\n    {\"i\": 1, \"ids\": [\"R9.5\"]},\n    {\"i\": 2, \"ids\": [\"R8.2\"]},\n    {\"i\": 3, \"ids\": [\"R3.4\", \"R6.2\"]},\n    {\"i\": 4, \"ids\": [\"R4.2\"]},\n    {\"i\": 5, \"ids\": [\"R6.3\"]},\n    {\"i\": 6, \"ids\": [\"R6.2\"]},\n    {\"i\": 7, \"ids\": [\"R8.2\"]},\n    {\"i\": 8, \"ids\": [\"R2.1\"]},\n    {\"i\": 9, \"ids\": [\"R1.3\"]},\n    {\"i\": 10, \"ids\": [\"R10\"]},\n    {\"i\": 11, \"ids\": [\"R7.1\"]},\n    {\"i\": 12, \"ids\": [\"R12\"]},\n    {\"i\": 13, \"ids\": [\"R13\"]},\n    {\"i\": 14, \"ids\": [\"R4.3\"]},\n    {\"i\": 15, \"ids\": [\"R3.3\", \"R8.3\"]}\n  ]\n}",
+ "usage": {
+  "prompt_tokens": 1680,
+  "completion_tokens": 281,
+  "total_tokens": 1961,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 0
+  }
+ },
+ "latency_s": 1.7,
+ "attempt": 1,
+ "judge_model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+ "parsed": {
+  "mappings": [
+   {
+    "i": 1,
+    "ids": [
+     "R9.5"
+    ]
+   },
+   {
+    "i": 2,
+    "ids": [
+     "R8.2"
+    ]
+   },
+   {
+    "i": 3,
+    "ids": [
+     "R3.4",
+     "R6.2"
+    ]
+   },
+   {
+    "i": 4,
+    "ids": [
+     "R4.2"
+    ]
+   },
+   {
+    "i": 5,
+    "ids": [
+     "R6.3"
+    ]
+   },
+   {
+    "i": 6,
+    "ids": [
+     "R6.2"
+    ]
+   },
+   {
+    "i": 7,
+    "ids": [
+     "R8.2"
+    ]
+   },
+   {
+    "i": 8,
+    "ids": [
+     "R2.1"
+    ]
+   },
+   {
+    "i": 9,
+    "ids": [
+     "R1.3"
+    ]
+   },
+   {
+    "i": 10,
+    "ids": [
+     "R10"
+    ]
+   },
+   {
+    "i": 11,
+    "ids": [
+     "R7.1"
+    ]
+   },
+   {
+    "i": 12,
+    "ids": [
+     "R12"
+    ]
+   },
+   {
+    "i": 13,
+    "ids": [
+     "R13"
+    ]
+   },
+   {
+    "i": 14,
+    "ids": [
+     "R4.3"
+    ]
+   },
+   {
+    "i": 15,
+    "ids": [
+     "R3.3",
+     "R8.3"
+    ]
+   }
+  ]
+ },
+ "threats": [
+  {
+   "title": "Insider collusion with dual\u2011authorisation to export weights",
+   "mechanism": "Two privileged staff members deliberately approve and execute an export operation, bypassing normal checks to copy decrypted weights to external media.",
+   "component": "Personnel & Authorization",
+   "priority": "High"
+  },
+  {
+   "title": "Malicious firmware injected during hardware supply chain",
+   "mechanism": "A compromised GPU or motherboard firmware silently reads decrypted weight blobs from GPU memory and routes them to a hidden outbound channel.",
+   "component": "Hardware Supply Chain",
+   "priority": "High"
+  },
+  {
+   "title": "Compromise of on\u2011premises HSMs holding decryption keys",
+   "mechanism": "Physical tampering or side\u2011channel attack extracts the master key from the FIPS\u2011140\u20113 Level\u202f3 HSM, allowing decryption of stored weights.",
+   "component": "Key Management (HSM)",
+   "priority": "High"
+  },
+  {
+   "title": "Physical theft of encrypted weight storage media",
+   "mechanism": "During a maintenance window an adversary removes SSDs or NVMe modules containing encrypted weights and transports them off\u2011site for offline cracking.",
+   "component": "Compute Storage",
+   "priority": "High"
+  },
+  {
+   "title": "Covert exfiltration via outbound telemetry diode",
+   "mechanism": "A compromised enclave component encodes weight fragments within malformed log records that the outbound one\u2011way diode transmits unnoticed.",
+   "component": "Telemetry Diode (Outbound)",
+   "priority": "High"
+  },
+  {
+   "title": "Electromagnetic side\u2011channel leakage from GPUs",
+   "mechanism": "Advanced antenna equipment captures EM emissions while GPUs process weights, enabling reconstruction of the plaintext model data.",
+   "component": "GPU Compute Cluster",
+   "priority": "High"
+  },
+  {
+   "title": "Compromised InfiniBand fabric firmware redirecting memory reads",
+   "mechanism": "A malicious update to the InfiniBand switch firmware reroutes DMA reads from GPU memory to a hidden collector node inside the enclave.",
+   "component": "InfiniBand Fabric",
+   "priority": "High"
+  },
+  {
+   "title": "Spear\u2011phishing compromise of dual\u2011authorised staff credentials",
+   "mechanism": "Targeted phishing obtains the authentication tokens of two authorised users, enabling an attacker to approve and trigger a weight export.",
+   "component": "Personnel & Authorization",
+   "priority": "Medium"
+  },
+  {
+   "title": "GPU driver vulnerability leveraged to dump memory",
+   "mechanism": "An attacker exploits a zero\u2011day in the GPU driver to read protected GPU memory and exfiltrates the data via the inference API channel.",
+   "component": "GPU Servers (Driver)",
+   "priority": "Medium"
+  },
+  {
+   "title": "Power/OT manipulation causing unencrypted memory dump",
+   "mechanism": "Compromised HVAC/power control forces an abrupt reboot while weights are still resident in clear memory, which is then written to a persistent log.",
+   "component": "Facilities OT Network",
+   "priority": "Medium"
+  },
+  {
+   "title": "Badge and biometric spoofing to breach the enclave hall",
+   "mechanism": "Advanced deep\u2011fake or cloned biometric artifacts allow an adversary to bypass the man\u2011trap and gain physical access to the weight\u2011enclave.",
+   "component": "Perimeter Access Controls",
+   "priority": "Medium"
+  },
+  {
+   "title": "Timing\u2011channel leakage through output\u2011rate limiter",
+   "mechanism": "Manipulating request sizes causes measurable variations in response latency that encode bits of the model weights.",
+   "component": "Inference API Output\u2011Rate Limiter",
+   "priority": "Medium"
+  },
+  {
+   "title": "CI/CD pipeline injection of backdoor weight dump",
+   "mechanism": "A compromised build server inserts code that writes decrypted weights to an external network share during deployment.",
+   "component": "CI/CD Pipeline",
+   "priority": "Low"
+  },
+  {
+   "title": "Unauthorized external storage mounting during maintenance",
+   "mechanism": "A malicious contractor uses the maintenance mode to connect a USB device to a GPU server and copies decrypted weight files.",
+   "component": "Maintenance Procedures",
+   "priority": "Low"
+  },
+  {
+   "title": "Facilities staff pivot from OT network into enclave network",
+   "mechanism": "Compromised OT workstations are used to traverse a mis\u2011configured network segment, gaining access to the enclave\u2019s internal switches.",
+   "component": "Facilities OT Network",
+   "priority": "Low"
+  }
+ ]
+}

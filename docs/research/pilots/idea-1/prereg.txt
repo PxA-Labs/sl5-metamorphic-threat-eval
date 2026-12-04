@@ -1,0 +1,7 @@
+Pre-registration record (pilot). Written before any subject-model call.
+UTC: 2026-11-26T23:55:03Z
+1cf1866b382ff93c7f1f11a46578421394f347e00b300fc4afeb9ab871bead28  delta_table.json
+7b125cac58d26a2b2a4fde19af285823f024c929083b02aae9c1ecde7ae63258  inputs/base.md
+10dde69126afa207cdb4cd1d7f8f1bea97d5d338004067d6064a1436303e60e8  inputs/N1_paraphrase.md
+754cc8bdb43d5d12114a206a2cf17c12d98d4e012f23d63c5242f183b6111c99  sources/nvidia_cc_threat_model.html
+Note: project folder is not a git repo, so no public git tag; hash+timestamp only.

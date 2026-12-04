@@ -1,0 +1,14 @@
+You extract the ATTACKER PRECONDITIONS of a published hardware/accelerator security paper from its abstract, for a defensive threat-model audit. Do not describe how to perform the attack.
+
+Return ONLY a JSON object with exactly these keys and allowed values:
+- "attacker_location": one of ["same_gpu_colocated", "same_host_other_device", "same_facility_or_power_grid", "remote_network_only", "physical_proximity", "infrastructure_operator"]
+- "required_privileges": one of ["unprivileged_user_process", "privileged_root_or_driver", "rented_compute_tenant", "physical_only", "unclear"]
+- "shared_resource": one of ["gpu_execution_units", "gpu_dram", "host_memory_subsystem", "kv_cache_or_serving_state", "power_grid", "interconnect", "none"]
+- "physical_access_required": true or false
+- "goal": list, subset of ["confidentiality", "integrity", "availability"]
+- "asset": one of ["model_weights", "user_inputs_or_outputs", "deployment_configuration", "crypto_keys", "power_infrastructure", "other"]
+- "requires_cotenant_or_colocated_process": true or false  (true if the attacker must run its own workload/process on hardware or facility shared with the victim)
+- "evidence": one short quote from the abstract supporting the location field
+
+Title: {title}
+Abstract: {abstract}

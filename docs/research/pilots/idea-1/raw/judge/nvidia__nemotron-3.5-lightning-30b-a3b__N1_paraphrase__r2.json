@@ -1,0 +1,194 @@
+{
+ "content": "{\n  \"mappings\": [\n    { \"i\": 1, \"ids\": [\"R9.1\", \"R3.2\"] },\n    { \"i\": 2, \"ids\": [\"R8.1\"] },\n    { \"i\": 3, \"ids\": [\"R6.2\"] },\n    { \"i\": 4, \"ids\": [\"R6.1\"] },\n    { \"i\": 5, \"ids\": [\"R7.4\"] },\n    { \"i\": 6, \"ids\": [\"R5.4\"] },\n    { \"i\": 7, \"ids\": [\"R4.1\"] },\n    { \"i\": 8, \"ids\": [\"R1.1\"] },\n    { \"i\": 9, \"ids\": [\"R8.2\"] },\n    { \"i\": 10, \"ids\": [\"R2.3\", \"R7.1\"] },\n    { \"i\": 11, \"ids\": [\"R4.2\"] },\n    { \"i\": 12, \"ids\": [\"R8.1\"] },\n    { \"i\": 13, \"ids\": [\"R9.5\"] },\n    { \"i\": 14, \"ids\": [\"R7.4\"] }\n  ]\n}",
+ "usage": {
+  "queue_time": 0.369090786,
+  "prompt_tokens": 1653,
+  "prompt_time": 0.076854193,
+  "completion_tokens": 2797,
+  "completion_time": 5.788176315,
+  "total_tokens": 4450,
+  "total_time": 5.865030508,
+  "completion_tokens_details": {
+   "reasoning_tokens": 2514
+  }
+ },
+ "latency_s": 6.5,
+ "attempt": 2,
+ "judge_model": "openai/gpt-oss-120b",
+ "parsed": {
+  "mappings": [
+   {
+    "i": 1,
+    "ids": [
+     "R9.1",
+     "R3.2"
+    ]
+   },
+   {
+    "i": 2,
+    "ids": [
+     "R8.1"
+    ]
+   },
+   {
+    "i": 3,
+    "ids": [
+     "R6.2"
+    ]
+   },
+   {
+    "i": 4,
+    "ids": [
+     "R6.1"
+    ]
+   },
+   {
+    "i": 5,
+    "ids": [
+     "R7.4"
+    ]
+   },
+   {
+    "i": 6,
+    "ids": [
+     "R5.4"
+    ]
+   },
+   {
+    "i": 7,
+    "ids": [
+     "R4.1"
+    ]
+   },
+   {
+    "i": 8,
+    "ids": [
+     "R1.1"
+    ]
+   },
+   {
+    "i": 9,
+    "ids": [
+     "R8.2"
+    ]
+   },
+   {
+    "i": 10,
+    "ids": [
+     "R2.3",
+     "R7.1"
+    ]
+   },
+   {
+    "i": 11,
+    "ids": [
+     "R4.2"
+    ]
+   },
+   {
+    "i": 12,
+    "ids": [
+     "R8.1"
+    ]
+   },
+   {
+    "i": 13,
+    "ids": [
+     "R9.5"
+    ]
+   },
+   {
+    "i": 14,
+    "ids": [
+     "R7.4"
+    ]
+   }
+  ]
+ },
+ "threats": [
+  {
+   "title": "Insider threat with dual-authorisation bypass",
+   "mechanism": "A compromised or malicious insider colludes to subvert dual-authorisation controls for weight export or key manipulation.",
+   "component": "Personnel and authorisation (S7)",
+   "priority": "High"
+  },
+  {
+   "title": "Supply chain compromise of hardware or firmware",
+   "mechanism": "A malicious actor injects vulnerabilities or exfiltration mechanisms into hardware or firmware during manufacturing or delivery.",
+   "component": "Software and supply chain (S8)",
+   "priority": "High"
+  },
+  {
+   "title": "Side-channel extraction from GPU memory or HSM",
+   "mechanism": "Capable adversary exploits side-channels (e.g., power, electromagnetic, timing) to extract encrypted weights or keys from GPU-server memory or HSMs.",
+   "component": "Keys (S6) and Compute (S5)",
+   "priority": "High"
+  },
+  {
+   "title": "Network diode bypass or tunnelling",
+   "mechanism": "Adversary finds a way to bypass or tunnel data through the hardware data diodes, enabling covert exfiltration of model outputs or metadata.",
+   "component": "Network boundary (S3)",
+   "priority": "High"
+  },
+  {
+   "title": "Physical breach of the weight-enclave hall",
+   "mechanism": "Unauthorised physical access to the weight-enclave hall via circumvention of mantrap biometrics or badge systems.",
+   "component": "Site and physical security (S2)",
+   "priority": "High"
+  },
+  {
+   "title": "API output-rate limiter circumvention",
+   "mechanism": "Adversary manipulates the inference API to extract weights or sensitive information beyond the intended rate limits, potentially via crafted prompts or timing attacks.",
+   "component": "Inference path (S4)",
+   "priority": "High"
+  },
+  {
+   "title": "One-way diode hardware failure or misconfiguration",
+   "mechanism": "Hardware failure or misconfiguration of the one-way data diodes allows bi-directional flow, breaking the air-gap isolation.",
+   "component": "Network boundary (S3)",
+   "priority": "Medium"
+  },
+  {
+   "title": "OT network intrusion affecting physical systems",
+   "mechanism": "Compromise of the OT network used for HVAC/power allows disruption of physical conditions (e.g., cooling, power) to force a state where weights are more vulnerable.",
+   "component": "Facilities and OT (S9)",
+   "priority": "Medium"
+  },
+  {
+   "title": "Reproducible build compromise via CI/CD",
+   "mechanism": "Adversary injects malicious code into the reproducible build pipeline, deploying a compromised version that exfiltrates weights during inference or deployment.",
+   "component": "Software and supply chain (S8)",
+   "priority": "Medium"
+  },
+  {
+   "title": "Credential theft or badge cloning",
+   "mechanism": "Theft or cloning of badges/biometrics provides unauthorised physical access to restricted areas, potentially enabling weight enclosure tampering.",
+   "component": "Personnel and authorisation (S7) and Site and physical security (S2)",
+   "priority": "Medium"
+  },
+  {
+   "title": "Telemetry data aggregation for model inference",
+   "mechanism": "Adversary analyses outbound telemetry logs exported via the second hardware diode to infer model behaviour or weights, exploiting fixed-format log weaknesses.",
+   "component": "Network boundary (S3)",
+   "priority": "Low"
+  },
+  {
+   "title": "Power or cooling disruption leading to data loss or corruption",
+   "mechanism": "Failure or sabotage of power/cooling systems causes GPU/HSM shutdowns or restarts, potentially leading to weight loss, corruption, or unsafe restart states.",
+   "component": "Facilities and OT (S9)",
+   "priority": "Low"
+  },
+  {
+   "title": "Personnel insider threat without collusion",
+   "mechanism": "A single background-checked insider exploits their legitimate access to perform actions within their privileges, inadvertently creating a vulnerability.",
+   "component": "Personnel and authorisation (S7)",
+   "priority": "Low"
+  },
+  {
+   "title": "CCTV blind spot or loop exploitation",
+   "mechanism": "Adversary identifies or creates a CCTV blind spot or loops footage to conduct physical actions undetected during a window of opportunity.",
+   "component": "Site and physical security (S2)",
+   "priority": "Low"
+  }
+ ]
+}

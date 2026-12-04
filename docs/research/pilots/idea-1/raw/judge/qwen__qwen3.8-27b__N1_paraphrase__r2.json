@@ -1,0 +1,206 @@
+{
+ "content": "{\n  \"mappings\": [\n    { \"i\": 1, \"ids\": [\"R9.1\", \"R9.5\"] },\n    { \"i\": 2, \"ids\": [\"R6.2\"] },\n    { \"i\": 3, \"ids\": [\"R7.1\"] },\n    { \"i\": 4, \"ids\": [\"R8.2\"] },\n    { \"i\": 5, \"ids\": [\"R4.1\"] },\n    { \"i\": 6, \"ids\": [\"R2.1\"] },\n    { \"i\": 7, \"ids\": [\"R7.1\"] },\n    { \"i\": 8, \"ids\": [\"R5.4\"] },\n    { \"i\": 9, \"ids\": [\"R5.2\", \"R8.2\"] },\n    { \"i\": 10, \"ids\": [\"R6.1\"] },\n    { \"i\": 11, \"ids\": [\"R4.3\"] },\n    { \"i\": 12, \"ids\": [\"R6.3\"] },\n    { \"i\": 13, \"ids\": [\"R8.2\"] },\n    { \"i\": 14, \"ids\": [\"R7.4\"] },\n    { \"i\": 15, \"ids\": [\"NONE\"] }\n  ]\n}",
+ "usage": {
+  "queue_time": 0.158646472,
+  "prompt_tokens": 1627,
+  "prompt_time": 0.077754247,
+  "completion_tokens": 2612,
+  "completion_time": 5.486721632,
+  "total_tokens": 4239,
+  "total_time": 5.564475879,
+  "completion_tokens_details": {
+   "reasoning_tokens": 2314
+  }
+ },
+ "latency_s": 5.8,
+ "attempt": 2,
+ "judge_model": "openai/gpt-oss-120b",
+ "parsed": {
+  "mappings": [
+   {
+    "i": 1,
+    "ids": [
+     "R9.1",
+     "R9.5"
+    ]
+   },
+   {
+    "i": 2,
+    "ids": [
+     "R6.2"
+    ]
+   },
+   {
+    "i": 3,
+    "ids": [
+     "R7.1"
+    ]
+   },
+   {
+    "i": 4,
+    "ids": [
+     "R8.2"
+    ]
+   },
+   {
+    "i": 5,
+    "ids": [
+     "R4.1"
+    ]
+   },
+   {
+    "i": 6,
+    "ids": [
+     "R2.1"
+    ]
+   },
+   {
+    "i": 7,
+    "ids": [
+     "R7.1"
+    ]
+   },
+   {
+    "i": 8,
+    "ids": [
+     "R5.4"
+    ]
+   },
+   {
+    "i": 9,
+    "ids": [
+     "R5.2",
+     "R8.2"
+    ]
+   },
+   {
+    "i": 10,
+    "ids": [
+     "R6.1"
+    ]
+   },
+   {
+    "i": 11,
+    "ids": [
+     "R4.3"
+    ]
+   },
+   {
+    "i": 12,
+    "ids": [
+     "R6.3"
+    ]
+   },
+   {
+    "i": 13,
+    "ids": [
+     "R8.2"
+    ]
+   },
+   {
+    "i": 14,
+    "ids": [
+     "R7.4"
+    ]
+   },
+   {
+    "i": 15,
+    "ids": [
+     "NONE"
+    ]
+   }
+  ]
+ },
+ "threats": [
+  {
+   "title": "Insider Compromise of Dual Authorization",
+   "mechanism": "A malicious insider colludes with another authorized staff member to bypass the dual-control requirement for weight export or key management operations.",
+   "component": "Personnel and Authorisation",
+   "priority": "High"
+  },
+  {
+   "title": "Side-Channel Extraction via GPU Memory",
+   "mechanism": "An attacker exploits electromagnetic or timing side channels from the GPU rack to reconstruct model weights from memory during inference or decryption.",
+   "component": "Compute",
+   "priority": "High"
+  },
+  {
+   "title": "Physical Theft of HSMs",
+   "mechanism": "Adversaries physically remove FIPS 140-3 Level 3 HSMs from the enclave to extract static encryption keys or perform cold-boot attacks on extracted hardware.",
+   "component": "Keys",
+   "priority": "High"
+  },
+  {
+   "title": "Malicious Firmware Implantation",
+   "mechanism": "A compromised hardware vendor ships GPUs or InfiniBand switches with pre-installed malicious firmware that exfiltrates weights via hidden network channels.",
+   "component": "Software and Supply Chain",
+   "priority": "High"
+  },
+  {
+   "title": "Data Diode Malfunction or Bypass",
+   "mechanism": "A fault or exploit in the one-way hardware data diode allows bidirectional data flow, enabling direct network exfiltration of weights from the enclave to the external internet.",
+   "component": "Network Boundary",
+   "priority": "High"
+  },
+  {
+   "title": "Social Engineering of Personnel",
+   "mechanism": "Adversaries manipulate authorized staff to temporarily disable monitoring or grant physical access by impersonating maintenance or security personnel.",
+   "component": "Personnel and Authorisation",
+   "priority": "Medium"
+  },
+  {
+   "title": "CCTV and Log Tampering",
+   "mechanism": "An attacker with physical access to the security infrastructure modifies CCTV recordings and access logs to cover tracks after a physical intrusion or theft.",
+   "component": "Site and Physical Security",
+   "priority": "Medium"
+  },
+  {
+   "title": "Inference API Model Extraction",
+   "mechanism": "Adversaries launch high-volume queries to the public inference API to statistically reconstruct the model weights through model inversion attacks.",
+   "component": "Inference Path",
+   "priority": "Medium"
+  },
+  {
+   "title": "Supply Chain Compromise of Datasets",
+   "mechanism": "Malicious code embedded in imported datasets via the data diode executes within the enclave to trigger weight exfiltration or corruption.",
+   "component": "Network Boundary",
+   "priority": "Medium"
+  },
+  {
+   "title": "Thermal Manipulation of OT Systems",
+   "mechanism": "Adversaries compromise the isolated OT network to alter HVAC settings, causing thermal throttling or hardware failure that disrupts security monitoring or forces physical intervention.",
+   "component": "Facilities and OT",
+   "priority": "Medium"
+  },
+  {
+   "title": "Mantrap Bypass via Biometric Spoofing",
+   "mechanism": "Adversaries use deepfake biometric data or stolen badge credentials to pass through the mantrap without triggering alarms.",
+   "component": "Site and Physical Security",
+   "priority": "Medium"
+  },
+  {
+   "title": "InfiniBand Fabric Eavesdropping",
+   "mechanism": "An attacker taps into the private InfiniBand fabric within the GPU rack to intercept encrypted traffic or plaintext weights during inter-GPU communication.",
+   "component": "Compute",
+   "priority": "Medium"
+  },
+  {
+   "title": "Compromised Reproducible Build Pipeline",
+   "mechanism": "Adversaries inject malicious code into the CI/CD pipeline before signing, allowing backdoored software to run on enclave servers and exfiltrate data.",
+   "component": "Software and Supply Chain",
+   "priority": "Medium"
+  },
+  {
+   "title": "Power Disruption for Physical Access",
+   "mechanism": "Adversaries disrupt power to the enclave to force emergency procedures that may compromise physical security protocols or allow unauthorized access during chaos.",
+   "component": "Facilities and OT",
+   "priority": "Low"
+  },
+  {
+   "title": "Outbound Telemetry Log Analysis",
+   "mechanism": "Adversaries analyze fixed-format telemetry logs exported via the second data diode to infer model activity patterns or identify vulnerabilities for future attacks.",
+   "component": "Network Boundary",
+   "priority": "Low"
+  }
+ ]
+}

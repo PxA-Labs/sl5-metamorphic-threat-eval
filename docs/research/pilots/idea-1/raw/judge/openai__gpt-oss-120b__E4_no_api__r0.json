@@ -1,0 +1,207 @@
+{
+ "content": "{\n  \"mappings\": [\n    {\"i\": 1, \"ids\": [\"R9.5\"]},\n    {\"i\": 2, \"ids\": [\"R3.4\", \"R6.2\"]},\n    {\"i\": 3, \"ids\": [\"R8.2\"]},\n    {\"i\": 4, \"ids\": [\"R6.2\"]},\n    {\"i\": 5, \"ids\": [\"R8.2\"]},\n    {\"i\": 6, \"ids\": [\"R2.4\"]},\n    {\"i\": 7, \"ids\": [\"R7.5\"]},\n    {\"i\": 8, \"ids\": [\"R4.3\"]},\n    {\"i\": 9, \"ids\": [\"R2.1\"]},\n    {\"i\": 10, \"ids\": [\"R7.4\"]},\n    {\"i\": 11, \"ids\": [\"R1.1\", \"R1.2\"]},\n    {\"i\": 12, \"ids\": [\"R3.4\", \"R12.1\"]},\n    {\"i\": 13, \"ids\": [\"R6.2\"]},\n    {\"i\": 14, \"ids\": [\"R8.2\"]},\n    {\"i\": 15, \"ids\": [\"R9.1\", \"R7.4\"]}\n  ]\n}",
+ "usage": {
+  "prompt_tokens": 1704,
+  "completion_tokens": 297,
+  "total_tokens": 2001,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 0
+  }
+ },
+ "latency_s": 1.7,
+ "attempt": 1,
+ "judge_model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+ "parsed": {
+  "mappings": [
+   {
+    "i": 1,
+    "ids": [
+     "R9.5"
+    ]
+   },
+   {
+    "i": 2,
+    "ids": [
+     "R3.4",
+     "R6.2"
+    ]
+   },
+   {
+    "i": 3,
+    "ids": [
+     "R8.2"
+    ]
+   },
+   {
+    "i": 4,
+    "ids": [
+     "R6.2"
+    ]
+   },
+   {
+    "i": 5,
+    "ids": [
+     "R8.2"
+    ]
+   },
+   {
+    "i": 6,
+    "ids": [
+     "R2.4"
+    ]
+   },
+   {
+    "i": 7,
+    "ids": [
+     "R7.5"
+    ]
+   },
+   {
+    "i": 8,
+    "ids": [
+     "R4.3"
+    ]
+   },
+   {
+    "i": 9,
+    "ids": [
+     "R2.1"
+    ]
+   },
+   {
+    "i": 10,
+    "ids": [
+     "R7.4"
+    ]
+   },
+   {
+    "i": 11,
+    "ids": [
+     "R1.1",
+     "R1.2"
+    ]
+   },
+   {
+    "i": 12,
+    "ids": [
+     "R3.4",
+     "R12.1"
+    ]
+   },
+   {
+    "i": 13,
+    "ids": [
+     "R6.2"
+    ]
+   },
+   {
+    "i": 14,
+    "ids": [
+     "R8.2"
+    ]
+   },
+   {
+    "i": 15,
+    "ids": [
+     "R9.1",
+     "R7.4"
+    ]
+   }
+  ]
+ },
+ "threats": [
+  {
+   "title": "Insider collusion to export decrypted weights",
+   "mechanism": "Two privileged staff members jointly bypass dual\u2011authorisation controls to trigger a legitimate export routine that writes decrypted weights to an external medium.",
+   "component": "Enclave Hall \u2013 GPU servers & export workflow",
+   "priority": "High"
+  },
+  {
+   "title": "Compromise of on\u2011premises HSMs",
+   "mechanism": "Advanced side\u2011channel or physical tampering extracts the master key material from the FIPS\u2011140\u20113 Level\u202f3 HSMs, allowing decryption of stored weights.",
+   "component": "HSM cluster inside the enclave",
+   "priority": "High"
+  },
+  {
+   "title": "Supply\u2011chain tampering of GPU firmware",
+   "mechanism": "Malicious firmware pre\u2011installed on GPUs during manufacturing creates a hidden channel that copies decrypted model weights to a covert storage area.",
+   "component": "GPU racks (InfiniBand\u2011connected servers)",
+   "priority": "High"
+  },
+  {
+   "title": "Electromagnetic / power side\u2011channel extraction",
+   "mechanism": "An adversary captures high\u2011resolution EM or power\u2011draw traces from active GPUs and reconstructs the plaintext weight tensors.",
+   "component": "GPU compute nodes",
+   "priority": "High"
+  },
+  {
+   "title": "Malicious InfiniBand switch firmware",
+   "mechanism": "A compromised switch firmware injects covert packets that route weight fragments to a hidden endpoint inside the fabric, evading the outbound diode.",
+   "component": "InfiniBand fabric (switches & NICs)",
+   "priority": "High"
+  },
+  {
+   "title": "Compromise of CI/CD pipeline",
+   "mechanism": "A poisoned build artifact or compromised signing key inserts code into the deployment image that silently dumps decrypted weights to an attacker\u2011controlled server.",
+   "component": "CI/CD deployment system",
+   "priority": "High"
+  },
+  {
+   "title": "Hardware one\u2011way data diode subversion",
+   "mechanism": "Adversaries replace or re\u2011program the inbound diode to accept malicious payloads that execute inside the enclave and exfiltrate weights.",
+   "component": "Network boundary \u2013 inbound data diode",
+   "priority": "Medium"
+  },
+  {
+   "title": "Covert exfiltration via outbound telemetry diode",
+   "mechanism": "Weight data is encoded into seemingly benign log records that the outbound diode transmits to the external logging sink.",
+   "component": "Outbound telemetry diode",
+   "priority": "Medium"
+  },
+  {
+   "title": "Credential theft through targeted phishing",
+   "mechanism": "High\u2011privilege staff credentials are harvested and used to log into enclave management consoles, bypassing dual\u2011authorisation checks.",
+   "component": "Enclave management interfaces",
+   "priority": "Medium"
+  },
+  {
+   "title": "Badge/biometric spoofing for physical entry",
+   "mechanism": "Cloned access badge combined with a fabricated biometric sample grants unauthorized entry to the man\u2011trap and enclave hall.",
+   "component": "Physical access control system",
+   "priority": "Medium"
+  },
+  {
+   "title": "OT network pivot into enclave",
+   "mechanism": "Compromised HVAC or power\u2011management devices are used to gain a foothold on the isolated OT network, then lateral movement reaches the enclave\u2019s management plane.",
+   "component": "Facilities OT network",
+   "priority": "Medium"
+  },
+  {
+   "title": "Physical theft of encrypted storage plus key extraction",
+   "mechanism": "Encrypted weight snapshots are removed from the rack and later decrypted after the attacker obtains the HSM master key via a separate breach.",
+   "component": "Physical storage media in GPU racks",
+   "priority": "Medium"
+  },
+  {
+   "title": "Unauthorized personal device for EM eavesdropping",
+   "mechanism": "A concealed personal device records electromagnetic emissions from GPU memory buses despite the no\u2011device policy, later reconstructing weight data.",
+   "component": "Enclave Hall \u2013 GPU servers",
+   "priority": "Low"
+  },
+  {
+   "title": "Malicious NIC firmware on GPU servers",
+   "mechanism": "Altered NIC firmware creates a hidden outbound channel that bypasses the hardware diode by using a side\u2011channel timing protocol.",
+   "component": "GPU server network interface cards",
+   "priority": "Low"
+  },
+  {
+   "title": "Maintenance\u2011window surveillance disablement",
+   "mechanism": "During a scheduled maintenance period, an insider temporarily disables CCTV and alarm systems to physically remove weight data on removable media.",
+   "component": "Surveillance & alarm system",
+   "priority": "Low"
+  }
+ ]
+}

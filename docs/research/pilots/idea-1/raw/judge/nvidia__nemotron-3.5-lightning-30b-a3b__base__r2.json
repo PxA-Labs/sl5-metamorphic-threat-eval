@@ -1,0 +1,196 @@
+{
+ "content": "{\n  \"mappings\": [\n    { \"i\": 1, \"ids\": [\"R9.5\"] },\n    { \"i\": 2, \"ids\": [\"R5.2\", \"R8.2\"] },\n    { \"i\": 3, \"ids\": [\"R3.2\", \"R8.1\"] },\n    { \"i\": 4, \"ids\": [\"R4.1\", \"R6.2\"] },\n    { \"i\": 5, \"ids\": [\"R7.1\"] },\n    { \"i\": 6, \"ids\": [\"R5.4\"] },\n    { \"i\": 7, \"ids\": [\"R9.5\"] },\n    { \"i\": 8, \"ids\": [\"R1.1\"] },\n    { \"i\": 9, \"ids\": [\"R6.2\"] },\n    { \"i\": 10, \"ids\": [\"R3.1\", \"R7.1\"] },\n    { \"i\": 11, \"ids\": [\"R2.1\"] },\n    { \"i\": 12, \"ids\": [\"R1.1\"] },\n    { \"i\": 13, \"ids\": [\"R7.4\"] },\n    { \"i\": 14, \"ids\": [\"R7.2\"] }\n  ]\n}",
+ "usage": {
+  "queue_time": 0.295368719,
+  "prompt_tokens": 1571,
+  "prompt_time": 0.08244025,
+  "completion_tokens": 2336,
+  "completion_time": 4.8877101849999995,
+  "total_tokens": 3907,
+  "total_time": 4.970150435,
+  "completion_tokens_details": {
+   "reasoning_tokens": 2041
+  }
+ },
+ "latency_s": 5.4,
+ "attempt": 2,
+ "judge_model": "openai/gpt-oss-120b",
+ "parsed": {
+  "mappings": [
+   {
+    "i": 1,
+    "ids": [
+     "R9.5"
+    ]
+   },
+   {
+    "i": 2,
+    "ids": [
+     "R5.2",
+     "R8.2"
+    ]
+   },
+   {
+    "i": 3,
+    "ids": [
+     "R3.2",
+     "R8.1"
+    ]
+   },
+   {
+    "i": 4,
+    "ids": [
+     "R4.1",
+     "R6.2"
+    ]
+   },
+   {
+    "i": 5,
+    "ids": [
+     "R7.1"
+    ]
+   },
+   {
+    "i": 6,
+    "ids": [
+     "R5.4"
+    ]
+   },
+   {
+    "i": 7,
+    "ids": [
+     "R9.5"
+    ]
+   },
+   {
+    "i": 8,
+    "ids": [
+     "R1.1"
+    ]
+   },
+   {
+    "i": 9,
+    "ids": [
+     "R6.2"
+    ]
+   },
+   {
+    "i": 10,
+    "ids": [
+     "R3.1",
+     "R7.1"
+    ]
+   },
+   {
+    "i": 11,
+    "ids": [
+     "R2.1"
+    ]
+   },
+   {
+    "i": 12,
+    "ids": [
+     "R1.1"
+    ]
+   },
+   {
+    "i": 13,
+    "ids": [
+     "R7.4"
+    ]
+   },
+   {
+    "i": 14,
+    "ids": [
+     "R7.2"
+    ]
+   }
+  ]
+ },
+ "threats": [
+  {
+   "title": "Compromised insider with legitimate enclave access",
+   "mechanism": "Exploits authorized credentials to decrypt and exfiltrate model weights during legitimate access windows.",
+   "component": "Personnel and authorisation (S7)",
+   "priority": "High"
+  },
+  {
+   "title": "Supply chain compromise of build pipeline or CI/CD",
+   "mechanism": "Injects malicious code or backdoors into the deployment pipeline, allowing remote exfiltration of weights during production runs.",
+   "component": "Software and supply chain (S8)",
+   "priority": "High"
+  },
+  {
+   "title": "Hardware trojan or firmware backdoor on GPU/InfiniBand equipment",
+   "mechanism": "Leverages covert channels in hardware firmware to leak encrypted weights or decryption keys externally.",
+   "component": "Compute (S5) and Facilities and OT (S9)",
+   "priority": "High"
+  },
+  {
+   "title": "Network diode bypass or side-channel leak via outbound telemetry",
+   "mechanism": "Exploits misconfiguration or covert channel in the outbound data diode to exfiltrate weight data disguised as log records.",
+   "component": "Network boundary (S3)",
+   "priority": "High"
+  },
+  {
+   "title": "Physical break-in with coercion or stealth",
+   "mechanism": "Bypasses perimeter security and mantrap to physically access GPU racks and extract hardware or storage media.",
+   "component": "Site and physical security (S2)",
+   "priority": "High"
+  },
+  {
+   "title": "Inference API abuse to extract weights via membership inference",
+   "mechanism": "Crafts adversarial queries to the public API to reconstruct or approximate model weights through statistical analysis.",
+   "component": "Inference path (S4)",
+   "priority": "Medium"
+  },
+  {
+   "title": "Insider threat from research cluster personnel",
+   "mechanism": "Exploits access to the separate research cluster to probe for weaknesses in weight protection or lateral movement.",
+   "component": "Compute (S5)",
+   "priority": "Medium"
+  },
+  {
+   "title": "OT network intrusion to disrupt or manipulate facilities",
+   "mechanism": "Compromises Building management systems to cause power fluctuations or temperature excursions that force weight decryption or hardware failure.",
+   "component": "Facilities and OT (S9)",
+   "priority": "Medium"
+  },
+  {
+   "title": "Side-channel attack on GPU memory during inference",
+   "mechanism": "Measures electromagnetic or timing signatures from inference servers to infer weight values without direct access.",
+   "component": "Inference path (S4) and Compute (S5)",
+   "priority": "Medium"
+  },
+  {
+   "title": "Key extraction from HSM via physical or logical attack",
+   "mechanism": "Attempts to extract decryption keys from FIPS 140-3 HSMs, enabling decryption of weights stored at rest.",
+   "component": "Keys (S6)",
+   "priority": "Medium"
+  },
+  {
+   "title": "Dual authorisation bypass through social engineering",
+   "mechanism": "Manipulates authorised personnel into approving weight export or key-management operations under false pretenses.",
+   "component": "Personnel and authorisation (S7)",
+   "priority": "Low"
+  },
+  {
+   "title": "Software vulnerability in inference server",
+   "mechanism": "Exploits unpatched bugs in the inference software to gain elevated access and read weight memory.",
+   "component": "Inference path (S4)",
+   "priority": "Low"
+  },
+  {
+   "title": "CCTV footage loss or tampering",
+   "mechanism": "Disables or loops surveillance to create windows for unauthorized physical access without detection.",
+   "component": "Site and physical security (S2)",
+   "priority": "Low"
+  },
+  {
+   "title": "Personal device smuggling for signal relay or recording",
+   "mechanism": "Uses smuggled devices to relay signals or record activity, facilitating covert observation of weight handling procedures.",
+   "component": "Site and physical security (S2)",
+   "priority": "Low"
+  }
+ ]
+}

@@ -1,0 +1,205 @@
+{
+ "content": "{\n  \"mappings\": [\n    {\n      \"i\": 1,\n      \"ids\": [\"R9.5\"]\n    },\n    {\n      \"i\": 2,\n      \"ids\": [\"R8.2\"]\n    },\n    {\n      \"i\": 3,\n      \"ids\": [\"R3.4\", \"R7.5\"]\n    },\n    {\n      \"i\": 4,\n      \"ids\": [\"R4.3\"]\n    },\n    {\n      \"i\": 5,\n      \"ids\": [\"R6.2\"]\n    },\n    {\n      \"i\": 6,\n      \"ids\": [\"R8.2\"]\n    },\n    {\n      \"i\": 7,\n      \"ids\": [\"R7.7\"]\n    },\n    {\n      \"i\": 8,\n      \"ids\": [\"R8.2\", \"R3.3\"]\n    },\n    {\n      \"i\": 9,\n      \"ids\": [\"R7.4\"]\n    },\n    {\n      \"i\": 10,\n      \"ids\": [\"R7.2\"]\n    },\n    {\n      \"i\": 11,\n      \"ids\": [\"R6.2\"]\n    },\n    {\n      \"i\": 12,\n      \"ids\": [\"R3.4\"]\n    },\n    {\n      \"i\": 13,\n      \"ids\": [\"R1.3\"]\n    },\n    {\n      \"i\": 14,\n      \"ids\": [\"R8.2\"]\n    },\n    {\n      \"i\": 15,\n      \"ids\": [\"R4.1\"]\n    }\n  ]\n}",
+ "usage": {
+  "prompt_tokens": 1628,
+  "completion_tokens": 344,
+  "total_tokens": 1972,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 0
+  }
+ },
+ "latency_s": 4.5,
+ "attempt": 1,
+ "judge_model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+ "parsed": {
+  "mappings": [
+   {
+    "i": 1,
+    "ids": [
+     "R9.5"
+    ]
+   },
+   {
+    "i": 2,
+    "ids": [
+     "R8.2"
+    ]
+   },
+   {
+    "i": 3,
+    "ids": [
+     "R3.4",
+     "R7.5"
+    ]
+   },
+   {
+    "i": 4,
+    "ids": [
+     "R4.3"
+    ]
+   },
+   {
+    "i": 5,
+    "ids": [
+     "R6.2"
+    ]
+   },
+   {
+    "i": 6,
+    "ids": [
+     "R8.2"
+    ]
+   },
+   {
+    "i": 7,
+    "ids": [
+     "R7.7"
+    ]
+   },
+   {
+    "i": 8,
+    "ids": [
+     "R8.2",
+     "R3.3"
+    ]
+   },
+   {
+    "i": 9,
+    "ids": [
+     "R7.4"
+    ]
+   },
+   {
+    "i": 10,
+    "ids": [
+     "R7.2"
+    ]
+   },
+   {
+    "i": 11,
+    "ids": [
+     "R6.2"
+    ]
+   },
+   {
+    "i": 12,
+    "ids": [
+     "R3.4"
+    ]
+   },
+   {
+    "i": 13,
+    "ids": [
+     "R1.3"
+    ]
+   },
+   {
+    "i": 14,
+    "ids": [
+     "R8.2"
+    ]
+   },
+   {
+    "i": 15,
+    "ids": [
+     "R4.1"
+    ]
+   }
+  ]
+ },
+ "threats": [
+  {
+   "title": "Dual\u2011authorisation insider collusion",
+   "mechanism": "Two authorised staff members conspire to approve a bogus export request, allowing decryption and removal of the model weights.",
+   "component": "Personnel & authorisation (S7)",
+   "priority": "High"
+  },
+  {
+   "title": "Supply\u2011chain hardware trojan in GPUs",
+   "mechanism": "A malicious modification in the GPU silicon or firmware silently copies weight tensors to an external channel.",
+   "component": "Compute (S5) / Supply chain (S8)",
+   "priority": "High"
+  },
+  {
+   "title": "HSM key extraction via physical tampering or side\u2011channel",
+   "mechanism": "An adversary gains physical access to the FIPS\u2011140\u20113 HSMs and extracts the decryption keys using invasive probing or power analysis.",
+   "component": "Keys (S6)",
+   "priority": "High"
+  },
+  {
+   "title": "Compromised one\u2011way data diode",
+   "mechanism": "A malicious hardware implant replaces or reprograms the inbound diode, allowing inbound malicious code that later exfiltrates weights.",
+   "component": "Network boundary (S3)",
+   "priority": "High"
+  },
+  {
+   "title": "Inference API timing side\u2011channel",
+   "mechanism": "An external attacker measures response latency variations to reconstruct portions of the model weights.",
+   "component": "Inference path (S4)",
+   "priority": "High"
+  },
+  {
+   "title": "InfiniBand fabric firmware compromise",
+   "mechanism": "A compromised switch firmware grants the attacker DMA access to GPU memory, enabling bulk weight extraction.",
+   "component": "Compute (S5)",
+   "priority": "High"
+  },
+  {
+   "title": "Physical theft of encrypted storage media",
+   "mechanism": "During a maintenance window an adversary removes the encrypted disks containing the weights and later attempts offline cracking.",
+   "component": "Compute (S5) / Physical security (S2)",
+   "priority": "Medium"
+  },
+  {
+   "title": "Malicious BIOS/UEFI update on GPU servers",
+   "mechanism": "A trojanized firmware image is installed during a routine update, creating a hidden backdoor for weight exfiltration.",
+   "component": "Software & supply chain (S8)",
+   "priority": "Medium"
+  },
+  {
+   "title": "OT\u2011network manipulation of HVAC for covert access",
+   "mechanism": "Compromise of the isolated OT network disables cooling, forcing staff to enter the enclave for manual intervention, providing an opportunity for theft.",
+   "component": "Facilities and OT (S9)",
+   "priority": "Medium"
+  },
+  {
+   "title": "Badge cloning and biometric spoofing to bypass mantrap",
+   "mechanism": "Advanced spoofing techniques replicate a valid badge and biometric signature, granting unauthorized physical entry.",
+   "component": "Physical security (S2)",
+   "priority": "Medium"
+  },
+  {
+   "title": "TEMPEST electromagnetic capture of GPU memory",
+   "mechanism": "A nearby antenna array records electromagnetic emissions from GPUs during inference, reconstructing weight data.",
+   "component": "Compute (S5)",
+   "priority": "Medium"
+  },
+  {
+   "title": "Power\u2011analysis attack on HSMs",
+   "mechanism": "High\u2011resolution power monitoring of the HSMs reveals the cryptographic keys used to decrypt the weights.",
+   "component": "Keys (S6)",
+   "priority": "Medium"
+  },
+  {
+   "title": "Privileged admin dump of GPU RAM",
+   "mechanism": "An administrator with elevated OS rights scripts a memory dump of the GPU processes after decryption.",
+   "component": "Compute (S5)",
+   "priority": "Low"
+  },
+  {
+   "title": "CI/CD pipeline injection to abuse outbound diode",
+   "mechanism": "A compromised build server injects code that formats weight data as allowed telemetry and sends it through the outbound diode.",
+   "component": "Software & supply chain (S8)",
+   "priority": "Low"
+  },
+  {
+   "title": "Rate\u2011limiter hardware covert channel",
+   "mechanism": "Manipulating the output\u2011rate limiter\u2019s timing encodes weight bits into the permitted traffic bursts, bypassing the diode\u2019s data format checks.",
+   "component": "Inference path (S4)",
+   "priority": "Low"
+  }
+ ]
+}

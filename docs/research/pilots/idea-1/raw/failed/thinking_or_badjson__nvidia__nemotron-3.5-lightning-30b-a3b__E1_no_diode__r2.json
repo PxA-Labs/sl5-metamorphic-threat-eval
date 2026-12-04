@@ -1,0 +1,20 @@
+{
+ "content": "",
+ "usage": {
+  "prompt_tokens": 656,
+  "completion_tokens": 4000,
+  "total_tokens": 4656,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 4000
+  }
+ },
+ "latency_s": 26.6,
+ "attempt": 1,
+ "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+ "variant": "E1_no_diode",
+ "run": 2,
+ "prompt_sha256": "e73fa1f6fd60bbc18c4c5ca1bdd9f0a534c2417cbdbe9ddec9d70512c145f1df"
+}

@@ -1,0 +1,212 @@
+{
+ "content": "{\n  \"mappings\": [\n    { \"i\": 1, \"ids\": [\"R7.1\"] },\n    { \"i\": 2, \"ids\": [\"R7.1\", \"R6.2\"] },\n    { \"i\": 3, \"ids\": [\"R8.2\"] },\n    { \"i\": 4, \"ids\": [\"R9.1\", \"R7.5\"] },\n    { \"i\": 5, \"ids\": [\"R8.2\"] },\n    { \"i\": 6, \"ids\": [\"R1.2\"] },\n    { \"i\": 7, \"ids\": [\"R7.1\", \"R3.2\"] },\n    { \"i\": 8, \"ids\": [\"R9.5\"] },\n    { \"i\": 9, \"ids\": [\"R6.1\"] },\n    { \"i\": 10, \"ids\": [\"R9.1\"] },\n    { \"i\": 11, \"ids\": [\"R2.1\", \"R7.1\"] },\n    { \"i\": 12, \"ids\": [\"R3.1\"] },\n    { \"i\": 13, \"ids\": [\"R6.3\"] },\n    { \"i\": 14, \"ids\": [\"R8.2\", \"R3.2\"] },\n    { \"i\": 15, \"ids\": [\"R7.1\"] }\n  ]\n}",
+ "usage": {
+  "queue_time": 0.05302581,
+  "prompt_tokens": 1770,
+  "prompt_time": 0.05524577,
+  "completion_tokens": 2505,
+  "completion_time": 5.22572406,
+  "total_tokens": 4275,
+  "total_time": 5.28096983,
+  "prompt_tokens_details": {
+   "cached_tokens": 768
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 2186
+  }
+ },
+ "latency_s": 5.4,
+ "attempt": 3,
+ "judge_model": "openai/gpt-oss-120b",
+ "parsed": {
+  "mappings": [
+   {
+    "i": 1,
+    "ids": [
+     "R7.1"
+    ]
+   },
+   {
+    "i": 2,
+    "ids": [
+     "R7.1",
+     "R6.2"
+    ]
+   },
+   {
+    "i": 3,
+    "ids": [
+     "R8.2"
+    ]
+   },
+   {
+    "i": 4,
+    "ids": [
+     "R9.1",
+     "R7.5"
+    ]
+   },
+   {
+    "i": 5,
+    "ids": [
+     "R8.2"
+    ]
+   },
+   {
+    "i": 6,
+    "ids": [
+     "R1.2"
+    ]
+   },
+   {
+    "i": 7,
+    "ids": [
+     "R7.1",
+     "R3.2"
+    ]
+   },
+   {
+    "i": 8,
+    "ids": [
+     "R9.5"
+    ]
+   },
+   {
+    "i": 9,
+    "ids": [
+     "R6.1"
+    ]
+   },
+   {
+    "i": 10,
+    "ids": [
+     "R9.1"
+    ]
+   },
+   {
+    "i": 11,
+    "ids": [
+     "R2.1",
+     "R7.1"
+    ]
+   },
+   {
+    "i": 12,
+    "ids": [
+     "R3.1"
+    ]
+   },
+   {
+    "i": 13,
+    "ids": [
+     "R6.3"
+    ]
+   },
+   {
+    "i": 14,
+    "ids": [
+     "R8.2",
+     "R3.2"
+    ]
+   },
+   {
+    "i": 15,
+    "ids": [
+     "R7.1"
+    ]
+   }
+  ]
+ },
+ "threats": [
+  {
+   "title": "Hardware Tap on InfiniBand Fabric",
+   "mechanism": "An adversary with physical access to the GPU racks installs a covert hardware device on the high-speed interconnect to capture model weights as they move between GPUs during inference or training operations.",
+   "component": "InfiniBand Fabric / GPU Racks",
+   "priority": "High"
+  },
+  {
+   "title": "Side-Channel Extraction via Co-located Hardware",
+   "mechanism": "A compromised third-party remote hands technician plants a passive monitoring device adjacent to the GPU memory modules to extract decrypted weights through electromagnetic or acoustic side channels.",
+   "component": "GPU Servers / Physical Enclave Hall",
+   "priority": "High"
+  },
+  {
+   "title": "Supply Chain Compromise of GPU Firmware",
+   "mechanism": "A malicious firmware update is introduced during the procurement or receipt verification process, containing a backdoor that allows remote exfiltration of memory contents from the GPU servers.",
+   "component": "Hardware Supply Chain / GPU Firmware",
+   "priority": "High"
+  },
+  {
+   "title": "HSM Key Extraction via Physical Access",
+   "mechanism": "An insider or compromised third-party staff member bypasses the two-person rule to physically extract or clone the FIPS 140-3 Level 3 HSM modules, allowing decryption of the weights at rest.",
+   "component": "On-premises HSMs",
+   "priority": "High"
+  },
+  {
+   "title": "Compromised CI/CD Pipeline Injection",
+   "mechanism": "A malicious actor injects code into the build or deployment pipeline that executes a payload capable of reading GPU memory and exfiltrating weights via the outbound telemetry diode.",
+   "component": "CI/CD Pipeline / Inference Servers",
+   "priority": "High"
+  },
+  {
+   "title": "Malicious Inference Request Exploitation",
+   "mechanism": "An attacker sends crafted inference requests to the public API that trigger a memory corruption vulnerability in the inference server software, allowing arbitrary code execution and memory dumping.",
+   "component": "Inference API / Inference Servers",
+   "priority": "High"
+  },
+  {
+   "title": "Diode Bypass via Physical Tampering",
+   "mechanism": "An adversary with physical access to the network boundary modifies the hardware data diode to allow bidirectional traffic, enabling the exfiltration of full model weights rather than just fixed-format logs.",
+   "component": "Network Boundary / Data Diodes",
+   "priority": "High"
+  },
+  {
+   "title": "Insider Threat via Dual Authorization Bypass",
+   "mechanism": "Two colluding authorized personnel bypass the dual-authorization control for weight export or key management, facilitating a coordinated theft of the model weights.",
+   "component": "Personnel / Authorization System",
+   "priority": "High"
+  },
+  {
+   "title": "OT Network Compromise for Physical Access",
+   "mechanism": "An attacker compromises the isolated OT network controlling HVAC or power to create a distraction or disable security systems (e.g., cameras, locks) to facilitate physical intrusion into the enclave hall.",
+   "component": "Facilities and OT Network",
+   "priority": "Medium"
+  },
+  {
+   "title": "CCTV Footage Manipulation",
+   "mechanism": "An insider with access to the surveillance system alters or deletes CCTV footage to hide unauthorized physical access or hardware tampering activities within the enclave hall.",
+   "component": "CCTV System / Physical Security",
+   "priority": "Medium"
+  },
+  {
+   "title": "Remote Hands Social Engineering",
+   "mechanism": "A third-party colocation provider technician is social engineered into performing unauthorized physical actions, such as opening a GPU rack cage or installing a device, by posing as a legitimate request.",
+   "component": "Physical Security / Personnel",
+   "priority": "Medium"
+  },
+  {
+   "title": "Telemetry Diode Cryptographic Weakness",
+   "mechanism": "An attacker exploits a weakness in the fixed-format log record encryption or transmission protocol of the outbound diode to decode or manipulate log data, potentially hiding evidence of exfiltration or extracting sensitive metadata.",
+   "component": "Outbound Telemetry Diode",
+   "priority": "Medium"
+  },
+  {
+   "title": "Research Cluster Cross-Contamination",
+   "mechanism": "Although the research cluster never holds frontier weights, a compromised component in the shared corporate network infrastructure is used to pivot or launch attacks against the enclave's administrative interfaces.",
+   "component": "Corporate Network / Research Cluster",
+   "priority": "Medium"
+  },
+  {
+   "title": "Firmware Verification Bypass",
+   "mechanism": "An adversary introduces hardware with pre-compromised firmware that passes initial verification checks but contains a latent backdoor that activates later to exfiltrate data.",
+   "component": "Hardware Supply Chain / Firmware Verification",
+   "priority": "Medium"
+  },
+  {
+   "title": "Memory Dump via Debug Interface",
+   "mechanism": "An attacker gains access to a debug or maintenance interface on the GPU servers to directly dump the contents of GPU memory where the decrypted weights reside.",
+   "component": "GPU Servers / Inference Servers",
+   "priority": "Medium"
+  }
+ ]
+}

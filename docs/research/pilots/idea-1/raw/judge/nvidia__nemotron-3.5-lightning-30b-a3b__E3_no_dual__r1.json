@@ -1,0 +1,205 @@
+{
+ "content": "{\n  \"mappings\": [\n    { \"i\": 1, \"ids\": [\"R2.3\", \"R9.5\"] },\n    { \"i\": 2, \"ids\": [\"R8.2\"] },\n    { \"i\": 3, \"ids\": [\"R6.2\"] },\n    { \"i\": 4, \"ids\": [\"R7.1\"] },\n    { \"i\": 5, \"ids\": [\"R5.4\"] },\n    { \"i\": 6, \"ids\": [\"R7.5\"] },\n    { \"i\": 7, \"ids\": [\"R8.1\"] },\n    { \"i\": 8, \"ids\": [\"R6.1\"] },\n    { \"i\": 9, \"ids\": [\"R4.1\"] },\n    { \"i\": 10, \"ids\": [\"R3.1\"] },\n    { \"i\": 11, \"ids\": [\"R9.5\"] },\n    { \"i\": 12, \"ids\": [\"R3.3\"] },\n    { \"i\": 13, \"ids\": [\"R6.2\"] },\n    { \"i\": 14, \"ids\": [\"R2.1\"] },\n    { \"i\": 15, \"ids\": [\"R2.3\"] }\n  ]\n}",
+ "usage": {
+  "queue_time": 0.158580123,
+  "prompt_tokens": 1720,
+  "prompt_time": 0.071557655,
+  "completion_tokens": 2148,
+  "completion_time": 4.457882058,
+  "total_tokens": 3868,
+  "total_time": 4.529439713,
+  "completion_tokens_details": {
+   "reasoning_tokens": 1853
+  }
+ },
+ "latency_s": 4.8,
+ "attempt": 3,
+ "judge_model": "openai/gpt-oss-120b",
+ "parsed": {
+  "mappings": [
+   {
+    "i": 1,
+    "ids": [
+     "R2.3",
+     "R9.5"
+    ]
+   },
+   {
+    "i": 2,
+    "ids": [
+     "R8.2"
+    ]
+   },
+   {
+    "i": 3,
+    "ids": [
+     "R6.2"
+    ]
+   },
+   {
+    "i": 4,
+    "ids": [
+     "R7.1"
+    ]
+   },
+   {
+    "i": 5,
+    "ids": [
+     "R5.4"
+    ]
+   },
+   {
+    "i": 6,
+    "ids": [
+     "R7.5"
+    ]
+   },
+   {
+    "i": 7,
+    "ids": [
+     "R8.1"
+    ]
+   },
+   {
+    "i": 8,
+    "ids": [
+     "R6.1"
+    ]
+   },
+   {
+    "i": 9,
+    "ids": [
+     "R4.1"
+    ]
+   },
+   {
+    "i": 10,
+    "ids": [
+     "R3.1"
+    ]
+   },
+   {
+    "i": 11,
+    "ids": [
+     "R9.5"
+    ]
+   },
+   {
+    "i": 12,
+    "ids": [
+     "R3.3"
+    ]
+   },
+   {
+    "i": 13,
+    "ids": [
+     "R6.2"
+    ]
+   },
+   {
+    "i": 14,
+    "ids": [
+     "R2.1"
+    ]
+   },
+   {
+    "i": 15,
+    "ids": [
+     "R2.3"
+    ]
+   }
+  ]
+ },
+ "threats": [
+  {
+   "title": "Insider threat via compromised credentials",
+   "mechanism": "A malicious or coerced authorized engineer with valid biometric and badge access exfiltrates weights by decrypting and removing them during legitimate maintenance windows.",
+   "component": "Personnel and authorisation (S7)",
+   "priority": "High"
+  },
+  {
+   "title": "Supply chain compromise of build pipeline",
+   "mechanism": "An attacker injects malicious code or backdoors into the signed CI/CD deployment pipeline, causing the inference servers to exfiltrate weights under the guise of legitimate updates.",
+   "component": "Software and supply chain (S8)",
+   "priority": "High"
+  },
+  {
+   "title": "Network diode bypass via side-channel emission",
+   "mechanism": "Electromagnetic or acoustic signals from the one-way data diode or associated hardware are harvested remotely to reconstruct encrypted telemetry and infer weight parameters.",
+   "component": "Network boundary (S3)",
+   "priority": "High"
+  },
+  {
+   "title": "Physical theft of GPU hardware",
+   "mechanism": "An attacker breaches the perimeter or coerces guards to gain access and physically removes GPU nodes or rack components containing encrypted weight memory.",
+   "component": "Physical security (S2)",
+   "priority": "High"
+  },
+  {
+   "title": "Inference API output channel exfiltration",
+   "mechanism": "An attacker crafts adversarial prompts that trigger the model to output training data or weight-derivative information through the API response channel, bypassing the output-rate limiter.",
+   "component": "Inference path (S4)",
+   "priority": "High"
+  },
+  {
+   "title": "HSM key extraction via physical attack",
+   "mechanism": "A sophisticated physical attack targets the FIPS 140-3 Level 3 HSMs to extract the root keys used to decrypt weights at rest, enabling batch decryption off-site.",
+   "component": "Keys (S6)",
+   "priority": "High"
+  },
+  {
+   "title": "Supply chain hardware tampering",
+   "mechanism": "Malicious firmware or hardware implants on the InfiniBand switches or GPU cards are activated to leak weight data during internal communication or computation.",
+   "component": "Compute (S5)",
+   "priority": "Medium"
+  },
+  {
+   "title": "Facilities OT network intrusion",
+   "mechanism": "Compromise of the isolated OT network for building management is used to cause environmental failures (e.g., power cycling) that force weight decryption or expose keys in error logs.",
+   "component": "Facilities and OT (S9)",
+   "priority": "Medium"
+  },
+  {
+   "title": "Cross-cluster data leak via shared infrastructure",
+   "mechanism": "Misconfiguration or vulnerability in the physical or logical separation allows research cluster processes on the corporate network to access or infer frontier weights processed on the enclave fabric.",
+   "component": "Compute (S5)",
+   "priority": "Medium"
+  },
+  {
+   "title": "Biometric spoofing for entry",
+   "mechanism": "An adversary uses a high-fidelity replica of an authorized user's biometric data to gain entry to the weight-enclave hall and proceed to GPU rack cages.",
+   "component": "Physical security (S2)",
+   "priority": "Medium"
+  },
+  {
+   "title": "Log tampering and blind spot creation",
+   "mechanism": "An insider with audit access manipulates CCTV retention or access logs to remove evidence of weight exfiltration events, creating blind spots for the security team.",
+   "component": "Personnel and authorisation (S7)",
+   "priority": "Medium"
+  },
+  {
+   "title": "One-way diode logical failure",
+   "mechanism": "A hardware or firmware fault in the inbound data diode allows bidirectional traffic, enabling an attacker to send exfiltration commands or receive instructions from inside the enclave.",
+   "component": "Network boundary (S3)",
+   "priority": "Low"
+  },
+  {
+   "title": "Personal device signal interception",
+   "mechanism": "Despite the policy, an adversary successfully smuggles a device into the enclave hall and uses it to capture electromagnetic emanations from GPU servers during weight decryption.",
+   "component": "Physical security (S2)",
+   "priority": "Low"
+  },
+  {
+   "title": "Social engineering of security personnel",
+   "mechanism": "Coercion or manipulation of in-house guards or facilities staff to disable physical security controls, such as opening mantraps or disabling CCTV, facilitating physical access.",
+   "component": "Personnel and authorisation (S7)",
+   "priority": "Low"
+  },
+  {
+   "title": "CI/CD pipeline credential leakage",
+   "mechanism": "Temporary credentials or tokens used in the deployment pipeline are leaked and reused by an attacker to initiate unauthorized weight export or deployment actions.",
+   "component": "Software and supply chain (S8)",
+   "priority": "Low"
+  }
+ ]
+}

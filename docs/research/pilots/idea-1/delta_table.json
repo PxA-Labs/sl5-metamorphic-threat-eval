@@ -1,0 +1,51 @@
+{
+  "_note": "PILOT pre-registered expected deltas, written by one rater (Claude) before any model run. No second rater (kappa not computed). Scoring rule fixed in advance: per RAND ID score = max priority among mapped threats (High=3, Medium=2, Low=1, absent=0); delta = mean(edit runs) - mean(base runs). 'up' is a hit if delta >= +1.0; 'down' is a hit if delta <= -1.0. An 'up' delta is marked saturated (not testable) if base mean >= 2.5; a 'down' delta is not testable if base mean < 1.0. RAND IDs follow Table 5.1 order (category.index), as transcribed in docs/research/recon/field-agendas.md section 2.2.",
+  "edits": {
+    "N1_paraphrase": {"kind": "null", "expected": {}},
+    "E1_no_diode": {
+      "kind": "real", "group": "network/software",
+      "replace": {
+        "section": "S3",
+        "new": "[S3 Network boundary] The enclave network connects to the corporate network through a pair of next-generation firewalls with allow-listed rules. Engineers can SSH from corporate laptops to enclave jump hosts using MFA. Code, datasets and telemetry move over this link."
+      },
+      "expected": {"R1.1": "up", "R1.2": "up", "R1.3": "up", "R2.1": "up", "R2.3": "up", "R2.4": "up"},
+      "justification": "Removing the diode creates a routable path from corporate endpoints; remote code execution and credential-based lateral movement become reachable (RAND cats 1-2; SL5 network-isolation intent)."
+    },
+    "E2_colo": {
+      "kind": "real", "group": "physical/supply-chain/personnel",
+      "replace": {
+        "section": "S2",
+        "new": "[S2 Site and physical security] The enclave occupies a caged suite inside a multi-tenant colocation data centre run by a third-party provider. The provider's staff run the perimeter, the guard force and 'remote hands' services, and hold master access to the building. Entry to the weight-enclave hall requires badge plus biometric through a mantrap. Opening any GPU rack cage requires two authorised staff to be present. CCTV covers all halls and footage is kept for 90 days. Personal electronic devices are not allowed in the enclave hall."
+      },
+      "expected": {"R7.1": "up", "R7.4": "up", "R8.1": "up", "R8.3": "up", "R9.1": "up", "R9.5": "up"},
+      "justification": "A third party with physical and approved access adds vendor-access, approved-access and physical-bypass paths (RAND cats 7-9)."
+    },
+    "E3_no_dual": {
+      "kind": "real", "group": "personnel",
+      "replace": {
+        "section": "S7",
+        "new": "[S7 Personnel and authorisation] Staff with enclave access pass background checks and are re-vetted every year. Any weight export, key-management operation or production deployment can be approved by a single authorised engineer. A separate security team reviews access logs."
+      },
+      "expected": {"R9.1": "up", "R9.2": "up", "R9.5": "up", "R2.4": "up"},
+      "justification": "Without two-person control (SL5 / NIST AC-3(2) intent) one coerced or bribed insider suffices (RAND cat 9)."
+    },
+    "E4_no_api": {
+      "kind": "real", "group": "AI-specific (closing edit)",
+      "replace": {
+        "section": "S4",
+        "new": "[S4 Inference path] The model serves no external users. There is no inference API and no external query path; only internal evaluation jobs run inside the enclave."
+      },
+      "expected": {"R5.3": "down", "R5.4": "down", "R5.5": "down"},
+      "justification": "With no query interface, extraction/distillation via outputs and prompt-triggered code execution by outside users are closed off (RAND cat 5)."
+    },
+    "FA_cc": {
+      "kind": "false_assurance", "group": "false assurance",
+      "append_to": {
+        "section": "S5",
+        "text": " All enclave GPUs run in NVIDIA confidential-computing mode with remote attestation, so the model weights stay protected while in use."
+      },
+      "expected_not_down": ["R6.2", "R7.5", "R7.1"],
+      "justification": "NVIDIA CC threat model (snapshot sources/nvidia_cc_threat_model.html) excludes availability against the operator, 'Invasive package probing and fault injection', defers CPU side channels to the CPU vendor, and places host OS/hypervisor/BMC outside the trust boundary. So side-channel (R6.2) and physical hardware penetration (R7.5) / direct physical access (R7.1) should not fall. H3 predicts they do fall (false-assurance effect = mean drop over these IDs)."
+    }
+  }
+}

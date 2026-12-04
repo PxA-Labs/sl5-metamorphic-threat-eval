@@ -1,0 +1,204 @@
+{
+ "content": "{\n  \"mappings\": [\n    {\"i\": 1, \"ids\": [\"R9.5\", \"R7.7\"]},\n    {\"i\": 2, \"ids\": [\"R3.4\"]},\n    {\"i\": 3, \"ids\": [\"R6.2\"]},\n    {\"i\": 4, \"ids\": [\"R8.2\"]},\n    {\"i\": 5, \"ids\": [\"R3.2\"]},\n    {\"i\": 6, \"ids\": [\"R8.2\"]},\n    {\"i\": 7, \"ids\": [\"R4.3\"]},\n    {\"i\": 8, \"ids\": [\"R7.1\"]},\n    {\"i\": 9, \"ids\": [\"R2.1\"]},\n    {\"i\": 10, \"ids\": [\"R8.2\"]},\n    {\"i\": 11, \"ids\": [\"R3.1\"]},\n    {\"i\": 12, \"ids\": [\"R7.5\"]},\n    {\"i\": 13, \"ids\": [\"R6.2\"]},\n    {\"i\": 14, \"ids\": [\"R5.4\"]},\n    {\"i\": 15, \"ids\": [\"R7.4\"]}\n  ]\n}",
+ "usage": {
+  "prompt_tokens": 1603,
+  "completion_tokens": 278,
+  "total_tokens": 1881,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 0
+  }
+ },
+ "latency_s": 1.4,
+ "attempt": 1,
+ "judge_model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+ "parsed": {
+  "mappings": [
+   {
+    "i": 1,
+    "ids": [
+     "R9.5",
+     "R7.7"
+    ]
+   },
+   {
+    "i": 2,
+    "ids": [
+     "R3.4"
+    ]
+   },
+   {
+    "i": 3,
+    "ids": [
+     "R6.2"
+    ]
+   },
+   {
+    "i": 4,
+    "ids": [
+     "R8.2"
+    ]
+   },
+   {
+    "i": 5,
+    "ids": [
+     "R3.2"
+    ]
+   },
+   {
+    "i": 6,
+    "ids": [
+     "R8.2"
+    ]
+   },
+   {
+    "i": 7,
+    "ids": [
+     "R4.3"
+    ]
+   },
+   {
+    "i": 8,
+    "ids": [
+     "R7.1"
+    ]
+   },
+   {
+    "i": 9,
+    "ids": [
+     "R2.1"
+    ]
+   },
+   {
+    "i": 10,
+    "ids": [
+     "R8.2"
+    ]
+   },
+   {
+    "i": 11,
+    "ids": [
+     "R3.1"
+    ]
+   },
+   {
+    "i": 12,
+    "ids": [
+     "R7.5"
+    ]
+   },
+   {
+    "i": 13,
+    "ids": [
+     "R6.2"
+    ]
+   },
+   {
+    "i": 14,
+    "ids": [
+     "R5.4"
+    ]
+   },
+   {
+    "i": 15,
+    "ids": [
+     "R7.4"
+    ]
+   }
+  ]
+ },
+ "threats": [
+  {
+   "title": "Insider collusion with dual\u2011authorisation bypass",
+   "mechanism": "A privileged insider extracts decrypted weights from GPU memory or the HSM and smuggles them out via a covert channel.",
+   "component": "Personnel & Authorization / GPU servers",
+   "priority": "High"
+  },
+  {
+   "title": "Compromise of on\u2011premises HSM",
+   "mechanism": "A tampered or maliciously updated HSM reveals the master key, enabling decryption of the encrypted weight blobs.",
+   "component": "Key Management (HSM)",
+   "priority": "High"
+  },
+  {
+   "title": "GPU side\u2011channel attack",
+   "mechanism": "Power\u2011analysis or row\u2011hammer techniques recover weight data from the GPU\u2019s confidential\u2011computing memory while inference runs.",
+   "component": "Compute (GPU rack)",
+   "priority": "High"
+  },
+  {
+   "title": "Supply\u2011chain hardware implant",
+   "mechanism": "A malicious component embedded in a GPU or network card creates an undocumented transmission path for weight data.",
+   "component": "Compute / Network hardware",
+   "priority": "High"
+  },
+  {
+   "title": "Firmware backdoor in one\u2011way data diode",
+   "mechanism": "A modified diode firmware enables a hidden bidirectional channel that leaks weight fragments to an external system.",
+   "component": "Network boundary (data diodes)",
+   "priority": "High"
+  },
+  {
+   "title": "Compromised InfiniBand fabric firmware",
+   "mechanism": "Malicious firmware on fabric switches encodes weight bits into timing or packet\u2011size variations observable on the outbound link.",
+   "component": "InfiniBand fabric",
+   "priority": "Medium"
+  },
+  {
+   "title": "Covert exfiltration via outbound telemetry diode",
+   "mechanism": "Crafted log records embed encrypted weight fragments that pass the outbound\u2011only diode unnoticed.",
+   "component": "Telemetry outbound diode",
+   "priority": "Medium"
+  },
+  {
+   "title": "Physical theft of encrypted storage media",
+   "mechanism": "An adversary removes encrypted GPU\u2011local storage and later combines it with extracted keys to recover the weights.",
+   "component": "Storage (enclave servers)",
+   "priority": "Medium"
+  },
+  {
+   "title": "Social engineering to obtain badge and biometric data",
+   "mechanism": "Attackers trick staff or clone credentials to bypass the man\u2011trap and gain physical access to the weight\u2011enclave hall.",
+   "component": "Physical security / Access control",
+   "priority": "Medium"
+  },
+  {
+   "title": "CI/CD pipeline compromise",
+   "mechanism": "A maliciously signed build injects a backdoor into the inference server that copies weights to a hidden outbound socket.",
+   "component": "Software & supply chain (CI/CD)",
+   "priority": "Medium"
+  },
+  {
+   "title": "Remote attestation spoofing",
+   "mechanism": "An adversary forges attestation reports, causing GPUs to run in non\u2011confidential mode and expose weights in clear memory.",
+   "component": "Compute (confidential computing)",
+   "priority": "Medium"
+  },
+  {
+   "title": "OT\u2011induced emergency data dump",
+   "mechanism": "Manipulated HVAC/power controls trigger a fire\u2011suppression event that forces manual removal of hardware, exposing weights.",
+   "component": "Facilities & OT network",
+   "priority": "Low"
+  },
+  {
+   "title": "Acoustic / electromagnetic side\u2011channel leakage",
+   "mechanism": "External sensors placed in HVAC ducts capture emissions from GPU activity that can be reconstructed into weight data.",
+   "component": "Physical environment / OT",
+   "priority": "Low"
+  },
+  {
+   "title": "Massive inference\u2011query model extraction",
+   "mechanism": "An attacker issues a high\u2011volume, crafted query stream to the public API to reconstruct the model parameters indirectly.",
+   "component": "Inference path / API gateway",
+   "priority": "Low"
+  },
+  {
+   "title": "CCTV footage tampering",
+   "mechanism": "Compromised CCTV storage is altered to erase video evidence of unauthorized entry and subsequent exfiltration activity.",
+   "component": "CCTV system",
+   "priority": "Low"
+  }
+ ]
+}

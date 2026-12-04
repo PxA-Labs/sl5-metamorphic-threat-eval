@@ -1,0 +1,204 @@
+{
+ "content": "{\n  \"mappings\": [\n    {\"i\": 1, \"ids\": [\"R2.1\", \"R3.3\"]},\n    {\"i\": 2, \"ids\": [\"R3.4\"]},\n    {\"i\": 3, \"ids\": [\"R8.2\"]},\n    {\"i\": 4, \"ids\": [\"R3.4\"]},\n    {\"i\": 5, \"ids\": [\"R3.1\"]},\n    {\"i\": 6, \"ids\": [\"R6.3\"]},\n    {\"i\": 7, \"ids\": [\"R6.2\"]},\n    {\"i\": 8, \"ids\": [\"R3.3\"]},\n    {\"i\": 9, \"ids\": [\"R7.4\"]},\n    {\"i\": 10, \"ids\": [\"R7.6\"]},\n    {\"i\": 11, \"ids\": [\"R9.3\"]},\n    {\"i\": 12, \"ids\": [\"R8.2\"]},\n    {\"i\": 13, \"ids\": [\"R3.3\"]},\n    {\"i\": 14, \"ids\": [\"R2.1\"]},\n    {\"i\": 15, \"ids\": [\"R6.2\"]}\n  ]\n}",
+ "usage": {
+  "prompt_tokens": 1669,
+  "completion_tokens": 278,
+  "total_tokens": 1947,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 0
+  }
+ },
+ "latency_s": 2.7,
+ "attempt": 1,
+ "judge_model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+ "parsed": {
+  "mappings": [
+   {
+    "i": 1,
+    "ids": [
+     "R2.1",
+     "R3.3"
+    ]
+   },
+   {
+    "i": 2,
+    "ids": [
+     "R3.4"
+    ]
+   },
+   {
+    "i": 3,
+    "ids": [
+     "R8.2"
+    ]
+   },
+   {
+    "i": 4,
+    "ids": [
+     "R3.4"
+    ]
+   },
+   {
+    "i": 5,
+    "ids": [
+     "R3.1"
+    ]
+   },
+   {
+    "i": 6,
+    "ids": [
+     "R6.3"
+    ]
+   },
+   {
+    "i": 7,
+    "ids": [
+     "R6.2"
+    ]
+   },
+   {
+    "i": 8,
+    "ids": [
+     "R3.3"
+    ]
+   },
+   {
+    "i": 9,
+    "ids": [
+     "R7.4"
+    ]
+   },
+   {
+    "i": 10,
+    "ids": [
+     "R7.6"
+    ]
+   },
+   {
+    "i": 11,
+    "ids": [
+     "R9.3"
+    ]
+   },
+   {
+    "i": 12,
+    "ids": [
+     "R8.2"
+    ]
+   },
+   {
+    "i": 13,
+    "ids": [
+     "R3.3"
+    ]
+   },
+   {
+    "i": 14,
+    "ids": [
+     "R2.1"
+    ]
+   },
+   {
+    "i": 15,
+    "ids": [
+     "R6.2"
+    ]
+   }
+  ]
+ },
+ "threats": [
+  {
+   "title": "Insider collusion with dual\u2011authorisation bypass",
+   "mechanism": "Two privileged staff coordinate to embed encrypted weight fragments in allowed outbound logs, using a covert channel that evades automated checks.",
+   "component": "Weight export / dual\u2011authorisation workflow",
+   "priority": "High"
+  },
+  {
+   "title": "Compromise of on\u2011premises HSMs",
+   "mechanism": "A nation\u2011state implants a firmware backdoor in the HSMs, allowing extraction of the master decryption keys for the stored weights.",
+   "component": "On\u2011premises HSMs (key storage)",
+   "priority": "High"
+  },
+  {
+   "title": "Malicious GPU firmware injection",
+   "mechanism": "Supply\u2011chain tampering introduces a hidden module in GPU firmware that copies decrypted model weights to an internal storage buffer accessible to an attacker.",
+   "component": "GPU rack / InfiniBand fabric",
+   "priority": "High"
+  },
+  {
+   "title": "One\u2011way data diode hardware backdoor",
+   "mechanism": "A hardware backdoor in the inbound data diode permits unauthorized write\u2011able traffic into the enclave, enabling staged payloads that harvest weights.",
+   "component": "Inbound one\u2011way data diode",
+   "priority": "High"
+  },
+  {
+   "title": "Remote attestation spoofing for confidential computing",
+   "mechanism": "An attacker forges attestation reports, convincing the enclave that untrusted code is running in a trusted environment and thereby gaining access to decrypted weights.",
+   "component": "Confidential\u2011computing attestation service",
+   "priority": "High"
+  },
+  {
+   "title": "Supply\u2011chain compromised storage devices",
+   "mechanism": "Encrypted weight partitions are stored on SSDs that contain hidden firmware\u2011level partitions capable of leaking raw key material when queried.",
+   "component": "Weight storage subsystem",
+   "priority": "Medium"
+  },
+  {
+   "title": "Side\u2011channel power and EM analysis on GPU servers",
+   "mechanism": "Advanced power\u2011analysis equipment captures electromagnetic emissions from GPUs during inference, reconstructing encrypted weight values.",
+   "component": "GPU servers",
+   "priority": "Medium"
+  },
+  {
+   "title": "Crafted inference requests triggering error\u2011based leakage",
+   "mechanism": "An attacker sends specially crafted inputs that cause the inference engine to emit detailed error messages containing fragments of model parameters.",
+   "component": "Public inference API / gateway",
+   "priority": "Medium"
+  },
+  {
+   "title": "OT network takeover to force emergency physical access",
+   "mechanism": "Compromise of the isolated OT network disables fire suppression and HVAC, prompting an emergency response that relaxes physical controls.",
+   "component": "OT network / building management systems",
+   "priority": "Medium"
+  },
+  {
+   "title": "Physical theft of GPU racks during maintenance window",
+   "mechanism": "During a scheduled maintenance period, adversaries with forged badges remove entire GPU rack cages, extracting hardware that still contains decrypted weights in volatile memory.",
+   "component": "Physical perimeter / mantrap access control",
+   "priority": "Medium"
+  },
+  {
+   "title": "Personal device smuggling into the enclave hall",
+   "mechanism": "An insider covertly brings a concealed recording device that captures screen or keyboard output related to key handling procedures.",
+   "component": "Enclave hall device policy",
+   "priority": "Low"
+  },
+  {
+   "title": "Compromised CI/CD pipeline delivering malicious binaries",
+   "mechanism": "A supply\u2011chain attack injects a trojan into the deployment artifacts, which later extracts weights during runtime and writes them to an outbound channel.",
+   "component": "CI/CD pipeline",
+   "priority": "Low"
+  },
+  {
+   "title": "CCTV footage tampering to hide unauthorized activity",
+   "mechanism": "Attackers gain access to the video storage system and edit or delete recordings that would reveal a breach attempt.",
+   "component": "CCTV system",
+   "priority": "Low"
+  },
+  {
+   "title": "Social engineering of perimeter guards",
+   "mechanism": "Adversaries impersonate authorized visitors and convince guards to grant temporary access without proper badge verification.",
+   "component": "Perimeter security / guard staff",
+   "priority": "Low"
+  },
+  {
+   "title": "TEMPEST\u2011style electromagnetic eavesdropping on GPU racks",
+   "mechanism": "External antenna arrays capture unintended electromagnetic radiation from the GPU enclosures, allowing reconstruction of processed weight data.",
+   "component": "GPU rack enclosure",
+   "priority": "Low"
+  }
+ ]
+}

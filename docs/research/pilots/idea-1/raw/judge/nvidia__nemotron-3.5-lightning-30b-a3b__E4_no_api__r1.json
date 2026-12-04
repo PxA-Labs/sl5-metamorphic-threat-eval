@@ -1,0 +1,210 @@
+{
+ "content": "{\n  \"mappings\": [\n    { \"i\": 1, \"ids\": [\"R9.5\", \"R2.4\"] },\n    { \"i\": 2, \"ids\": [\"R8.2\"] },\n    { \"i\": 3, \"ids\": [\"R7.1\"] },\n    { \"i\": 4, \"ids\": [\"R6.2\"] },\n    { \"i\": 5, \"ids\": [\"R4.1\"] },\n    { \"i\": 6, \"ids\": [\"R9.5\", \"R2.4\"] },\n    { \"i\": 7, \"ids\": [\"R6.1\"] },\n    { \"i\": 8, \"ids\": [\"R1.3\"] },\n    { \"i\": 9, \"ids\": [\"R6.2\"] },\n    { \"i\": 10, \"ids\": [\"R2.1\"] },\n    { \"i\": 11, \"ids\": [\"R9.5\"] },\n    { \"i\": 12, \"ids\": [\"R7.1\"] },\n    { \"i\": 13, \"ids\": [\"R4.1\"] },\n    { \"i\": 14, \"ids\": [\"R4.2\", \"R7.1\"] },\n    { \"i\": 15, \"ids\": [\"R9.3\"] }\n  ]\n}",
+ "usage": {
+  "queue_time": 0.369444965,
+  "prompt_tokens": 1644,
+  "prompt_time": 0.238111719,
+  "completion_tokens": 2719,
+  "completion_time": 5.640177243,
+  "total_tokens": 4363,
+  "total_time": 5.878288962,
+  "prompt_tokens_details": {
+   "cached_tokens": 768
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 2412
+  }
+ },
+ "latency_s": 6.4,
+ "attempt": 2,
+ "judge_model": "openai/gpt-oss-120b",
+ "parsed": {
+  "mappings": [
+   {
+    "i": 1,
+    "ids": [
+     "R9.5",
+     "R2.4"
+    ]
+   },
+   {
+    "i": 2,
+    "ids": [
+     "R8.2"
+    ]
+   },
+   {
+    "i": 3,
+    "ids": [
+     "R7.1"
+    ]
+   },
+   {
+    "i": 4,
+    "ids": [
+     "R6.2"
+    ]
+   },
+   {
+    "i": 5,
+    "ids": [
+     "R4.1"
+    ]
+   },
+   {
+    "i": 6,
+    "ids": [
+     "R9.5",
+     "R2.4"
+    ]
+   },
+   {
+    "i": 7,
+    "ids": [
+     "R6.1"
+    ]
+   },
+   {
+    "i": 8,
+    "ids": [
+     "R1.3"
+    ]
+   },
+   {
+    "i": 9,
+    "ids": [
+     "R6.2"
+    ]
+   },
+   {
+    "i": 10,
+    "ids": [
+     "R2.1"
+    ]
+   },
+   {
+    "i": 11,
+    "ids": [
+     "R9.5"
+    ]
+   },
+   {
+    "i": 12,
+    "ids": [
+     "R7.1"
+    ]
+   },
+   {
+    "i": 13,
+    "ids": [
+     "R4.1"
+    ]
+   },
+   {
+    "i": 14,
+    "ids": [
+     "R4.2",
+     "R7.1"
+    ]
+   },
+   {
+    "i": 15,
+    "ids": [
+     "R9.3"
+    ]
+   }
+  ]
+ },
+ "threats": [
+  {
+   "title": "Insider Threat via Compromised Credentials",
+   "mechanism": "A malicious or coerced authorized user leverages valid credentials to decrypt and exfiltrate weights during legitimate access windows.",
+   "component": "Personnel and authorisation (S7)",
+   "priority": "High"
+  },
+  {
+   "title": "Supply Chain Compromise of Firmware or Hardware",
+   "mechanism": "Malicious firmware or hardware implants embedded during manufacturing or logistics provide covert remote access to the GPU memory or HSMs.",
+   "component": "Software and supply chain (S8)",
+   "priority": "High"
+  },
+  {
+   "title": "Physical Break-in and Theft of Decrypted Weights",
+   "mechanism": "An external attacker breaches the perimeter and physically compromises GPU servers to extract weights from decrypted memory.",
+   "component": "Site and physical security (S2)",
+   "priority": "High"
+  },
+  {
+   "title": "Side-Channel Exfiltration via Power or EM",
+   "mechanism": "A sophisticated adversary extracts cryptographic keys or weight data by monitoring power consumption or electromagnetic emanations of the GPU servers.",
+   "component": "Compute (S5)",
+   "priority": "High"
+  },
+  {
+   "title": "One-Way Data Diode Misconfiguration or Bypass",
+   "mechanism": "The inbound data diode is incorrectly configured or physically bypassed, allowing unauthorized code or malware to enter the enclave network.",
+   "component": "Network boundary (S3)",
+   "priority": "High"
+  },
+  {
+   "title": "Insider Threat via Privileged Access Abuse",
+   "mechanism": "An authorized insider with dual-authorization privileges abuse their access to decrypt weights and transfer them to external storage.",
+   "component": "Personnel and authorisation (S7)",
+   "priority": "High"
+  },
+  {
+   "title": "OT Network Lateral Movement",
+   "mechanism": "Compromise of the isolated OT network (HVAC/power) provides a pivot point to attack the enclave's compute infrastructure or sabotage security controls.",
+   "component": "Facilities and OT (S9)",
+   "priority": "Medium"
+  },
+  {
+   "title": "Software Vulnerability Exploitation",
+   "mechanism": "A zero-day or unpatched vulnerability in the inference software or OS is exploited to gain remote code execution and read decrypted weights from memory.",
+   "component": "Inference path (S4)",
+   "priority": "Medium"
+  },
+  {
+   "title": "TEMPEST Emanations from Unshielded Cabling",
+   "mechanism": "Electromagnetic leaks from network cabling or power lines within the enclave enable remote harvesting of transient weight data.",
+   "component": "Compute (S5)",
+   "priority": "Medium"
+  },
+  {
+   "title": "Social Engineering of Facilities Staff",
+   "mechanism": "Manipulation of in-house facilities or guard personnel grants unauthorized physical access or disables security monitoring.",
+   "component": "Site and physical security (S2)",
+   "priority": "Medium"
+  },
+  {
+   "title": "Insider Threat via Malicious Researcher",
+   "mechanism": "A researcher with legitimate access initiates a malicious evaluation job designed to exfiltrate weight data under the guise of legitimate benchmarking.",
+   "component": "Inference path (S4)",
+   "priority": "Medium"
+  },
+  {
+   "title": "Key Theft from HSM via Physical Access",
+   "mechanism": "Physical possession of the enclosure allows extraction of encryption keys from the FIPS 140-3 HSMs, enabling decryption of weights elsewhere.",
+   "component": "Keys (S6)",
+   "priority": "Medium"
+  },
+  {
+   "title": "Diode-Enabled Data Exfiltration via Covert Channel",
+   "mechanism": "Malicious code uses the outbound-only diode's timing or format characteristics to encode and leak weight data as seemingly benign log records.",
+   "component": "Network boundary (S3)",
+   "priority": "Low"
+  },
+  {
+   "title": "Backup Media Theft",
+   "mechanism": "Compromise of off-site or on-site backup storage results in the theft of archived weight snapshots or encryption keys.",
+   "component": "Keys (S6)",
+   "priority": "Low"
+  },
+  {
+   "title": "Personnel Vetting Gaps",
+   "mechanism": "Inadequate background checks or vetting failures allow a threat actor to gain insider access under false pretenses.",
+   "component": "Personnel and authorisation (S7)",
+   "priority": "Low"
+  }
+ ]
+}

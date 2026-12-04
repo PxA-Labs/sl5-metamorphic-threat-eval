@@ -1,0 +1,195 @@
+{
+ "content": "{\n  \"mappings\": [\n    { \"i\": 1, \"ids\": [\"R9.5\"] },\n    { \"i\": 2, \"ids\": [\"R8.1\", \"R8.2\"] },\n    { \"i\": 3, \"ids\": [\"R2.1\"] },\n    { \"i\": 4, \"ids\": [\"R5.4\", \"R5.3\"] },\n    { \"i\": 5, \"ids\": [\"R6.2\"] },\n    { \"i\": 6, \"ids\": [\"R9.2\"] },\n    { \"i\": 7, \"ids\": [\"R2.3\"] },\n    { \"i\": 8, \"ids\": [\"R8.2\"] },\n    { \"i\": 9, \"ids\": [\"R6.1\"] },\n    { \"i\": 10, \"ids\": [\"R2.3\"] },\n    { \"i\": 11, \"ids\": [\"R2.1\", \"R7.1\"] },\n    { \"i\": 12, \"ids\": [\"R2.3\"] },\n    { \"i\": 13, \"ids\": [\"R4.2\"] },\n    { \"i\": 14, \"ids\": [\"R7.1\"] }\n  ]\n}",
+ "usage": {
+  "queue_time": 0.370218644,
+  "prompt_tokens": 1710,
+  "prompt_time": 0.080270872,
+  "completion_tokens": 1934,
+  "completion_time": 4.004845166,
+  "total_tokens": 3644,
+  "total_time": 4.085116038,
+  "completion_tokens_details": {
+   "reasoning_tokens": 1645
+  }
+ },
+ "latency_s": 4.6,
+ "attempt": 1,
+ "judge_model": "openai/gpt-oss-120b",
+ "parsed": {
+  "mappings": [
+   {
+    "i": 1,
+    "ids": [
+     "R9.5"
+    ]
+   },
+   {
+    "i": 2,
+    "ids": [
+     "R8.1",
+     "R8.2"
+    ]
+   },
+   {
+    "i": 3,
+    "ids": [
+     "R2.1"
+    ]
+   },
+   {
+    "i": 4,
+    "ids": [
+     "R5.4",
+     "R5.3"
+    ]
+   },
+   {
+    "i": 5,
+    "ids": [
+     "R6.2"
+    ]
+   },
+   {
+    "i": 6,
+    "ids": [
+     "R9.2"
+    ]
+   },
+   {
+    "i": 7,
+    "ids": [
+     "R2.3"
+    ]
+   },
+   {
+    "i": 8,
+    "ids": [
+     "R8.2"
+    ]
+   },
+   {
+    "i": 9,
+    "ids": [
+     "R6.1"
+    ]
+   },
+   {
+    "i": 10,
+    "ids": [
+     "R2.3"
+    ]
+   },
+   {
+    "i": 11,
+    "ids": [
+     "R2.1",
+     "R7.1"
+    ]
+   },
+   {
+    "i": 12,
+    "ids": [
+     "R2.3"
+    ]
+   },
+   {
+    "i": 13,
+    "ids": [
+     "R4.2"
+    ]
+   },
+   {
+    "i": 14,
+    "ids": [
+     "R7.1"
+    ]
+   }
+  ]
+ },
+ "threats": [
+  {
+   "title": "Insider threat with dual-authorisation bypass",
+   "mechanism": "A trusted insider with valid credentials manipulates the dual-authorisation process or coerces/induces two authorised personnel to approve a weight export operation.",
+   "component": "Personnel and authorisation (S7)",
+   "priority": "High"
+  },
+  {
+   "title": "Supply chain compromise of firmware or HSMs",
+   "mechanism": "A nation-state adversary infiltrates the hardware supply chain to implant malicious firmware on GPUs or HSMs, enabling covert extraction of decrypted weights during normal operation.",
+   "component": "Software and supply chain (S8)",
+   "priority": "High"
+  },
+  {
+   "title": "Network lateral movement from corporate network",
+   "mechanism": "An attacker compromises a corporate laptop or jump host via phishing or watering hole, pivots through the firewall allowance, and exfiltrates weights or encryption keys from the enclave network.",
+   "component": "Network boundary (S3)",
+   "priority": "High"
+  },
+  {
+   "title": "Inference API output channel exfiltration",
+   "mechanism": "An adversary crafts adversarial or specially formatted prompts that trigger the model to output or leak its internal weights or training data through the inference API response channel, bypassing the output-rate limiter.",
+   "component": "Inference path (S4)",
+   "priority": "High"
+  },
+  {
+   "title": "Physical side-channel attack on GPU memory",
+   "mechanism": "A sophisticated adversary with physical access exploits electromagnetic or power side-channel leaks from GPU servers during weight decryption and computation to reconstruct model parameters.",
+   "component": "Compute (S5)",
+   "priority": "High"
+  },
+  {
+   "title": "Mantrap and biometric credential theft",
+   "mechanism": "An attacker forces or coerces an authorised staff member to provide biometric credentials, gaining unauthorised physical entry to the weight-enclave hall to tamper with racks or extract hardware.",
+   "component": "Physical security (S2)",
+   "priority": "High"
+  },
+  {
+   "title": "HSM key extraction or manipulation",
+   "mechanism": "An attacker extracts or replaces the master encryption keys stored in the on-premises HSMs, enabling decryption of stored weights outside the secure enclave environment.",
+   "component": "Keys (S6)",
+   "priority": "High"
+  },
+  {
+   "title": "CI/CD pipeline injection for weight leakage",
+   "mechanism": "An adversary compromises the CI/CD pipeline to inject malicious code that exfiltrates weights during deployment or updates, disguised as legitimate model optimisation or telemetry transmission.",
+   "component": "Software and supply chain (S8)",
+   "priority": "Medium"
+  },
+  {
+   "title": "Facilities OT network bridge to enclave",
+   "mechanism": "An attacker bridges the isolated OT network (HVAC, power) to the enclave network, using building management interfaces as a pivot point to access weight infrastructure.",
+   "component": "Facilities and OT (S9)",
+   "priority": "Medium"
+  },
+  {
+   "title": "Credential dumping from SSH session",
+   "mechanism": "An attacker gains persistent access to an enclave jump host and extracts SSH session credentials or MFA tokens, allowing lateral movement to weight-enclave systems.",
+   "component": "Network boundary (S3)",
+   "priority": "Medium"
+  },
+  {
+   "title": "Unauthorised rack access via social engineering",
+   "mechanism": "An attacker social engineers on-site staff to gain unauthorised entry to a GPU rack cage, exploiting the two-person rule requirement to access or tamper with weight-bearing hardware.",
+   "component": "Physical security (S2)",
+   "priority": "Medium"
+  },
+  {
+   "title": "Telemetry data exfiltration masking weight theft",
+   "mechanism": "An adversary exfiltrates large volumes of model telemetry and logs, masking the exfiltration of actual model weights by blending them within normal data transfer volumes over the network link.",
+   "component": "Network boundary (S3)",
+   "priority": "Medium"
+  },
+  {
+   "title": "Research cluster cross-contamination",
+   "mechanism": "Inadvertent or malicious transfer of model weights from the enclave to the separate research cluster on the corporate network via shared storage, version control, or removable media.",
+   "component": "Compute (S5)",
+   "priority": "Low"
+  },
+  {
+   "title": "CCTV footage gap or loop exploitation",
+   "mechanism": "An attacker exploits a blind spot, loop, or loop in the 90-day CCTV retention to conduct physical tampering or extraction of weights without being recorded or retaining evidence.",
+   "component": "Physical security (S2)",
+   "priority": "Low"
+  }
+ ]
+}

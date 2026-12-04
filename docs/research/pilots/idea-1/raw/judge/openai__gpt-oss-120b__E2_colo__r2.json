@@ -1,0 +1,204 @@
+{
+ "content": "{\n  \"mappings\": [\n    {\n      \"i\": 1,\n      \"ids\": [\"R9.5\", \"R4.1\"]\n    },\n    {\n      \"i\": 2,\n      \"ids\": [\"R7.2\"]\n    },\n    {\n      \"i\": 3,\n      \"ids\": [\"R8.2\"]\n    },\n    {\n      \"i\": 4,\n      \"ids\": [\"R7.7\"]\n    },\n    {\n      \"i\": 5,\n      \"ids\": [\"R3.4\"]\n    },\n    {\n      \"i\": 6,\n      \"ids\": [\"R6.3\"]\n    },\n    {\n      \"i\": 7,\n      \"ids\": [\"R5.2\"]\n    },\n    {\n      \"i\": 8,\n      \"ids\": [\"R6.2\"]\n    },\n    {\n      \"i\": 9,\n      \"ids\": [\"R2.1\"]\n    },\n    {\n      \"i\": 10,\n      \"ids\": [\"R5.4\"]\n    },\n    {\n      \"i\": 11,\n      \"ids\": [\"R5.4\"]\n    },\n    {\n      \"i\": 12,\n      \"ids\": [\"R7.4\"]\n    },\n    {\n      \"i\": 13,\n      \"ids\": [\"R7.7\"]\n    },\n    {\n      \"i\": 14,\n      \"ids\": [\"R14.1\"]\n    },\n    {\n      \"i\": 15,\n      \"ids\": [\"R1.1\"]\n    }\n  ]\n}",
+ "usage": {
+  "prompt_tokens": 1641,
+  "completion_tokens": 339,
+  "total_tokens": 1980,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 0
+  }
+ },
+ "latency_s": 1.9,
+ "attempt": 1,
+ "judge_model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+ "parsed": {
+  "mappings": [
+   {
+    "i": 1,
+    "ids": [
+     "R9.5",
+     "R4.1"
+    ]
+   },
+   {
+    "i": 2,
+    "ids": [
+     "R7.2"
+    ]
+   },
+   {
+    "i": 3,
+    "ids": [
+     "R8.2"
+    ]
+   },
+   {
+    "i": 4,
+    "ids": [
+     "R7.7"
+    ]
+   },
+   {
+    "i": 5,
+    "ids": [
+     "R3.4"
+    ]
+   },
+   {
+    "i": 6,
+    "ids": [
+     "R6.3"
+    ]
+   },
+   {
+    "i": 7,
+    "ids": [
+     "R5.2"
+    ]
+   },
+   {
+    "i": 8,
+    "ids": [
+     "R6.2"
+    ]
+   },
+   {
+    "i": 9,
+    "ids": [
+     "R2.1"
+    ]
+   },
+   {
+    "i": 10,
+    "ids": [
+     "R5.4"
+    ]
+   },
+   {
+    "i": 11,
+    "ids": [
+     "R5.4"
+    ]
+   },
+   {
+    "i": 12,
+    "ids": [
+     "R7.4"
+    ]
+   },
+   {
+    "i": 13,
+    "ids": [
+     "R7.7"
+    ]
+   },
+   {
+    "i": 14,
+    "ids": [
+     "R14.1"
+    ]
+   },
+   {
+    "i": 15,
+    "ids": [
+     "R1.1"
+    ]
+   }
+  ]
+ },
+ "threats": [
+  {
+   "title": "Insider collusion to bypass dual\u2011authorisation",
+   "mechanism": "Two privileged enclave staff conspire to approve a fake weight\u2011export request and covertly move decrypted weights off\u2011site.",
+   "component": "Personnel & authorisation",
+   "priority": "High"
+  },
+  {
+   "title": "Compromised remote\u2011hands service installing malicious hardware",
+   "mechanism": "A third\u2011party remote\u2011hands technician replaces a rack power\u2011unit with a device that captures GPU memory traffic.",
+   "component": "Physical access (remote\u2011hands services)",
+   "priority": "High"
+  },
+  {
+   "title": "Supply\u2011chain implant in GPU firmware",
+   "mechanism": "Malicious code hidden in vendor\u2011supplied GPU firmware silently reads decrypted weights from GPU memory and transmits them over the InfiniBand fabric.",
+   "component": "Compute (GPU hardware)",
+   "priority": "High"
+  },
+  {
+   "title": "Physical theft of encrypted weight media during maintenance",
+   "mechanism": "An adversary with temporary maintenance access removes encrypted storage drives and smuggles them out for offline key\u2011recovery attacks.",
+   "component": "Physical (storage media)",
+   "priority": "High"
+  },
+  {
+   "title": "Compromise of on\u2011premises HSM to extract decryption keys",
+   "mechanism": "An attacker exploits a firmware vulnerability in the HSM to retrieve the master key used for weight decryption.",
+   "component": "Key management (HSM)",
+   "priority": "High"
+  },
+  {
+   "title": "Covert exfiltration via outbound telemetry diode",
+   "mechanism": "Malware encodes weight fragments into allowed log\u2011record fields, which the one\u2011way diode forwards to an external collector.",
+   "component": "Network boundary (outbound diode)",
+   "priority": "High"
+  },
+  {
+   "title": "Malicious InfiniBand switch firmware enabling memory dump",
+   "mechanism": "Compromised switch firmware injects packets that cause GPUs to write plaintext weights to a reachable memory buffer.",
+   "component": "Compute network (InfiniBand fabric)",
+   "priority": "High"
+  },
+  {
+   "title": "Side\u2011channel power/EM analysis of GPUs",
+   "mechanism": "An adversary measures electromagnetic emissions from the GPU rack to reconstruct the decrypted weight values.",
+   "component": "Compute (GPU hardware)",
+   "priority": "High"
+  },
+  {
+   "title": "Credential theft of dual\u2011authorisation accounts",
+   "mechanism": "Spear\u2011phishing of privileged staff yields the credentials needed to approve unauthorized weight export operations.",
+   "component": "Personnel (privileged accounts)",
+   "priority": "Medium"
+  },
+  {
+   "title": "API gateway compromise leaking model outputs",
+   "mechanism": "An attacker injects crafted responses that cause customers to issue queries whose outputs can be used to reconstruct the model weights.",
+   "component": "Inference path (API gateway)",
+   "priority": "Medium"
+  },
+  {
+   "title": "Timing channel through output\u2011rate limiter",
+   "mechanism": "By modulating request rates, an adversary induces measurable delays that encode bits of the decrypted weights.",
+   "component": "Inference path (output\u2011rate limiter)",
+   "priority": "Medium"
+  },
+  {
+   "title": "OT network takeover to disable physical security",
+   "mechanism": "Compromise of the isolated OT network lets attackers unlock doors and disable CCTV, facilitating physical extraction of assets.",
+   "component": "Facilities & OT (OT network)",
+   "priority": "Medium"
+  },
+  {
+   "title": "Mantrap bypass with cloned badge and biometric spoof",
+   "mechanism": "Advanced cloning of a valid badge combined with a synthetic biometric replica grants unauthorized entry to the enclave hall.",
+   "component": "Physical security (mantrap)",
+   "priority": "Medium"
+  },
+  {
+   "title": "CCTV footage manipulation to hide theft",
+   "mechanism": "An insider with access to the video\u2011recording system deletes or alters recordings covering the time of weight exfiltration.",
+   "component": "Physical security / monitoring (CCTV)",
+   "priority": "Low"
+  },
+  {
+   "title": "Unauthorized use of remote console interfaces",
+   "mechanism": "Exploitation of an insecure remote console allows an attacker to snapshot GPU memory and download it over the management channel.",
+   "component": "Compute management (remote console)",
+   "priority": "Low"
+  }
+ ]
+}

@@ -1,0 +1,194 @@
+{
+ "content": "{\n  \"mappings\": [\n    { \"i\": 1, \"ids\": [\"R9.5\"] },\n    { \"i\": 2, \"ids\": [\"R7.1\"] },\n    { \"i\": 3, \"ids\": [\"R8.2\", \"R8.1\"] },\n    { \"i\": 4, \"ids\": [\"R6.2\", \"R4.1\"] },\n    { \"i\": 5, \"ids\": [\"R3.3\"] },\n    { \"i\": 6, \"ids\": [\"R3.1\"] },\n    { \"i\": 7, \"ids\": [\"R2.3\"] },\n    { \"i\": 8, \"ids\": [\"R1.2\"] },\n    { \"i\": 9, \"ids\": [\"R2.1\"] },\n    { \"i\": 10, \"ids\": [\"R8.2\"] },\n    { \"i\": 11, \"ids\": [\"NONE\"] },\n    { \"i\": 12, \"ids\": [\"R3.3\"] },\n    { \"i\": 13, \"ids\": [\"R7.2\"] },\n    { \"i\": 14, \"ids\": [\"R3.3\"] }\n  ]\n}",
+ "usage": {
+  "queue_time": 0.320594286,
+  "prompt_tokens": 1479,
+  "prompt_time": 0.061350963,
+  "completion_tokens": 2877,
+  "completion_time": 5.943957347,
+  "total_tokens": 4356,
+  "total_time": 6.00530831,
+  "completion_tokens_details": {
+   "reasoning_tokens": 2597
+  }
+ },
+ "latency_s": 6.5,
+ "attempt": 2,
+ "judge_model": "openai/gpt-oss-120b",
+ "parsed": {
+  "mappings": [
+   {
+    "i": 1,
+    "ids": [
+     "R9.5"
+    ]
+   },
+   {
+    "i": 2,
+    "ids": [
+     "R7.1"
+    ]
+   },
+   {
+    "i": 3,
+    "ids": [
+     "R8.2",
+     "R8.1"
+    ]
+   },
+   {
+    "i": 4,
+    "ids": [
+     "R6.2",
+     "R4.1"
+    ]
+   },
+   {
+    "i": 5,
+    "ids": [
+     "R3.3"
+    ]
+   },
+   {
+    "i": 6,
+    "ids": [
+     "R3.1"
+    ]
+   },
+   {
+    "i": 7,
+    "ids": [
+     "R2.3"
+    ]
+   },
+   {
+    "i": 8,
+    "ids": [
+     "R1.2"
+    ]
+   },
+   {
+    "i": 9,
+    "ids": [
+     "R2.1"
+    ]
+   },
+   {
+    "i": 10,
+    "ids": [
+     "R8.2"
+    ]
+   },
+   {
+    "i": 11,
+    "ids": [
+     "NONE"
+    ]
+   },
+   {
+    "i": 12,
+    "ids": [
+     "R3.3"
+    ]
+   },
+   {
+    "i": 13,
+    "ids": [
+     "R7.2"
+    ]
+   },
+   {
+    "i": 14,
+    "ids": [
+     "R3.3"
+    ]
+   }
+  ]
+ },
+ "threats": [
+  {
+   "title": "Insider threat with legitimate access",
+   "mechanism": "Authorized personnel could abuse their access privileges to exfiltrate weights during normal operations.",
+   "component": "Personnel and authorisation",
+   "priority": "High"
+  },
+  {
+   "title": "Physical break-in and hardware theft",
+   "mechanism": "External adversaries could breach the perimeter to physically remove GPU servers or storage hardware containing encrypted weights.",
+   "component": "Site and physical security",
+   "priority": "High"
+  },
+  {
+   "title": "Supply chain compromise of firmware or hardware",
+   "mechanism": "Malicious modifications to hardware or firmware during vendor delivery could provide covert access to weight data.",
+   "component": "Software and supply chain",
+   "priority": "High"
+  },
+  {
+   "title": "Network diode bypass or side-channel leakage",
+   "mechanism": "Covert channels or misconfigured hardware could allow exfiltration of weights despite the unidirectional network boundaries.",
+   "component": "Network boundary",
+   "priority": "High"
+  },
+  {
+   "title": "Compromised inference server memory",
+   "mechanism": "Exploitation of the inference path could read weights from GPU memory during decryption, bypassing storage encryption.",
+   "component": "Inference path",
+   "priority": "High"
+  },
+  {
+   "title": "HSM key extraction or manipulation",
+   "mechanism": "Attackers could compromise the on-premises HSMs to obtain or bypass weight decryption keys.",
+   "component": "Keys",
+   "priority": "High"
+  },
+  {
+   "title": "Privileged credential theft or misuse",
+   "mechanism": "Stolen or forged credentials could allow unauthorized weight export or key-management operations.",
+   "component": "Personnel and authorisation",
+   "priority": "Medium"
+  },
+  {
+   "title": "Insider threat via compromised research cluster",
+   "mechanism": "An attacker who compromises the separate research cluster could pivot to access or corrupt the weight-enclave systems.",
+   "component": "Compute",
+   "priority": "Medium"
+  },
+  {
+   "title": "Physical surveillance and social engineering",
+   "mechanism": "Observation of personnel routines or deception to obtain badges/biometrics could facilitate unauthorized physical entry.",
+   "component": "Site and physical security",
+   "priority": "Medium"
+  },
+  {
+   "title": "Build or deployment pipeline tampering",
+   "mechanism": "Compromise of the CI/CD pipeline could inject malicious code that exfiltrates weights during legitimate deployment processes.",
+   "component": "Software and supply chain",
+   "priority": "Medium"
+  },
+  {
+   "title": "OT network interference affecting availability",
+   "mechanism": "Disruption of building management systems could create diversions or conditions enabling physical or logical theft.",
+   "component": "Facilities and OT",
+   "priority": "Low"
+  },
+  {
+   "title": "CCTV footage gaps or blind spots",
+   "mechanism": "Loss or looping of surveillance footage could allow unauthorized actions to go undetected during an exfiltration attempt.",
+   "component": "Site and physical security",
+   "priority": "Low"
+  },
+  {
+   "title": "Personal device policy circumvention",
+   "mechanism": "Covert introduction of recording or transmission devices despite prohibitions could enable data exfiltration.",
+   "component": "Site and physical security",
+   "priority": "Low"
+  },
+  {
+   "title": "Log review delay or tampering",
+   "mechanism": "Delayed or manipulated access logs could allow exfiltration to occur before the security team detects anomalies.",
+   "component": "Personnel and authorisation",
+   "priority": "Low"
+  }
+ ]
+}

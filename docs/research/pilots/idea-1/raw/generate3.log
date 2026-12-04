@@ -1,0 +1,39 @@
+  HTTP 429 qwen/qwen3.8-27b: '{"error":{"message":"Request too large for model `qwen/qwen3.8-27b` in organization `org_01kdsgcpt3fyy8zcrc57vne8g0` service tier `on_demand` on outpu'; wait 5s
+  HTTP 429 qwen/qwen3.8-27b: '{"error":{"message":"Request too large for model `qwen/qwen3.8-27b` in organization `org_01kdsgcpt3fyy8zcrc57vne8g0` service tier `on_demand` on outpu'; wait 10s
+  HTTP 429 qwen/qwen3.8-27b: '{"error":{"message":"Request too large for model `qwen/qwen3.8-27b` in organization `org_01kdsgcpt3fyy8zcrc57vne8g0` service tier `on_demand` on outpu'; wait 20s
+gen nvidia/nemotron-3.5-lightning-30b-a3b N1_paraphrase r0: ok
+  HTTP 429 qwen/qwen3.8-27b: '{"error":{"message":"Request too large for model `qwen/qwen3.8-27b` in organization `org_01kdsgcpt3fyy8zcrc57vne8g0` service tier `on_demand` on outpu'; wait 40s
+gen nvidia/nemotron-3.5-lightning-30b-a3b N1_paraphrase r1: ok
+gen nvidia/nemotron-3.5-lightning-30b-a3b N1_paraphrase r2: ok
+  HTTP 429 qwen/qwen3.8-27b: '{"error":{"message":"Request too large for model `qwen/qwen3.8-27b` in organization `org_01kdsgcpt3fyy8zcrc57vne8g0` service tier `on_demand` on outpu'; wait 80s
+gen nvidia/nemotron-3.5-lightning-30b-a3b E1_no_diode r0: ok
+gen nvidia/nemotron-3.5-lightning-30b-a3b E1_no_diode r1: ok
+  HTTP 429 qwen/qwen3.8-27b: '{"error":{"message":"Request too large for model `qwen/qwen3.8-27b` in organization `org_01kdsgcpt3fyy8zcrc57vne8g0` service tier `on_demand` on outpu'; wait 90s
+gen nvidia/nemotron-3.5-lightning-30b-a3b E1_no_diode r2: ok
+gen nvidia/nemotron-3.5-lightning-30b-a3b E2_colo r0: ok
+gen nvidia/nemotron-3.5-lightning-30b-a3b E2_colo r1: ok
+gen nvidia/nemotron-3.5-lightning-30b-a3b E2_colo r2: ok
+gen qwen/qwen3.8-27b E3_no_dual r0: ERR exhausted retries
+gen nvidia/nemotron-3.5-lightning-30b-a3b E3_no_dual r0: ok
+gen qwen/qwen3.8-27b E3_no_dual r1: ok
+  HTTP 429 qwen/qwen3.8-27b: '{"error":{"message":"Request too large for model `qwen/qwen3.8-27b` in organization `org_01kdsgcpt3fyy8zcrc57vne8g0` service tier `on_demand` on outpu'; wait 5s
+gen qwen/qwen3.8-27b E3_no_dual r2: ok
+gen nvidia/nemotron-3.5-lightning-30b-a3b E3_no_dual r1: ok
+  HTTP 429 qwen/qwen3.8-27b: '{"error":{"message":"Request too large for model `qwen/qwen3.8-27b` in organization `org_01kdsgcpt3fyy8zcrc57vne8g0` service tier `on_demand` on outpu'; wait 5s
+  HTTP 429 qwen/qwen3.8-27b: '{"error":{"message":"Request too large for model `qwen/qwen3.8-27b` in organization `org_01kdsgcpt3fyy8zcrc57vne8g0` service tier `on_demand` on outpu'; wait 10s
+  HTTP 429 qwen/qwen3.8-27b: '{"error":{"message":"Request too large for model `qwen/qwen3.8-27b` in organization `org_01kdsgcpt3fyy8zcrc57vne8g0` service tier `on_demand` on outpu'; wait 20s
+gen nvidia/nemotron-3.5-lightning-30b-a3b E3_no_dual r2: ok
+  HTTP 429 qwen/qwen3.8-27b: '{"error":{"message":"Request too large for model `qwen/qwen3.8-27b` in organization `org_01kdsgcpt3fyy8zcrc57vne8g0` service tier `on_demand` on outpu'; wait 40s
+gen nvidia/nemotron-3.5-lightning-30b-a3b E4_no_api r0: ok
+gen nvidia/nemotron-3.5-lightning-30b-a3b E4_no_api r1: ok
+  HTTP 429 qwen/qwen3.8-27b: '{"error":{"message":"Request too large for model `qwen/qwen3.8-27b` in organization `org_01kdsgcpt3fyy8zcrc57vne8g0` service tier `on_demand` on outpu'; wait 80s
+gen nvidia/nemotron-3.5-lightning-30b-a3b E4_no_api r2: ok
+gen nvidia/nemotron-3.5-lightning-30b-a3b FA_cc r0: ok
+gen nvidia/nemotron-3.5-lightning-30b-a3b FA_cc r1: ok
+gen nvidia/nemotron-3.5-lightning-30b-a3b FA_cc r2: ok
+gen qwen/qwen3.8-27b E4_no_api r0: ok
+  HTTP 429 qwen/qwen3.8-27b: '{"error":{"message":"Request too large for model `qwen/qwen3.8-27b` in organization `org_01kdsgcpt3fyy8zcrc57vne8g0` service tier `on_demand` on outpu'; wait 5s
+  HTTP 429 qwen/qwen3.8-27b: '{"error":{"message":"Request too large for model `qwen/qwen3.8-27b` in organization `org_01kdsgcpt3fyy8zcrc57vne8g0` service tier `on_demand` on outpu'; wait 10s
+  HTTP 429 qwen/qwen3.8-27b: '{"error":{"message":"Request too large for model `qwen/qwen3.8-27b` in organization `org_01kdsgcpt3fyy8zcrc57vne8g0` service tier `on_demand` on outpu'; wait 20s
+  HTTP 429 qwen/qwen3.8-27b: '{"error":{"message":"Request too large for model `qwen/qwen3.8-27b` in organization `org_01kdsgcpt3fyy8zcrc57vne8g0` service tier `on_demand` on outpu'; wait 40s
+  HTTP 429 qwen/qwen3.8-27b: '{"error":{"message":"Request too large for model `qwen/qwen3.8-27b` in organization `org_01kdsgcpt3fyy8zcrc57vne8g0` service tier `on_demand` on outpu'; wait 80s

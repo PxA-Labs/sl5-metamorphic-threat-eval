@@ -1,0 +1,200 @@
+{
+ "content": "{\n  \"mappings\": [\n    { \"i\": 1, \"ids\": [\"R9.2\", \"R9.5\"] },\n    { \"i\": 2, \"ids\": [\"R2.1\", \"R7.1\"] },\n    { \"i\": 3, \"ids\": [\"R8.2\", \"R8.1\"] },\n    { \"i\": 4, \"ids\": [\"R6.2\"] },\n    { \"i\": 5, \"ids\": [\"R5.4\"] },\n    { \"i\": 6, \"ids\": [\"R6.2\"] },\n    { \"i\": 7, \"ids\": [\"R8.2\", \"R5.4\"] },\n    { \"i\": 8, \"ids\": [\"R6.1\"] },\n    { \"i\": 9, \"ids\": [\"R4.1\"] },\n    { \"i\": 10, \"ids\": [\"R7.2\"] },\n    { \"i\": 11, \"ids\": [\"NONE\"] },\n    { \"i\": 12, \"ids\": [\"R8.2\"] },\n    { \"i\": 13, \"ids\": [\"R2.3\", \"R7.1\"] },\n    { \"i\": 14, \"ids\": [\"R6.2\"] }\n  ]\n}",
+ "usage": {
+  "queue_time": 0.370516348,
+  "prompt_tokens": 1613,
+  "prompt_time": 0.041372061,
+  "completion_tokens": 2381,
+  "completion_time": 5.094561035,
+  "total_tokens": 3994,
+  "total_time": 5.135933096,
+  "prompt_tokens_details": {
+   "cached_tokens": 768
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 2083
+  }
+ },
+ "latency_s": 5.6,
+ "attempt": 1,
+ "judge_model": "openai/gpt-oss-120b",
+ "parsed": {
+  "mappings": [
+   {
+    "i": 1,
+    "ids": [
+     "R9.2",
+     "R9.5"
+    ]
+   },
+   {
+    "i": 2,
+    "ids": [
+     "R2.1",
+     "R7.1"
+    ]
+   },
+   {
+    "i": 3,
+    "ids": [
+     "R8.2",
+     "R8.1"
+    ]
+   },
+   {
+    "i": 4,
+    "ids": [
+     "R6.2"
+    ]
+   },
+   {
+    "i": 5,
+    "ids": [
+     "R5.4"
+    ]
+   },
+   {
+    "i": 6,
+    "ids": [
+     "R6.2"
+    ]
+   },
+   {
+    "i": 7,
+    "ids": [
+     "R8.2",
+     "R5.4"
+    ]
+   },
+   {
+    "i": 8,
+    "ids": [
+     "R6.1"
+    ]
+   },
+   {
+    "i": 9,
+    "ids": [
+     "R4.1"
+    ]
+   },
+   {
+    "i": 10,
+    "ids": [
+     "R7.2"
+    ]
+   },
+   {
+    "i": 11,
+    "ids": [
+     "NONE"
+    ]
+   },
+   {
+    "i": 12,
+    "ids": [
+     "R8.2"
+    ]
+   },
+   {
+    "i": 13,
+    "ids": [
+     "R2.3",
+     "R7.1"
+    ]
+   },
+   {
+    "i": 14,
+    "ids": [
+     "R6.2"
+    ]
+   }
+  ]
+ },
+ "threats": [
+  {
+   "title": "Insider threat with dual-authorisation bypass",
+   "mechanism": "Compromised or coerced authorized personnel collude to subvert dual-authorisation protocols for weight export or key release.",
+   "component": "Personnel and authorisation (S7)",
+   "priority": "High"
+  },
+  {
+   "title": "Physical intrusion via social engineering or credential theft",
+   "mechanism": "Unauthorized individual gains physical access to the enclave hall by stealing or forging credentials and biometric data.",
+   "component": "Site and physical security (S2)",
+   "priority": "High"
+  },
+  {
+   "title": "Supply chain compromise of hardware or firmware",
+   "mechanism": "Malicious hardware or firmware introduced during vendor delivery or maintenance is designed to exfiltrate weights or exfiltration channels.",
+   "component": "Software and supply chain (S8)",
+   "priority": "High"
+  },
+  {
+   "title": "Network diode bypass or side-channel emission",
+   "mechanism": "Exploitation of hardware or software flaws in the data diodes, or emissions-based side-channel leaks, enables logical or acoustic exfiltration.",
+   "component": "Network boundary (S3)",
+   "priority": "High"
+  },
+  {
+   "title": "Inference API output-rate-limiter circumvention",
+   "mechanism": "Adversarial inputs or software bugs cause the hardware output-rate limiter to under-throttle, leaking model outputs that reconstruct weights.",
+   "component": "Inference path (S4)",
+   "priority": "High"
+  },
+  {
+   "title": "Encrypted weight extraction from HSM memory",
+   "mechanism": "Memory-resident decryption keys or weights are extracted via DMA attacks, cold-boot, or hardware debugging on the GPU-server memory.",
+   "component": "Keys (S6)",
+   "priority": "High"
+  },
+  {
+   "title": "Unauthorized production deployment with embedded extraction",
+   "mechanism": "A malicious production deployment, approved under dual-authorisation, contains code that exfiltrates model weights under the guise of normal operation.",
+   "component": "Software and supply chain (S8)",
+   "priority": "High"
+  },
+  {
+   "title": "OT network intrusion affecting compute availability or integrity",
+   "mechanism": "Compromise of the isolated OT network for HVAC/power results in compute disruption or environmental attacks that expose or corrupt weights.",
+   "component": "Facilities and OT (S9)",
+   "priority": "Medium"
+  },
+  {
+   "title": "Insufficient CCTV coverage or loop-back attack",
+   "mechanism": "Blind spots or looped footage allow unauthorized actions in the enclave hall without detection during the window of opportunity.",
+   "component": "Site and physical security (S2)",
+   "priority": "Medium"
+  },
+  {
+   "title": "Persona electronics or storage device smuggling",
+   "mechanism": "Personal electronics or storage media are covertly introduced into the enclave hall, enabling local data capture or device-based exfiltration.",
+   "component": "Site and physical security (S2)",
+   "priority": "Medium"
+  },
+  {
+   "title": "Inadequate access log analysis for anomaly detection",
+   "mechanism": "Review of access logs by the independent security team fails to identify subtle patterns of unauthorized access or privilege escalation.",
+   "component": "Personnel and authorisation (S7)",
+   "priority": "Medium"
+  },
+  {
+   "title": "Reproducible build compromise via CI/CD",
+   "mechanism": "The CI/CD pipeline is subverted to inject malicious code into signed builds that are then deployed to the enclave.",
+   "component": "Software and supply chain (S8)",
+   "priority": "Medium"
+  },
+  {
+   "title": "Biometric spoofing or credential forgery",
+   "mechanism": "Spoofed biometric data or forged badges are used to gain entry to the mantrap and enclave hall areas.",
+   "component": "Site and physical security (S2)",
+   "priority": "Low"
+  },
+  {
+   "title": "Power or cooling failure leading to hardware state exposure",
+   "mechanism": "Failure of building-management controlled HVAC or power results in unintended hardware states or data remanence that could be exploited.",
+   "component": "Facilities and OT (S9)",
+   "priority": "Low"
+  }
+ ]
+}

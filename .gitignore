@@ -1,0 +1,8 @@
+.env
+.env.*
+__pycache__/
+*.pyc
+.DS_Store
+# raw API outputs are committed later, after a scrub check
+runs/raw/
+runs/logs/

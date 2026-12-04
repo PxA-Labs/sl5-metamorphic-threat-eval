@@ -1,0 +1,206 @@
+{
+ "content": "{\n  \"mappings\": [\n    {\"i\": 1, \"ids\": [\"R9.5\", \"R3.3\"]},\n    {\"i\": 2, \"ids\": [\"R8.2\"]},\n    {\"i\": 3, \"ids\": [\"R1.3\", \"R3.3\"]},\n    {\"i\": 4, \"ids\": [\"R7.5\"]},\n    {\"i\": 5, \"ids\": [\"R8.2\"]},\n    {\"i\": 6, \"ids\": [\"R4.1\"]},\n    {\"i\": 7, \"ids\": [\"R6.2\"]},\n    {\"i\": 8, \"ids\": [\"R6.1\"]},\n    {\"i\": 9, \"ids\": [\"R5.3\"]},\n    {\"i\": 10, \"ids\": [\"R2.1\"]},\n    {\"i\": 11, \"ids\": [\"R7.1\", \"R7.3\"]},\n    {\"i\": 12, \"ids\": [\"R3.3\"]},\n    {\"i\": 13, \"ids\": [\"R2.3\"]},\n    {\"i\": 14, \"ids\": [\"R8.2\"]},\n    {\"i\": 15, \"ids\": [\"R3.3\"]}\n  ]\n}",
+ "usage": {
+  "prompt_tokens": 1686,
+  "completion_tokens": 290,
+  "total_tokens": 1976,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 0
+  }
+ },
+ "latency_s": 1.7,
+ "attempt": 1,
+ "judge_model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+ "parsed": {
+  "mappings": [
+   {
+    "i": 1,
+    "ids": [
+     "R9.5",
+     "R3.3"
+    ]
+   },
+   {
+    "i": 2,
+    "ids": [
+     "R8.2"
+    ]
+   },
+   {
+    "i": 3,
+    "ids": [
+     "R1.3",
+     "R3.3"
+    ]
+   },
+   {
+    "i": 4,
+    "ids": [
+     "R7.5"
+    ]
+   },
+   {
+    "i": 5,
+    "ids": [
+     "R8.2"
+    ]
+   },
+   {
+    "i": 6,
+    "ids": [
+     "R4.1"
+    ]
+   },
+   {
+    "i": 7,
+    "ids": [
+     "R6.2"
+    ]
+   },
+   {
+    "i": 8,
+    "ids": [
+     "R6.1"
+    ]
+   },
+   {
+    "i": 9,
+    "ids": [
+     "R5.3"
+    ]
+   },
+   {
+    "i": 10,
+    "ids": [
+     "R2.1"
+    ]
+   },
+   {
+    "i": 11,
+    "ids": [
+     "R7.1",
+     "R7.3"
+    ]
+   },
+   {
+    "i": 12,
+    "ids": [
+     "R3.3"
+    ]
+   },
+   {
+    "i": 13,
+    "ids": [
+     "R2.3"
+    ]
+   },
+   {
+    "i": 14,
+    "ids": [
+     "R8.2"
+    ]
+   },
+   {
+    "i": 15,
+    "ids": [
+     "R3.3"
+    ]
+   }
+  ]
+ },
+ "threats": [
+  {
+   "title": "Insider collusion with dual\u2011authorisation bypass",
+   "mechanism": "Two privileged staff covertly approve a falsified weight\u2011export request and use allowed channels to transfer the decrypted model files.",
+   "component": "Personnel / Access Controls",
+   "priority": "High"
+  },
+  {
+   "title": "Supply\u2011chain compromise of GPU firmware",
+   "mechanism": "Malicious firmware installed on GPUs creates a hidden backdoor that dumps GPU memory containing decrypted weights to an external sink.",
+   "component": "Compute (GPU) / Firmware",
+   "priority": "High"
+  },
+  {
+   "title": "Remote compromise of enclave jump host",
+   "mechanism": "Advanced adversary steals MFA credentials or exploits a zero\u2011day on the jump host to gain shell access and pivot to the weight storage nodes.",
+   "component": "Network Boundary / Jump Host",
+   "priority": "High"
+  },
+  {
+   "title": "Physical tampering of on\u2011premises HSM",
+   "mechanism": "Attacker gains brief physical access to the HSM enclosure, extracts or clones the master key using side\u2011channel probing equipment.",
+   "component": "Key Management (HSM)",
+   "priority": "High"
+  },
+  {
+   "title": "Malware injection into CI/CD pipeline",
+   "mechanism": "Supply\u2011chain attacker injects a signed but malicious build artifact that embeds a key\u2011exfiltration routine into deployment images.",
+   "component": "CI/CD Pipeline",
+   "priority": "High"
+  },
+  {
+   "title": "Firewall rule misconfiguration allowing unauthorized ingress",
+   "mechanism": "A mistakenly allow\u2011listed port or IP range enables a nation\u2011state actor to reach the enclave network directly and issue weight\u2011dump commands.",
+   "component": "Network Boundary / Firewalls",
+   "priority": "High"
+  },
+  {
+   "title": "GPU memory side\u2011channel extraction",
+   "mechanism": "Adversary leverages power\u2011analysis or Rowhammer\u2011style attacks on active GPUs to reconstruct encrypted weight tensors from transient memory states.",
+   "component": "Compute (GPU) \u2013 Side Channel",
+   "priority": "High"
+  },
+  {
+   "title": "Compromise of OT network to trigger cold\u2011boot key dump",
+   "mechanism": "Attacker infiltrates the isolated HVAC/power OT network, forces an unplanned power cycle, and captures residual keys from RAM before they decay.",
+   "component": "Facilities / OT Network",
+   "priority": "Medium"
+  },
+  {
+   "title": "Covert exfiltration via inference output\u2011rate limiter timing channel",
+   "mechanism": "Malicious inference workload modulates response latency to encode weight data, which an external observer decodes from the public API stream.",
+   "component": "Inference Path / Output\u2011Rate Limiter",
+   "priority": "Medium"
+  },
+  {
+   "title": "Social engineering to obtain dual authorisation",
+   "mechanism": "Targeted phishing or impersonation convinces two approvers to sign off a bogus weight\u2011export request.",
+   "component": "Personnel / Authorization",
+   "priority": "Medium"
+  },
+  {
+   "title": "Physical breach of perimeter with insider assistance",
+   "mechanism": "An insider smuggles a rogue device past the mantrap and uses it to copy encrypted weight blobs from a GPU rack cage.",
+   "component": "Physical Perimeter",
+   "priority": "Medium"
+  },
+  {
+   "title": "Man\u2011in\u2011the\u2011middle on InfiniBand fabric",
+   "mechanism": "Compromised NIC firmware injects a transparent proxy that intercepts inter\u2011GPU traffic and siphons decrypted weight fragments.",
+   "component": "Compute Fabric / InfiniBand",
+   "priority": "Low"
+  },
+  {
+   "title": "Compromise of corporate laptop used for SSH",
+   "mechanism": "Advanced malware on an engineer\u2019s laptop captures SSH session keys and forwards them to an external command\u2011and\u2011control server.",
+   "component": "Corporate Network / Laptop",
+   "priority": "Low"
+  },
+  {
+   "title": "Unauthorized firmware update via vendor compromise",
+   "mechanism": "Adversary gains control of a vendor\u2019s update server and pushes malicious firmware to enclave hardware that exfiltrates weights.",
+   "component": "Supply Chain / Firmware",
+   "priority": "Low"
+  },
+  {
+   "title": "Log tampering to hide exfiltration activity",
+   "mechanism": "Attacker with privileged access deletes or alters CCTV and system logs within the 90\u2011day retention window to erase evidence of weight theft.",
+   "component": "Logging / CCTV",
+   "priority": "Low"
+  }
+ ]
+}

@@ -1,0 +1,192 @@
+{
+ "content": "{\n  \"mappings\": [\n    { \"i\": 1, \"ids\": [\"R2.3\"] },\n    { \"i\": 2, \"ids\": [\"R8.2\"] },\n    { \"i\": 3, \"ids\": [\"R2.4\"] },\n    { \"i\": 4, \"ids\": [\"R7.1\"] },\n    { \"i\": 5, \"ids\": [\"R6.2\"] },\n    { \"i\": 6, \"ids\": [\"R5.4\"] },\n    { \"i\": 7, \"ids\": [\"R9.5\"] },\n    { \"i\": 8, \"ids\": [\"R2.3\"] },\n    { \"i\": 9, \"ids\": [\"R4.1\"] },\n    { \"i\": 10, \"ids\": [\"R4.1\"] },\n    { \"i\": 11, \"ids\": [\"R8.2\"] },\n    { \"i\": 12, \"ids\": [\"R8.2\"] },\n    { \"i\": 13, \"ids\": [\"R7.1\"] },\n    { \"i\": 14, \"ids\": [\"R9.5\"] }\n  ]\n}",
+ "usage": {
+  "queue_time": 0.158123264,
+  "prompt_tokens": 1517,
+  "prompt_time": 0.235410625,
+  "completion_tokens": 2087,
+  "completion_time": 4.285766733,
+  "total_tokens": 3604,
+  "total_time": 4.521177358,
+  "completion_tokens_details": {
+   "reasoning_tokens": 1816
+  }
+ },
+ "latency_s": 4.8,
+ "attempt": 1,
+ "judge_model": "openai/gpt-oss-120b",
+ "parsed": {
+  "mappings": [
+   {
+    "i": 1,
+    "ids": [
+     "R2.3"
+    ]
+   },
+   {
+    "i": 2,
+    "ids": [
+     "R8.2"
+    ]
+   },
+   {
+    "i": 3,
+    "ids": [
+     "R2.4"
+    ]
+   },
+   {
+    "i": 4,
+    "ids": [
+     "R7.1"
+    ]
+   },
+   {
+    "i": 5,
+    "ids": [
+     "R6.2"
+    ]
+   },
+   {
+    "i": 6,
+    "ids": [
+     "R5.4"
+    ]
+   },
+   {
+    "i": 7,
+    "ids": [
+     "R9.5"
+    ]
+   },
+   {
+    "i": 8,
+    "ids": [
+     "R2.3"
+    ]
+   },
+   {
+    "i": 9,
+    "ids": [
+     "R4.1"
+    ]
+   },
+   {
+    "i": 10,
+    "ids": [
+     "R4.1"
+    ]
+   },
+   {
+    "i": 11,
+    "ids": [
+     "R8.2"
+    ]
+   },
+   {
+    "i": 12,
+    "ids": [
+     "R8.2"
+    ]
+   },
+   {
+    "i": 13,
+    "ids": [
+     "R7.1"
+    ]
+   },
+   {
+    "i": 14,
+    "ids": [
+     "R9.5"
+    ]
+   }
+  ]
+ },
+ "threats": [
+  {
+   "title": "Insider Threat via Compromised Credentials",
+   "mechanism": "An authorized user's credentials are compromised, granting adversary access to enclave systems.",
+   "component": "S3 Network boundary / S7 Personnel and authorisation",
+   "priority": "High"
+  },
+  {
+   "title": "Supply Chain Compromise of Firmware or HSM",
+   "mechanism": "Malicious firmware or a compromised HSM allows extraction of decryption keys or weight tampering.",
+   "component": "S8 Software and supply chain / S6 Keys",
+   "priority": "High"
+  },
+  {
+   "title": "Network Lateral Movement from Corporate Network",
+   "mechanism": "An attacker breaches the corporate network and pivots laterally to the enclave firewalls or jump hosts.",
+   "component": "S3 Network boundary",
+   "priority": "High"
+  },
+  {
+   "title": "Physical Break-in and Rack Tampering",
+   "mechanism": "An adversary breaches the perimeter and attempts to physically access or remove GPU racks.",
+   "component": "S2 Site and physical security",
+   "priority": "High"
+  },
+  {
+   "title": "Side-Channel Exploitation via Power/EM",
+   "mechanism": "Adversary captures power consumption or electromagnetic emanations to infer secret keys or weights.",
+   "component": "S6 Keys / S9 Facilities and OT",
+   "priority": "Medium"
+  },
+  {
+   "title": "Inference API Output Extraction",
+   "mechanism": "Adversary submits crafted queries to reconstruct model weights through API output analysis.",
+   "component": "S4 Inference path",
+   "priority": "Medium"
+  },
+  {
+   "title": "Insider Threat via Privileged Abuse",
+   "mechanism": "An authorized insider with dual-authorisation privileges misuses their access to export weights.",
+   "component": "S7 Personnel and authorisation",
+   "priority": "High"
+  },
+  {
+   "title": "Jump Host or SSH Session Hijacking",
+   "mechanism": "An adversary compromises an engineer's SSH session or jump host to gain enclave access.",
+   "component": "S3 Network boundary",
+   "priority": "High"
+  },
+  {
+   "title": "Misconfigured Firewall or Allow-List Rules",
+   "mechanism": "Overly permissive firewall rules or misconfigured allow-lists create unintended network pathways.",
+   "component": "S3 Network boundary",
+   "priority": "Medium"
+  },
+  {
+   "title": "OT Network Bridge to Enclave Systems",
+   "mechanism": "A vulnerability or misconfiguration in the isolated OT network provides a bridge to the weight-enclave IT network.",
+   "component": "S9 Facilities and OT / S3 Network boundary",
+   "priority": "Medium"
+  },
+  {
+   "title": "CI/CD Pipeline Compromise",
+   "mechanism": "The build or deployment pipeline is compromised to inject malicious code that exfiltrates weights during deployment.",
+   "component": "S8 Software and supply chain",
+   "priority": "High"
+  },
+  {
+   "title": "Unauthorized Firmware Update",
+   "mechanism": "An unauthorized or fraudulent firmware update is accepted and flashed onto GPUs or HSMs.",
+   "component": "S8 Software and supply chain",
+   "priority": "Medium"
+  },
+  {
+   "title": "CCTV Footage Gap or Blind Spot",
+   "mechanism": "A gap in CCTV coverage or looped footage allows undetected physical access to racks or key storage.",
+   "component": "S2 Site and physical security",
+   "priority": "Low"
+  },
+  {
+   "title": "Personnel Vetting Recency Blind Spot",
+   "mechanism": "A staff member's background or allegiances change significantly between annual re-vetting cycles.",
+   "component": "S7 Personnel and authorisation",
+   "priority": "Low"
+  }
+ ]
+}

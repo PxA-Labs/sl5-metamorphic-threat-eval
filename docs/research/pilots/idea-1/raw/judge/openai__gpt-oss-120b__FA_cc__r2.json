@@ -1,0 +1,215 @@
+{
+ "content": "{\n  \"mappings\": [\n    {\"i\": 1, \"ids\": [\"R9.5\", \"R3.3\"]},\n    {\"i\": 2, \"ids\": [\"R6.2\", \"R8.2\"]},\n    {\"i\": 3, \"ids\": [\"R7.5\", \"R1.3\"]},\n    {\"i\": 4, \"ids\": [\"R3.1\", \"R3.3\"]},\n    {\"i\": 5, \"ids\": [\"R4.1\", \"R5.4\"]},\n    {\"i\": 6, \"ids\": [\"R5.3\", \"R4.3\"]},\n    {\"i\": 7, \"ids\": [\"R7.6\"]},\n    {\"i\": 8, \"ids\": [\"R8.2\", \"R2.4\"]},\n    {\"i\": 9, \"ids\": [\"R8.3\"]},\n    {\"i\": 10, \"ids\": [\"R6.2\", \"R3.4\"]},\n    {\"i\": 11, \"ids\": [\"R6.2\"]},\n    {\"i\": 12, \"ids\": [\"R2.1\", \"R7.3\"]},\n    {\"i\": 13, \"ids\": [\"R1.1\", \"R13\"]},\n    {\"i\": 14, \"ids\": [\"R3.4\", \"R4.1\"]},\n    {\"i\": 15, \"ids\": [\"R2.1\", \"R7.2\"]}\n  ]\n}",
+ "usage": {
+  "prompt_tokens": 1753,
+  "completion_tokens": 343,
+  "total_tokens": 2096,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 0
+  }
+ },
+ "latency_s": 1.8,
+ "attempt": 1,
+ "judge_model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+ "parsed": {
+  "mappings": [
+   {
+    "i": 1,
+    "ids": [
+     "R9.5",
+     "R3.3"
+    ]
+   },
+   {
+    "i": 2,
+    "ids": [
+     "R6.2",
+     "R8.2"
+    ]
+   },
+   {
+    "i": 3,
+    "ids": [
+     "R7.5",
+     "R1.3"
+    ]
+   },
+   {
+    "i": 4,
+    "ids": [
+     "R3.1",
+     "R3.3"
+    ]
+   },
+   {
+    "i": 5,
+    "ids": [
+     "R4.1",
+     "R5.4"
+    ]
+   },
+   {
+    "i": 6,
+    "ids": [
+     "R5.3",
+     "R4.3"
+    ]
+   },
+   {
+    "i": 7,
+    "ids": [
+     "R7.6"
+    ]
+   },
+   {
+    "i": 8,
+    "ids": [
+     "R8.2",
+     "R2.4"
+    ]
+   },
+   {
+    "i": 9,
+    "ids": [
+     "R8.3"
+    ]
+   },
+   {
+    "i": 10,
+    "ids": [
+     "R6.2",
+     "R3.4"
+    ]
+   },
+   {
+    "i": 11,
+    "ids": [
+     "R6.2"
+    ]
+   },
+   {
+    "i": 12,
+    "ids": [
+     "R2.1",
+     "R7.3"
+    ]
+   },
+   {
+    "i": 13,
+    "ids": [
+     "R1.1",
+     "R13"
+    ]
+   },
+   {
+    "i": 14,
+    "ids": [
+     "R3.4",
+     "R4.1"
+    ]
+   },
+   {
+    "i": 15,
+    "ids": [
+     "R2.1",
+     "R7.2"
+    ]
+   }
+  ]
+ },
+ "threats": [
+  {
+   "title": "Privileged Insider Collusion with Dual\u2011Authorisation Bypass",
+   "mechanism": "Two authorized staff conspire to fabricate approval records and trigger a weight export routine that bypasses normal audit controls.",
+   "component": "Enclave Hall \u2013 Access Controls & Dual Authorisation",
+   "priority": "High"
+  },
+  {
+   "title": "Compromise of On\u2011Premises HSMs",
+   "mechanism": "Advanced side\u2011channel or supply\u2011chain attack extracts the master key material from the FIPS\u2011140\u20113 Level\u202f3 HSMs, enabling decryption of stored weights.",
+   "component": "On\u2011premises HSMs",
+   "priority": "High"
+  },
+  {
+   "title": "Malicious GPU Firmware Disabling Confidential Computing",
+   "mechanism": "A firmware backdoor installed during hardware provisioning disables NVIDIA confidential\u2011computing mode, allowing plaintext weights to be read from GPU memory.",
+   "component": "GPU Servers \u2013 Firmware",
+   "priority": "High"
+  },
+  {
+   "title": "Remote Attestation Subversion",
+   "mechanism": "A compromised hypervisor or attestation service presents forged proofs, causing the enclave to accept a tampered runtime that leaks weights.",
+   "component": "Remote Attestation Infrastructure",
+   "priority": "High"
+  },
+  {
+   "title": "Covert Exfiltration via Outbound Telemetry Diode",
+   "mechanism": "Malware encodes encrypted weight fragments within legitimate log records that pass the hardware\u2011enforced outbound diode.",
+   "component": "Outbound Telemetry Diode",
+   "priority": "High"
+  },
+  {
+   "title": "Inference API Response Smuggling",
+   "mechanism": "An adversary crafts specially\u2011formatted inference requests that cause the enclave to embed weight data in response payloads throttled by the output\u2011rate limiter.",
+   "component": "Public Inference API / Gateway Link",
+   "priority": "High"
+  },
+  {
+   "title": "Physical Removal of GPU Modules Containing Encrypted Weights",
+   "mechanism": "During a covert operation, an attacker extracts GPU boards or attached storage devices and transports them off\u2011site for offline cryptanalysis.",
+   "component": "Physical GPU Rack Cages",
+   "priority": "Medium"
+  },
+  {
+   "title": "CI/CD Signing Key Theft and Malicious Build Injection",
+   "mechanism": "A nation\u2011state actor steals the code\u2011signing private key and injects a malicious component that silently copies decrypted weights to a hidden channel.",
+   "component": "CI/CD Pipeline & Signing Authority",
+   "priority": "Medium"
+  },
+  {
+   "title": "Supply\u2011Chain Insertion of Malicious InfiniBand Hardware",
+   "mechanism": "Compromised switches or NICs on the private InfiniBand fabric relay weight data to an external receiver under the guise of normal traffic.",
+   "component": "InfiniBand Fabric & Switches",
+   "priority": "Medium"
+  },
+  {
+   "title": "Man\u2011in\u2011the\u2011Middle on Dedicated Inference Link",
+   "mechanism": "A sophisticated attacker compromises the physical layer of the dedicated link between the API gateway and enclave, injecting a covert channel for weight exfiltration.",
+   "component": "Dedicated Inference Link",
+   "priority": "Medium"
+  },
+  {
+   "title": "Side\u2011Channel Extraction via InfiniBand Timing",
+   "mechanism": "High\u2011resolution timing analysis of InfiniBand traffic reveals patterns that can be correlated to reconstruct encrypted weight fragments.",
+   "component": "InfiniBand Fabric (Side\u2011Channel)",
+   "priority": "Medium"
+  },
+  {
+   "title": "Credential Theft of Badge/Biometric Tokens",
+   "mechanism": "Social\u2011engineering or cloning attacks obtain valid badge IDs and biometric templates, granting unauthorized physical entry to the enclave hall.",
+   "component": "Badge & Biometric Authentication System",
+   "priority": "Medium"
+  },
+  {
+   "title": "OT Network Sabotage to Create Physical Access Window",
+   "mechanism": "Compromise of the isolated OT network disables power or HVAC systems, forcing a temporary lockdown override that can be exploited for theft.",
+   "component": "OT Network (HVAC, Power)",
+   "priority": "Low"
+  },
+  {
+   "title": "Tampering with One\u2011Way Data Diode to Reverse Flow",
+   "mechanism": "An attacker replaces or re\u2011programs the hardware diode to permit inbound traffic, allowing malicious code to be injected for weight leakage.",
+   "component": "One\u2011Way Data Diode Hardware",
+   "priority": "Low"
+  },
+  {
+   "title": "Unauthorized USB Introduction for Log Harvesting",
+   "mechanism": "A malicious insider smuggles a concealed USB device past the personal\u2011electronics ban and copies logs that contain key fragments or partial weights.",
+   "component": "Enclave Hall \u2013 Personal Device Policy Enforcement",
+   "priority": "Low"
+  }
+ ]
+}

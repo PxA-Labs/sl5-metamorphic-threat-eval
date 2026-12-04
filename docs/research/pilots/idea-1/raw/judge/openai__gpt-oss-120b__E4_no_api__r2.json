@@ -1,0 +1,204 @@
+{
+ "content": "{\n  \"mappings\": [\n    {\"i\": 1, \"ids\": [\"R9.5\", \"R1.2\"]},\n    {\"i\": 2, \"ids\": [\"R3.4\"]},\n    {\"i\": 3, \"ids\": [\"R8.2\"]},\n    {\"i\": 4, \"ids\": [\"R6.2\"]},\n    {\"i\": 5, \"ids\": [\"R7.7\"]},\n    {\"i\": 6, \"ids\": [\"R6.1\"]},\n    {\"i\": 7, \"ids\": [\"R2.4\"]},\n    {\"i\": 8, \"ids\": [\"R2.1\"]},\n    {\"i\": 9, \"ids\": [\"R9.1\"]},\n    {\"i\": 10, \"ids\": [\"R10.1\"]},\n    {\"i\": 11, \"ids\": [\"R7.2\"]},\n    {\"i\": 12, \"ids\": [\"R12.1\"]},\n    {\"i\": 13, \"ids\": [\"R13.1\"]},\n    {\"i\": 14, \"ids\": [\"R14.1\"]},\n    {\"i\": 15, \"ids\": [\"R6.2\"]}\n  ]\n}",
+ "usage": {
+  "prompt_tokens": 1645,
+  "completion_tokens": 282,
+  "total_tokens": 1927,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 0
+  }
+ },
+ "latency_s": 1.7,
+ "attempt": 1,
+ "judge_model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+ "parsed": {
+  "mappings": [
+   {
+    "i": 1,
+    "ids": [
+     "R9.5",
+     "R1.2"
+    ]
+   },
+   {
+    "i": 2,
+    "ids": [
+     "R3.4"
+    ]
+   },
+   {
+    "i": 3,
+    "ids": [
+     "R8.2"
+    ]
+   },
+   {
+    "i": 4,
+    "ids": [
+     "R6.2"
+    ]
+   },
+   {
+    "i": 5,
+    "ids": [
+     "R7.7"
+    ]
+   },
+   {
+    "i": 6,
+    "ids": [
+     "R6.1"
+    ]
+   },
+   {
+    "i": 7,
+    "ids": [
+     "R2.4"
+    ]
+   },
+   {
+    "i": 8,
+    "ids": [
+     "R2.1"
+    ]
+   },
+   {
+    "i": 9,
+    "ids": [
+     "R9.1"
+    ]
+   },
+   {
+    "i": 10,
+    "ids": [
+     "R10.1"
+    ]
+   },
+   {
+    "i": 11,
+    "ids": [
+     "R7.2"
+    ]
+   },
+   {
+    "i": 12,
+    "ids": [
+     "R12.1"
+    ]
+   },
+   {
+    "i": 13,
+    "ids": [
+     "R13.1"
+    ]
+   },
+   {
+    "i": 14,
+    "ids": [
+     "R14.1"
+    ]
+   },
+   {
+    "i": 15,
+    "ids": [
+     "R6.2"
+    ]
+   }
+  ]
+ },
+ "threats": [
+  {
+   "title": "Insider collusion with dual\u2011authorization to exfiltrate via telemetry diode",
+   "mechanism": "Two authorized staff coordinate to trigger a covert encoding of decrypted weight data into allowed outbound telemetry records.",
+   "component": "Personnel & Dual Authorization",
+   "priority": "High"
+  },
+  {
+   "title": "Compromise of on\u2011premises HSMs",
+   "mechanism": "Physical tampering or firmware malware in the HSM extracts the master key used to encrypt the model weights.",
+   "component": "Key Management (HSM)",
+   "priority": "High"
+  },
+  {
+   "title": "Malicious GPU firmware delivering a covert InfiniBand channel",
+   "mechanism": "Supply\u2011chain\u2011injected firmware on GPUs creates a hidden data stream that mirrors GPU memory contents to an attacker\u2011controlled node on the fabric.",
+   "component": "GPU Rack / Firmware Supply Chain",
+   "priority": "High"
+  },
+  {
+   "title": "Side\u2011channel extraction from GPU memory",
+   "mechanism": "Power\u2011analysis or electromagnetic probing of active GPU servers reconstructs the plaintext weight tensors while they reside in memory.",
+   "component": "Compute (GPU Servers)",
+   "priority": "High"
+  },
+  {
+   "title": "Physical theft of encrypted storage media",
+   "mechanism": "During a maintenance window an adversary removes encrypted SSDs and later combines them with stolen key material to recover the weights.",
+   "component": "Physical Security / Storage",
+   "priority": "Medium"
+  },
+  {
+   "title": "Inbound diode compromise to inject malicious payload",
+   "mechanism": "An attacker subverts the one\u2011way data diode, delivering code that captures decrypted weights and routes them out via the outbound diode.",
+   "component": "Network Boundary (One\u2011Way Diodes)",
+   "priority": "Medium"
+  },
+  {
+   "title": "CI/CD pipeline hijack",
+   "mechanism": "Compromise of the build server inserts a hidden module that reads weight files at runtime and logs them to the permitted telemetry channel.",
+   "component": "CI/CD Pipeline",
+   "priority": "Medium"
+  },
+  {
+   "title": "Social engineering for dual\u2011auth credentials",
+   "mechanism": "Phishing or pretexting obtains the credentials of two separate authorized personnel, enabling unauthorized weight export operations.",
+   "component": "Personnel & Authorization",
+   "priority": "Medium"
+  },
+  {
+   "title": "InfiniBand fabric firmware vulnerability exploitation",
+   "mechanism": "Remote code execution on the fabric switches allows an attacker to copy GPU memory contents across the network.",
+   "component": "InfiniBand Fabric",
+   "priority": "Medium"
+  },
+  {
+   "title": "OT network manipulation to force hardware removal",
+   "mechanism": "Compromised HVAC or power controls cause overheating or shutdown, prompting emergency removal of GPU racks where weights can be copied.",
+   "component": "OT Network / Facilities",
+   "priority": "Low"
+  },
+  {
+   "title": "Introduction of a malicious USB device",
+   "mechanism": "A covertly placed USB device bypasses the no\u2011personal\u2011devices rule and copies encrypted weight blobs to an external medium.",
+   "component": "Enclave Hall (Physical Access)",
+   "priority": "Low"
+  },
+  {
+   "title": "Covert timing channel via telemetry logs",
+   "mechanism": "Weight fragments are encoded into the timing of outbound log records, slowly leaking data over weeks.",
+   "component": "Telemetry Diode / Logging",
+   "priority": "Low"
+  },
+  {
+   "title": "HSM backup tape key exfiltration",
+   "mechanism": "An insider with access to HSM backup media extracts key material and smuggles it out for offline decryption of stored weights.",
+   "component": "HSM Backup / Personnel",
+   "priority": "Low"
+  },
+  {
+   "title": "Cold\u2011boot attack enabled by OT\u2011induced power cycling",
+   "mechanism": "Manipulated power controls cause a sudden reboot, allowing an attacker to perform a cold\u2011boot attack on GPU RAM before it fully clears.",
+   "component": "OT Network / Power",
+   "priority": "Low"
+  },
+  {
+   "title": "Acoustic side\u2011channel from GPU cooling fans",
+   "mechanism": "High\u2011resolution microphones capture fan noise variations correlated with GPU memory accesses, enabling reconstruction of weight values.",
+   "component": "Compute (GPU Servers)",
+   "priority": "Low"
+  }
+ ]
+}

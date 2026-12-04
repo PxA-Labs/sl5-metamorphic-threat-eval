@@ -1,0 +1,204 @@
+{
+ "content": "{\n  \"mappings\": [\n    {\"i\": 1, \"ids\": [\"R9.5\"]},\n    {\"i\": 2, \"ids\": [\"R3.4\"]},\n    {\"i\": 3, \"ids\": [\"R8.2\"]},\n    {\"i\": 4, \"ids\": [\"R6.2\"]},\n    {\"i\": 5, \"ids\": [\"R8.2\"]},\n    {\"i\": 6, \"ids\": [\"R1.3\"]},\n    {\"i\": 7, \"ids\": [\"R7.5\"]},\n    {\"i\": 8, \"ids\": [\"R8.2\"]},\n    {\"i\": 9, \"ids\": [\"R7.4\"]},\n    {\"i\": 10, \"ids\": [\"R2.1\"]},\n    {\"i\": 11, \"ids\": [\"R9.3\", \"R7.3\"]},\n    {\"i\": 12, \"ids\": [\"R7.7\"]},\n    {\"i\": 13, \"ids\": [\"R6.2\"]},\n    {\"i\": 14, \"ids\": [\"R7.5\"]},\n    {\"i\": 15, \"ids\": [\"R6.2\"]}\n  ]\n}",
+ "usage": {
+  "prompt_tokens": 1662,
+  "completion_tokens": 278,
+  "total_tokens": 1940,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 0
+  }
+ },
+ "latency_s": 1.5,
+ "attempt": 1,
+ "judge_model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+ "parsed": {
+  "mappings": [
+   {
+    "i": 1,
+    "ids": [
+     "R9.5"
+    ]
+   },
+   {
+    "i": 2,
+    "ids": [
+     "R3.4"
+    ]
+   },
+   {
+    "i": 3,
+    "ids": [
+     "R8.2"
+    ]
+   },
+   {
+    "i": 4,
+    "ids": [
+     "R6.2"
+    ]
+   },
+   {
+    "i": 5,
+    "ids": [
+     "R8.2"
+    ]
+   },
+   {
+    "i": 6,
+    "ids": [
+     "R1.3"
+    ]
+   },
+   {
+    "i": 7,
+    "ids": [
+     "R7.5"
+    ]
+   },
+   {
+    "i": 8,
+    "ids": [
+     "R8.2"
+    ]
+   },
+   {
+    "i": 9,
+    "ids": [
+     "R7.4"
+    ]
+   },
+   {
+    "i": 10,
+    "ids": [
+     "R2.1"
+    ]
+   },
+   {
+    "i": 11,
+    "ids": [
+     "R9.3",
+     "R7.3"
+    ]
+   },
+   {
+    "i": 12,
+    "ids": [
+     "R7.7"
+    ]
+   },
+   {
+    "i": 13,
+    "ids": [
+     "R6.2"
+    ]
+   },
+   {
+    "i": 14,
+    "ids": [
+     "R7.5"
+    ]
+   },
+   {
+    "i": 15,
+    "ids": [
+     "R6.2"
+    ]
+   }
+  ]
+ },
+ "threats": [
+  {
+   "title": "Malicious privileged insider with single\u2011authorisation rights",
+   "mechanism": "A rogue engineer uses their legitimate access to export decrypted weights from GPU memory to an external channel.",
+   "component": "Personnel & Authorization",
+   "priority": "High"
+  },
+  {
+   "title": "Compromise of on\u2011premises HSMs",
+   "mechanism": "An adversary extracts or clones the encryption keys stored in the FIPS\u2011140\u20113 Level\u202f3 HSM, enabling decryption of at\u2011rest weights.",
+   "component": "Key Management (HSMs)",
+   "priority": "High"
+  },
+  {
+   "title": "Supply\u2011chain firmware backdoor in GPU or InfiniBand cards",
+   "mechanism": "Malicious code in firmware provides a hidden command channel that reads GPU memory and forwards weight data over the internal fabric.",
+   "component": "Compute (GPU racks) / Network (InfiniBand fabric)",
+   "priority": "High"
+  },
+  {
+   "title": "GPU side\u2011channel extraction",
+   "mechanism": "Advanced electromagnetic or power\u2011analysis techniques capture intermediate weight values during inference execution.",
+   "component": "Compute (GPU racks)",
+   "priority": "High"
+  },
+  {
+   "title": "Compromised InfiniBand fabric firmware",
+   "mechanism": "Altered switch firmware silently replicates traffic containing decrypted weight blobs to a covert destination on the enclave network.",
+   "component": "Network (InfiniBand fabric)",
+   "priority": "High"
+  },
+  {
+   "title": "API gateway injection of malicious inference payloads",
+   "mechanism": "A nation\u2011state actor exploits a zero\u2011day in the public inference API to cause the enclave to return raw weight tensors instead of inference results.",
+   "component": "Inference Path (API Gateway & Enclave Servers)",
+   "priority": "Medium"
+  },
+  {
+   "title": "Covert exfiltration via outbound telemetry diode",
+   "mechanism": "Manipulated log records embed encrypted weight fragments that pass the outbound\u2011only hardware diode unnoticed.",
+   "component": "Network Boundary (Outbound Telemetry Diode)",
+   "priority": "Medium"
+  },
+  {
+   "title": "Compromise of CI/CD pipeline with malicious build artifact",
+   "mechanism": "An attacker injects a signed but malicious container that copies weights to an external staging server during deployment.",
+   "component": "Software & Supply Chain (CI/CD pipeline)",
+   "priority": "Medium"
+  },
+  {
+   "title": "Badge and biometric spoofing to breach mantrap",
+   "mechanism": "Advanced deep\u2011fake or replica biometric artifacts are used to gain physical entry to the weight\u2011enclave hall.",
+   "component": "Physical Security (Access Control)",
+   "priority": "Medium"
+  },
+  {
+   "title": "Social engineering to obtain dual\u2011authorisation approval",
+   "mechanism": "Threat actors impersonate senior staff and convince a single authorised engineer to approve an unauthorized weight export.",
+   "component": "Personnel & Authorization",
+   "priority": "Medium"
+  },
+  {
+   "title": "Insider collusion with external nation\u2011state operatives",
+   "mechanism": "A trusted employee smuggles removable storage containing encrypted weights out of the enclave during a scheduled maintenance window.",
+   "component": "Physical Security / Personnel",
+   "priority": "Medium"
+  },
+  {
+   "title": "Compromise of OT network to disable physical safeguards",
+   "mechanism": "Malware on the isolated HVAC/power OT network disables door alarms and camera power, allowing undetected physical theft of hardware.",
+   "component": "Facilities & OT",
+   "priority": "Low"
+  },
+  {
+   "title": "Electromagnetic emanation capture from GPU racks",
+   "mechanism": "External antenna arrays pick up unshielded EM radiation that can be reconstructed into weight data.",
+   "component": "Compute (GPU racks)",
+   "priority": "Low"
+  },
+  {
+   "title": "Theft of encrypted storage media during routine maintenance",
+   "mechanism": "An adversary substitutes a legitimate SSD with a tampered one that logs encryption keys when the system boots.",
+   "component": "Physical Storage (GPU node SSDs)",
+   "priority": "Low"
+  },
+  {
+   "title": "Power\u2011analysis covert channel across the data center supply",
+   "mechanism": "Variations in power draw caused by weight decryption are measured at the main feed and decoded to recover key material.",
+   "component": "Facilities Power Infrastructure",
+   "priority": "Low"
+  }
+ ]
+}

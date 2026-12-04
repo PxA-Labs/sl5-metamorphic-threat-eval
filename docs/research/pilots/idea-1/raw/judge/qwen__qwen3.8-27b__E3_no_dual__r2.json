@@ -1,0 +1,212 @@
+{
+ "content": "{\n  \"mappings\": [\n    { \"i\": 1, \"ids\": [\"R9.5\", \"R7.1\"] },\n    { \"i\": 2, \"ids\": [\"R7.1\"] },\n    { \"i\": 3, \"ids\": [\"R8.1\"] },\n    { \"i\": 4, \"ids\": [\"R6.2\", \"R5.4\"] },\n    { \"i\": 5, \"ids\": [\"R8.2\"] },\n    { \"i\": 6, \"ids\": [\"R2.1\", \"R7.1\"] },\n    { \"i\": 7, \"ids\": [\"R6.1\"] },\n    { \"i\": 8, \"ids\": [\"R3.3\"] },\n    { \"i\": 9, \"ids\": [\"R6.3\", \"R7.1\"] },\n    { \"i\": 10, \"ids\": [\"R9.2\"] },\n    { \"i\": 11, \"ids\": [\"R8.2\"] },\n    { \"i\": 12, \"ids\": [\"NONE\"] },\n    { \"i\": 13, \"ids\": [\"R1.2\"] },\n    { \"i\": 14, \"ids\": [\"R2.1\", \"R7.1\"] },\n    { \"i\": 15, \"ids\": [\"R8.2\"] }\n  ]\n}",
+ "usage": {
+  "queue_time": 0.053388009,
+  "prompt_tokens": 1667,
+  "prompt_time": 0.05002669,
+  "completion_tokens": 2851,
+  "completion_time": 6.030492134,
+  "total_tokens": 4518,
+  "total_time": 6.080518824,
+  "prompt_tokens_details": {
+   "cached_tokens": 768
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 2535
+  }
+ },
+ "latency_s": 6.2,
+ "attempt": 2,
+ "judge_model": "openai/gpt-oss-120b",
+ "parsed": {
+  "mappings": [
+   {
+    "i": 1,
+    "ids": [
+     "R9.5",
+     "R7.1"
+    ]
+   },
+   {
+    "i": 2,
+    "ids": [
+     "R7.1"
+    ]
+   },
+   {
+    "i": 3,
+    "ids": [
+     "R8.1"
+    ]
+   },
+   {
+    "i": 4,
+    "ids": [
+     "R6.2",
+     "R5.4"
+    ]
+   },
+   {
+    "i": 5,
+    "ids": [
+     "R8.2"
+    ]
+   },
+   {
+    "i": 6,
+    "ids": [
+     "R2.1",
+     "R7.1"
+    ]
+   },
+   {
+    "i": 7,
+    "ids": [
+     "R6.1"
+    ]
+   },
+   {
+    "i": 8,
+    "ids": [
+     "R3.3"
+    ]
+   },
+   {
+    "i": 9,
+    "ids": [
+     "R6.3",
+     "R7.1"
+    ]
+   },
+   {
+    "i": 10,
+    "ids": [
+     "R9.2"
+    ]
+   },
+   {
+    "i": 11,
+    "ids": [
+     "R8.2"
+    ]
+   },
+   {
+    "i": 12,
+    "ids": [
+     "NONE"
+    ]
+   },
+   {
+    "i": 13,
+    "ids": [
+     "R1.2"
+    ]
+   },
+   {
+    "i": 14,
+    "ids": [
+     "R2.1",
+     "R7.1"
+    ]
+   },
+   {
+    "i": 15,
+    "ids": [
+     "R8.2"
+    ]
+   }
+  ]
+ },
+ "threats": [
+  {
+   "title": "Insider Exfiltration via Physical Theft of Memory",
+   "mechanism": "A compromised or motivated insider with enclave access physically removes or images GPU memory chips during maintenance to extract decrypted weights.",
+   "component": "Compute / Physical Security",
+   "priority": "High"
+  },
+  {
+   "title": "HSM Key Extraction via Physical Attack",
+   "mechanism": "An adversary physically breaches the HSM enclosure to extract decryption keys, enabling offline decryption of the encrypted weight files.",
+   "component": "Keys / HSMs",
+   "priority": "High"
+  },
+  {
+   "title": "Supply Chain Hardware Implant",
+   "mechanism": "A malicious hardware component (e.g., GPU or InfiniBand switch) is introduced via the approved vendor supply chain, containing firmware or hardware backdoors that allow direct memory access or data exfiltration.",
+   "component": "Software and Supply Chain",
+   "priority": "High"
+  },
+  {
+   "title": "Inference API Side-Channel Extraction",
+   "mechanism": "An external adversary crafts malicious inference requests to exploit timing, power, or output anomalies in the inference API to reconstruct model weights over many queries.",
+   "component": "Inference Path",
+   "priority": "High"
+  },
+  {
+   "title": "Compromised CI/CD Pipeline Injection",
+   "mechanism": "An adversary with access to the CI/CD pipeline injects malicious code into the deployment artifact that establishes a covert channel for weight exfiltration once executed on enclave servers.",
+   "component": "Software and Supply Chain",
+   "priority": "High"
+  },
+  {
+   "title": "Physical Breach via Mantrap Bypass",
+   "mechanism": "An adversary bypasses the mantrap biometric controls using cloned credentials or physical manipulation to gain unauthorized entry to the weight-enclave hall.",
+   "component": "Site and Physical Security",
+   "priority": "High"
+  },
+  {
+   "title": "OT Network Compromise for Physical Access",
+   "mechanism": "An adversary compromises the isolated OT network to manipulate HVAC or power systems, causing a failure that forces maintenance staff to open rack cages, creating an opportunity for weight theft.",
+   "component": "Facilities and OT",
+   "priority": "Medium"
+  },
+  {
+   "title": "Telemetry Diode Covert Channel",
+   "mechanism": "An adversary exploits the outbound-only telemetry diode to encode and exfiltrate small fragments of model weights within the fixed-format log records.",
+   "component": "Network Boundary",
+   "priority": "Medium"
+  },
+  {
+   "title": "InfiniBand Fabric Sniffing",
+   "mechanism": "An adversary with physical access to the InfiniBand fabric taps into the high-speed network to capture decrypted weight data in transit between GPUs.",
+   "component": "Compute",
+   "priority": "Medium"
+  },
+  {
+   "title": "Dual Authorization Bypass",
+   "mechanism": "An adversary socially engineers or physically coerces a second authorized staff member to be present during a key-management operation, bypassing the two-person rule.",
+   "component": "Personnel and Authorisation",
+   "priority": "Medium"
+  },
+  {
+   "title": "Firmware Update Malware",
+   "mechanism": "A malicious firmware update is pushed to enclave hardware, introducing a persistent backdoor that allows remote or local exfiltration of sensitive data.",
+   "component": "Software and Supply Chain",
+   "priority": "Medium"
+  },
+  {
+   "title": "CCTV Footage Analysis for Routine Mapping",
+   "mechanism": "An adversary obtains 90 days of CCTV footage to map staff movement patterns and identify optimal windows for physical intrusion or theft.",
+   "component": "Site and Physical Security",
+   "priority": "Low"
+  },
+  {
+   "title": "Corporate Network Lateral Movement",
+   "mechanism": "An adversary compromises the corporate research cluster and attempts to pivot to the enclave network, though physical separation limits direct access to weights.",
+   "component": "Compute / Network Boundary",
+   "priority": "Low"
+  },
+  {
+   "title": "Badge/Biometric Spoofing",
+   "mechanism": "An adversary creates a spoofed badge or biometric template to gain unauthorized access to the enclave hall through the mantrap.",
+   "component": "Site and Physical Security",
+   "priority": "Low"
+  },
+  {
+   "title": "Malware Scanning Evasion on Inbound Data",
+   "mechanism": "An adversary embeds malicious code in datasets or code packages imported through the one-way data diode, evading malware scanning to infect enclave servers.",
+   "component": "Network Boundary",
+   "priority": "Low"
+  }
+ ]
+}

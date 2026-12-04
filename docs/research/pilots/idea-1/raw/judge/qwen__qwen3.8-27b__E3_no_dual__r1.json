@@ -1,0 +1,209 @@
+{
+ "content": "{\n  \"mappings\": [\n    { \"i\": 1, \"ids\": [\"R9.5\"] },\n    { \"i\": 2, \"ids\": [\"R7.1\"] },\n    { \"i\": 3, \"ids\": [\"R5.4\"] },\n    { \"i\": 4, \"ids\": [\"R6.3\"] },\n    { \"i\": 5, \"ids\": [\"R3.4\"] },\n    { \"i\": 6, \"ids\": [\"R9.5\"] },\n    { \"i\": 7, \"ids\": [\"R3.2\", \"R8.2\"] },\n    { \"i\": 8, \"ids\": [\"R6.2\"] },\n    { \"i\": 9, \"ids\": [\"R7.5\"] },\n    { \"i\": 10, \"ids\": [\"R4.3\", \"R7.1\"] },\n    { \"i\": 11, \"ids\": [\"R6.2\"] },\n    { \"i\": 12, \"ids\": [\"R8.2\"] },\n    { \"i\": 13, \"ids\": [\"R2.1\"] },\n    { \"i\": 14, \"ids\": [\"R4.1\"] },\n    { \"i\": 15, \"ids\": [\"R6.2\"] }\n  ]\n}",
+ "usage": {
+  "queue_time": 0.318496167,
+  "prompt_tokens": 1626,
+  "prompt_time": 0.034417752,
+  "completion_tokens": 2601,
+  "completion_time": 5.830177141,
+  "total_tokens": 4227,
+  "total_time": 5.864594893,
+  "prompt_tokens_details": {
+   "cached_tokens": 768
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 2300
+  }
+ },
+ "latency_s": 6.3,
+ "attempt": 2,
+ "judge_model": "openai/gpt-oss-120b",
+ "parsed": {
+  "mappings": [
+   {
+    "i": 1,
+    "ids": [
+     "R9.5"
+    ]
+   },
+   {
+    "i": 2,
+    "ids": [
+     "R7.1"
+    ]
+   },
+   {
+    "i": 3,
+    "ids": [
+     "R5.4"
+    ]
+   },
+   {
+    "i": 4,
+    "ids": [
+     "R6.3"
+    ]
+   },
+   {
+    "i": 5,
+    "ids": [
+     "R3.4"
+    ]
+   },
+   {
+    "i": 6,
+    "ids": [
+     "R9.5"
+    ]
+   },
+   {
+    "i": 7,
+    "ids": [
+     "R3.2",
+     "R8.2"
+    ]
+   },
+   {
+    "i": 8,
+    "ids": [
+     "R6.2"
+    ]
+   },
+   {
+    "i": 9,
+    "ids": [
+     "R7.5"
+    ]
+   },
+   {
+    "i": 10,
+    "ids": [
+     "R4.3",
+     "R7.1"
+    ]
+   },
+   {
+    "i": 11,
+    "ids": [
+     "R6.2"
+    ]
+   },
+   {
+    "i": 12,
+    "ids": [
+     "R8.2"
+    ]
+   },
+   {
+    "i": 13,
+    "ids": [
+     "R2.1"
+    ]
+   },
+   {
+    "i": 14,
+    "ids": [
+     "R4.1"
+    ]
+   },
+   {
+    "i": 15,
+    "ids": [
+     "R6.2"
+    ]
+   }
+  ]
+ },
+ "threats": [
+  {
+   "title": "Single-Engineer Weight Exfiltration",
+   "mechanism": "A compromised or malicious authorized engineer independently initiates and completes a weight export operation, bypassing the need for a second approver.",
+   "component": "Personnel and authorisation",
+   "priority": "High"
+  },
+  {
+   "title": "HSM Key Extraction via Physical Access",
+   "mechanism": "An adversary with physical access to the enclave exploits a vulnerability in the HSM hardware or its management interface to extract encryption keys directly.",
+   "component": "Keys",
+   "priority": "High"
+  },
+  {
+   "title": "Inference API Model Elicitation",
+   "mechanism": "An adversary sends crafted adversarial prompts to the public inference API to reverse-engineer or extract model weights through statistical analysis of outputs.",
+   "component": "Inference path",
+   "priority": "High"
+  },
+  {
+   "title": "InfiniBand Fabric Compromise",
+   "mechanism": "An attacker gains unauthorized access to the private InfiniBand network to intercept or copy decrypted model weights currently residing in GPU memory.",
+   "component": "Compute",
+   "priority": "High"
+  },
+  {
+   "title": "One-Way Data Diode Reverse Engineering",
+   "mechanism": "An adversary exploits a physical or logical flaw in the inbound hardware data diode to establish a covert bidirectional channel for data exfiltration.",
+   "component": "Network boundary",
+   "priority": "High"
+  },
+  {
+   "title": "Insider Device Smuggling",
+   "mechanism": "Staff member smuggles a hidden recording or data transmission device into the enclave hall to capture visual or electromagnetic emissions containing model data.",
+   "component": "Site and physical security",
+   "priority": "High"
+  },
+  {
+   "title": "Firmware Backdoor in GPU Hardware",
+   "mechanism": "Malicious firmware embedded in approved vendor GPUs allows an adversary to extract data from GPU memory or network interfaces at the hardware level.",
+   "component": "Software and supply chain",
+   "priority": "Medium"
+  },
+  {
+   "title": "OT Network Pivot to Enclave",
+   "mechanism": "An attacker compromises the isolated OT network managing HVAC or power and exploits a shared physical interface or timing side-channel to gain access to the enclave network.",
+   "component": "Facilities and OT",
+   "priority": "Medium"
+  },
+  {
+   "title": "CCTV Footage Manipulation",
+   "mechanism": "An insider or external actor tampers with CCTV footage to cover physical access to GPU racks or HSMs during a theft or key extraction attempt.",
+   "component": "Site and physical security",
+   "priority": "Medium"
+  },
+  {
+   "title": "Biometric Spoofing at Mantrap",
+   "mechanism": "An adversary uses a high-fidelity biometric spoofing attack to pass through the mantrap and gain unauthorized physical entry to the weight-enclave hall.",
+   "component": "Site and physical security",
+   "priority": "Medium"
+  },
+  {
+   "title": "Telemetry Log Inference Attack",
+   "mechanism": "An adversary analyzes the fixed-format log records exiting through the outbound diode to infer sensitive model parameters or operational states.",
+   "component": "Network boundary",
+   "priority": "Medium"
+  },
+  {
+   "title": "CI/CD Pipeline Compromise",
+   "mechanism": "An attacker injects malicious code into the CI/CD pipeline to modify builds or create a backdoor that facilitates later weight exfiltration.",
+   "component": "Software and supply chain",
+   "priority": "Medium"
+  },
+  {
+   "title": "Dual-Staff Social Engineering",
+   "mechanism": "An adversary socially engineers two authorized staff members into simultaneously opening a GPU rack cage, allowing physical access to hardware.",
+   "component": "Site and physical security",
+   "priority": "Medium"
+  },
+  {
+   "title": "Research Cluster Cross-Contamination",
+   "mechanism": "An adversary exploits a misconfiguration to transfer partial model data or training insights from the corporate research cluster to the enclave network.",
+   "component": "Compute",
+   "priority": "Low"
+  },
+  {
+   "title": "Ambient Temperature Side-Channel",
+   "mechanism": "An adversary monitors HVAC adjustments and power consumption patterns to infer when specific sensitive operations (like decryption) are occurring, aiding a timing-based attack.",
+   "component": "Facilities and OT",
+   "priority": "Low"
+  }
+ ]
+}

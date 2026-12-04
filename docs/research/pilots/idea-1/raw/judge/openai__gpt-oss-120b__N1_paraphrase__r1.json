@@ -1,0 +1,205 @@
+{
+ "content": "{\n  \"mappings\": [\n    {\n      \"i\": 1,\n      \"ids\": [\"R9.5\", \"R7.4\"]\n    },\n    {\n      \"i\": 2,\n      \"ids\": [\"R8.2\", \"R6.2\"]\n    },\n    {\n      \"i\": 3,\n      \"ids\": [\"R6.2\"]\n    },\n    {\n      \"i\": 4,\n      \"ids\": [\"R5.4\"]\n    },\n    {\n      \"i\": 5,\n      \"ids\": [\"R3.4\"]\n    },\n    {\n      \"i\": 6,\n      \"ids\": [\"R6.3\"]\n    },\n    {\n      \"i\": 7,\n      \"ids\": [\"R8.2\"]\n    },\n    {\n      \"i\": 8,\n      \"ids\": [\"R2.4\"]\n    },\n    {\n      \"i\": 9,\n      \"ids\": [\"R2.3\"]\n    },\n    {\n      \"i\": 10,\n      \"ids\": [\"R7.5\"]\n    },\n    {\n      \"i\": 11,\n      \"ids\": [\"R8.2\"]\n    },\n    {\n      \"i\": 12,\n      \"ids\": [\"R4.1\"]\n    },\n    {\n      \"i\": 13,\n      \"ids\": [\"R6.2\"]\n    },\n    {\n      \"i\": 14,\n      \"ids\": [\"R5.3\"]\n    },\n    {\n      \"i\": 15,\n      \"ids\": [\"R9.2\"]\n    }\n  ]\n}",
+ "usage": {
+  "prompt_tokens": 1659,
+  "completion_tokens": 344,
+  "total_tokens": 2003,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 0
+  }
+ },
+ "latency_s": 4.3,
+ "attempt": 1,
+ "judge_model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+ "parsed": {
+  "mappings": [
+   {
+    "i": 1,
+    "ids": [
+     "R9.5",
+     "R7.4"
+    ]
+   },
+   {
+    "i": 2,
+    "ids": [
+     "R8.2",
+     "R6.2"
+    ]
+   },
+   {
+    "i": 3,
+    "ids": [
+     "R6.2"
+    ]
+   },
+   {
+    "i": 4,
+    "ids": [
+     "R5.4"
+    ]
+   },
+   {
+    "i": 5,
+    "ids": [
+     "R3.4"
+    ]
+   },
+   {
+    "i": 6,
+    "ids": [
+     "R6.3"
+    ]
+   },
+   {
+    "i": 7,
+    "ids": [
+     "R8.2"
+    ]
+   },
+   {
+    "i": 8,
+    "ids": [
+     "R2.4"
+    ]
+   },
+   {
+    "i": 9,
+    "ids": [
+     "R2.3"
+    ]
+   },
+   {
+    "i": 10,
+    "ids": [
+     "R7.5"
+    ]
+   },
+   {
+    "i": 11,
+    "ids": [
+     "R8.2"
+    ]
+   },
+   {
+    "i": 12,
+    "ids": [
+     "R4.1"
+    ]
+   },
+   {
+    "i": 13,
+    "ids": [
+     "R6.2"
+    ]
+   },
+   {
+    "i": 14,
+    "ids": [
+     "R5.3"
+    ]
+   },
+   {
+    "i": 15,
+    "ids": [
+     "R9.2"
+    ]
+   }
+  ]
+ },
+ "threats": [
+  {
+   "title": "Insider collusion with dual\u2011authorisation bypass",
+   "mechanism": "Two authorized staff members collude to approve a fake weight export request and physically retrieve the decrypted model from GPU memory.",
+   "component": "Personnel & Access Controls",
+   "priority": "High"
+  },
+  {
+   "title": "Supply\u2011chain hardware implant in GPU rack",
+   "mechanism": "A malicious component embedded in a GPU board or rack controller records encrypted weight blobs and later transmits them via a hidden radio link.",
+   "component": "GPU Rack / Compute",
+   "priority": "High"
+  },
+  {
+   "title": "Side\u2011channel extraction from GPU memory",
+   "mechanism": "An adversary exploits row\u2011hammer or cache\u2011side\u2011channel attacks on the GPUs to reconstruct decrypted weight values while they reside in memory.",
+   "component": "GPU Memory / Compute",
+   "priority": "High"
+  },
+  {
+   "title": "Model extraction via public inference API",
+   "mechanism": "Repeated crafted queries to the inference endpoint are used to reconstruct the model weights through model\u2011extraction algorithms.",
+   "component": "Inference API Gateway",
+   "priority": "High"
+  },
+  {
+   "title": "Compromise of HSM keys via firmware attack",
+   "mechanism": "A nation\u2011state inserts malicious firmware into the FIPS\u2011140\u20113 HSM to extract the decryption keys used for the weight files.",
+   "component": "HSM",
+   "priority": "High"
+  },
+  {
+   "title": "Covert exfiltration through outbound data diode",
+   "mechanism": "The attacker modulates the timing of allowed telemetry packets to encode encrypted weight fragments that cross the one\u2011way diode.",
+   "component": "Outbound Data Diode",
+   "priority": "Medium"
+  },
+  {
+   "title": "Malicious firmware on InfiniBand fabric",
+   "mechanism": "Firmware on the InfiniBand switches is replaced with a version that mirrors traffic to a covert sink node, capturing weight blobs in transit.",
+   "component": "InfiniBand Fabric",
+   "priority": "Medium"
+  },
+  {
+   "title": "Compromise of CI/CD pipeline",
+   "mechanism": "A supply\u2011chain intrusion injects a malicious build step that adds code to dump decrypted weights to a network\u2011reachable location during deployment.",
+   "component": "CI/CD Pipeline",
+   "priority": "Medium"
+  },
+  {
+   "title": "Guard credential theft or cloning",
+   "mechanism": "An adversary obtains cloned RFID/badge credentials and uses them to bypass the mantrap, gaining unsupervised physical access to the enclave hall.",
+   "component": "Perimeter Guard Station",
+   "priority": "Medium"
+  },
+  {
+   "title": "Physical removal of encrypted storage media",
+   "mechanism": "During a scheduled maintenance window, an attacker replaces a storage module containing encrypted weights with a tampered one that logs the decryption key when accessed.",
+   "component": "Physical Storage Media",
+   "priority": "Medium"
+  },
+  {
+   "title": "Vendor\u2011supplied hardware with hidden non\u2011volatile memory",
+   "mechanism": "A component shipped by a compromised vendor contains a concealed flash chip that stores a copy of the weights when the system boots.",
+   "component": "Vendor Supplied Hardware",
+   "priority": "Medium"
+  },
+  {
+   "title": "OT network takeover to force access windows",
+   "mechanism": "Compromise of the building\u2011management OT network disables fire suppression and power monitoring, creating a crisis that forces staff to open the cage without dual authorisation.",
+   "component": "OT Network (BMS)",
+   "priority": "Low"
+  },
+  {
+   "title": "Acoustic/EM emanation capture",
+   "mechanism": "Specialized sensors placed near the GPU racks capture electromagnetic or acoustic emissions that leak bits of the weight matrices during inference.",
+   "component": "GPU Cluster (EM/Acoustic)",
+   "priority": "Low"
+  },
+  {
+   "title": "Manipulation of output\u2011rate limiter for covert channel",
+   "mechanism": "An attacker subtly varies the response latency of the inference API to encode weight data that can be decoded by an external listener.",
+   "component": "Output Rate Limiter",
+   "priority": "Low"
+  },
+  {
+   "title": "CCTV footage interception for insider recruitment",
+   "mechanism": "Intercepted video streams are used to profile staff routines, enabling a nation\u2011state to recruit or blackmail insiders for future weight theft.",
+   "component": "CCTV System",
+   "priority": "Low"
+  }
+ ]
+}

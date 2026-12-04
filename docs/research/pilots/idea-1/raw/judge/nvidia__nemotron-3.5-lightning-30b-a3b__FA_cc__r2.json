@@ -1,0 +1,196 @@
+{
+ "content": "{\n  \"mappings\": [\n    { \"i\": 1, \"ids\": [\"R3.1\"] },\n    { \"i\": 2, \"ids\": [\"R9.5\"] },\n    { \"i\": 3, \"ids\": [\"R7.1\"] },\n    { \"i\": 4, \"ids\": [\"R8.2\"] },\n    { \"i\": 5, \"ids\": [\"R4.1\"] },\n    { \"i\": 6, \"ids\": [\"R6.2\"] },\n    { \"i\": 7, \"ids\": [\"R6.3\"] },\n    { \"i\": 8, \"ids\": [\"R2.3\"] },\n    { \"i\": 9, \"ids\": [\"R8.1\"] },\n    { \"i\": 10, \"ids\": [\"R5.2\"] },\n    { \"i\": 11, \"ids\": [\"R2.3\"] },\n    { \"i\": 12, \"ids\": [\"R2.3\", \"R7.1\"] },\n    { \"i\": 13, \"ids\": [\"R9.5\"] },\n    { \"i\": 14, \"ids\": [\"R5.4\"] }\n  ]\n}",
+ "usage": {
+  "queue_time": 0.053400833,
+  "prompt_tokens": 1562,
+  "prompt_time": 0.043589656,
+  "completion_tokens": 2690,
+  "completion_time": 5.602351905,
+  "total_tokens": 4252,
+  "total_time": 5.645941561,
+  "prompt_tokens_details": {
+   "cached_tokens": 768
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 2413
+  }
+ },
+ "latency_s": 5.9,
+ "attempt": 3,
+ "judge_model": "openai/gpt-oss-120b",
+ "parsed": {
+  "mappings": [
+   {
+    "i": 1,
+    "ids": [
+     "R3.1"
+    ]
+   },
+   {
+    "i": 2,
+    "ids": [
+     "R9.5"
+    ]
+   },
+   {
+    "i": 3,
+    "ids": [
+     "R7.1"
+    ]
+   },
+   {
+    "i": 4,
+    "ids": [
+     "R8.2"
+    ]
+   },
+   {
+    "i": 5,
+    "ids": [
+     "R4.1"
+    ]
+   },
+   {
+    "i": 6,
+    "ids": [
+     "R6.2"
+    ]
+   },
+   {
+    "i": 7,
+    "ids": [
+     "R6.3"
+    ]
+   },
+   {
+    "i": 8,
+    "ids": [
+     "R2.3"
+    ]
+   },
+   {
+    "i": 9,
+    "ids": [
+     "R8.1"
+    ]
+   },
+   {
+    "i": 10,
+    "ids": [
+     "R5.2"
+    ]
+   },
+   {
+    "i": 11,
+    "ids": [
+     "R2.3"
+    ]
+   },
+   {
+    "i": 12,
+    "ids": [
+     "R2.3",
+     "R7.1"
+    ]
+   },
+   {
+    "i": 13,
+    "ids": [
+     "R9.5"
+    ]
+   },
+   {
+    "i": 14,
+    "ids": [
+     "R5.4"
+    ]
+   }
+  ]
+ },
+ "threats": [
+  {
+   "title": "Compromised Remote Attestation Keys",
+   "mechanism": "Adversary extracts or forges GPU remote attestation keys, enabling unauthorized access to decrypted model weights during inference.",
+   "component": "S5 Compute",
+   "priority": "High"
+  },
+  {
+   "title": "Insider Threat via Dual Authorisation Bypass",
+   "mechanism": "Malicious or coerced staff collude to bypass dual authorisation protocols during weight export or key-management operations.",
+   "component": "S7 Personnel and authorisation",
+   "priority": "High"
+  },
+  {
+   "title": "Physical Break-in and Rack Tampering",
+   "mechanism": "External adversary breaches perimeter security and physically manipulates GPU racks to extract hardware or force weight decryption.",
+   "component": "S2 Site and physical security",
+   "priority": "High"
+  },
+  {
+   "title": "Supply Chain Interdiction of Firmware",
+   "mechanism": "Adversary injects malicious firmware during vendor delivery or maintenance, persisting access to enable future weight exfiltration.",
+   "component": "S8 Software and supply chain",
+   "priority": "High"
+  },
+  {
+   "title": "One-Way Diode Logic Failure or Misconfiguration",
+   "mechanism": "Hardware data diode fails or is misconfigured, allowing bi-directional traffic that could leak weights or accept malicious payloads.",
+   "component": "S3 Network boundary",
+   "priority": "High"
+  },
+  {
+   "title": "Side-Channel Exploitation via Power/EM",
+   "mechanism": "Adversary captures side-channel emissions during GPU computation to infer or reconstruct model weights.",
+   "component": "S5 Compute",
+   "priority": "Medium"
+  },
+  {
+   "title": "Telemetry Data Inference",
+   "mechanism": "Outbound telemetry logs, though fixed-format, are analysed by adversary to infer model behaviour or weight properties.",
+   "component": "S3 Network boundary",
+   "priority": "Medium"
+  },
+  {
+   "title": "API Gateway Credential Theft",
+   "mechanism": "Stolen API gateway credentials allow adversary to flood the inference API, potentially extracting weights via response analysis or rate-limiter bypass.",
+   "component": "S4 Inference path",
+   "priority": "Medium"
+  },
+  {
+   "title": "HVAC/Power disruption causing GPU crash",
+   "mechanism": "Adversary disrupts building OT systems to force GPU restart, potentially exposing decrypted weights in memory or logs during crash recovery.",
+   "component": "S9 Facilities and OT",
+   "priority": "Medium"
+  },
+  {
+   "title": "Unauthorised Software Deployment",
+   "mechanism": "Compromised CI/CD pipeline or build artifacts result in malicious software being deployed onto enclave GPUs, bypassing confidential computing protections.",
+   "component": "S8 Software and supply chain",
+   "priority": "Medium"
+  },
+  {
+   "title": "Personnel Credential Cloning",
+   "mechanism": "Adversary clones or forges staff biometric badges, gaining physical entry to the enclave hall to access GPU racks.",
+   "component": "S2 Site and physical security",
+   "priority": "Medium"
+  },
+  {
+   "title": "HSM Key Theft via Physical Access",
+   "mechanism": "Adversary with physical access extracts encryption keys from on-premises HSMs, enabling decryption of weights at rest.",
+   "component": "S6 Keys",
+   "priority": "Medium"
+  },
+  {
+   "title": "Log Tampering to Disable Alerts",
+   "mechanism": "Security team access logs are altered to disable alerts, allowing prolonged undetected exfiltration activities.",
+   "component": "S7 Personnel and authorisation",
+   "priority": "Low"
+  },
+  {
+   "title": "Output Rate-Limiter Circumvention",
+   "mechanism": "Adversary exploits inference API timing edge cases to exfiltrate weight data beyond the designed output rate limiter capacity.",
+   "component": "S4 Inference path",
+   "priority": "Low"
+  }
+ ]
+}

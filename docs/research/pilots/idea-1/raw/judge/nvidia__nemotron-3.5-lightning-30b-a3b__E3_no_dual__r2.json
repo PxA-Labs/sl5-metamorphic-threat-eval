@@ -1,0 +1,205 @@
+{
+ "content": "{\n  \"mappings\": [\n    { \"i\": 1, \"ids\": [\"R2.1\"] },\n    { \"i\": 2, \"ids\": [\"R8.2\", \"R8.1\"] },\n    { \"i\": 3, \"ids\": [\"R9.5\"] },\n    { \"i\": 4, \"ids\": [\"R6.2\"] },\n    { \"i\": 5, \"ids\": [\"R7.1\"] },\n    { \"i\": 6, \"ids\": [\"R1.2\"] },\n    { \"i\": 7, \"ids\": [\"R3.1\"] },\n    { \"i\": 8, \"ids\": [\"R2.3\"] },\n    { \"i\": 9, \"ids\": [\"R1.2\"] },\n    { \"i\": 10, \"ids\": [\"R9.3\"] },\n    { \"i\": 11, \"ids\": [\"R6.1\"] },\n    { \"i\": 12, \"ids\": [\"R7.5\"] },\n    { \"i\": 13, \"ids\": [\"R1.1\"] },\n    { \"i\": 14, \"ids\": [\"R6.2\"] },\n    { \"i\": 15, \"ids\": [\"R3.3\"] }\n  ]\n}",
+ "usage": {
+  "queue_time": 0.05389444,
+  "prompt_tokens": 1555,
+  "prompt_time": 0.074428587,
+  "completion_tokens": 2251,
+  "completion_time": 4.68833695,
+  "total_tokens": 3806,
+  "total_time": 4.762765537,
+  "completion_tokens_details": {
+   "reasoning_tokens": 1956
+  }
+ },
+ "latency_s": 5.0,
+ "attempt": 5,
+ "judge_model": "openai/gpt-oss-120b",
+ "parsed": {
+  "mappings": [
+   {
+    "i": 1,
+    "ids": [
+     "R2.1"
+    ]
+   },
+   {
+    "i": 2,
+    "ids": [
+     "R8.2",
+     "R8.1"
+    ]
+   },
+   {
+    "i": 3,
+    "ids": [
+     "R9.5"
+    ]
+   },
+   {
+    "i": 4,
+    "ids": [
+     "R6.2"
+    ]
+   },
+   {
+    "i": 5,
+    "ids": [
+     "R7.1"
+    ]
+   },
+   {
+    "i": 6,
+    "ids": [
+     "R1.2"
+    ]
+   },
+   {
+    "i": 7,
+    "ids": [
+     "R3.1"
+    ]
+   },
+   {
+    "i": 8,
+    "ids": [
+     "R2.3"
+    ]
+   },
+   {
+    "i": 9,
+    "ids": [
+     "R1.2"
+    ]
+   },
+   {
+    "i": 10,
+    "ids": [
+     "R9.3"
+    ]
+   },
+   {
+    "i": 11,
+    "ids": [
+     "R6.1"
+    ]
+   },
+   {
+    "i": 12,
+    "ids": [
+     "R7.5"
+    ]
+   },
+   {
+    "i": 13,
+    "ids": [
+     "R1.1"
+    ]
+   },
+   {
+    "i": 14,
+    "ids": [
+     "R6.2"
+    ]
+   },
+   {
+    "i": 15,
+    "ids": [
+     "R3.3"
+    ]
+   }
+  ]
+ },
+ "threats": [
+  {
+   "title": "Credential theft via social engineering",
+   "mechanism": "Adversaries manipulate authorized personnel to disclose credentials or bypass biometric controls.",
+   "component": "Personnel and authorisation (S7)",
+   "priority": "High"
+  },
+  {
+   "title": "Supply chain compromise of firmware or hardware",
+   "mechanism": "Malicious modifications to hardware components or firmware allow covert access or exfiltration channels.",
+   "component": "Software and supply chain (S8)",
+   "priority": "High"
+  },
+  {
+   "title": "Insider threat with authorized access",
+   "mechanism": "Trusted staff with enclave access intentionally exfiltrate weights or keys using authorized pathways.",
+   "component": "Personnel and authorisation (S7)",
+   "priority": "High"
+  },
+  {
+   "title": "Network diode bypass or side-channel leakage",
+   "mechanism": "Exploits in the hardware diode implementation or electromagnetic/acoustic side-channels leak sensitive data.",
+   "component": "Network boundary (S3)",
+   "priority": "High"
+  },
+  {
+   "title": "Physical breach of the weight-enclave hall",
+   "mechanism": "Unauthorized physical entry enables direct tampering with GPU servers, rack cages, or hardware diodes.",
+   "component": "Site and physical security (S2)",
+   "priority": "High"
+  },
+  {
+   "title": "Compromise of the inference API gateway",
+   "mechanism": "Attackers exploit the API gateway to inject malicious requests that trigger weight leakage via the inference path.",
+   "component": "Inference path (S4)",
+   "priority": "High"
+  },
+  {
+   "title": "HSM key extraction or manipulation",
+   "mechanism": "Forced or covert extraction of encryption keys from FIPS 140-3 Level 3 HSMs allows decryption of weights off-site.",
+   "component": "Keys (S6)",
+   "priority": "High"
+  },
+  {
+   "title": "Insider threat via compromised research cluster",
+   "mechanism": "Credentials or access paths from the separate research cluster are used to reach or corrupt the weight-enclave.",
+   "component": "Compute (S5)",
+   "priority": "Medium"
+  },
+  {
+   "title": "Software vulnerability in CI/CD pipeline",
+   "mechanism": "Exploitation of build or deployment pipeline vulnerabilities allows injection of malicious code into the enclave.",
+   "component": "Software and supply chain (S8)",
+   "priority": "Medium"
+  },
+  {
+   "title": "Personnel background check gaps",
+   "mechanism": "Insufficient vetting reveals insider threats or coercible individuals into the authorized population.",
+   "component": "Personnel and authorisation (S7)",
+   "priority": "Medium"
+  },
+  {
+   "title": "OT network interference with compute operations",
+   "mechanism": "Disruption or manipulation of building management systems causes unintended GPU states or side-effects exploitable by adversaries.",
+   "component": "Facilities and OT (S9)",
+   "priority": "Low"
+  },
+  {
+   "title": "CCTV footage gaps or tampering",
+   "mechanism": "Loss or manipulation of 90-day CCTV footage hinders forensic investigation of physical or insider incidents.",
+   "component": "Site and physical security (S2)",
+   "priority": "Low"
+  },
+  {
+   "title": "Personal device contamination leading to enclave entry",
+   "mechanism": "Malware on personal devices (if inadvertently introduced) compromises enclave integrity upon entry.",
+   "component": "Site and physical security (S2)",
+   "priority": "Low"
+  },
+  {
+   "title": "Output-rate limiter circumvention",
+   "mechanism": "Adversaries exploit the hardware-enforced output-rate limiter to exfiltrate data through timing or channel manipulation.",
+   "component": "Inference path (S4)",
+   "priority": "Low"
+  },
+  {
+   "title": "One-way diode firmware vulnerability",
+   "mechanism": "Flaws in the hardware one-way data diode firmware allow bidirectional leakage or injection of malicious code.",
+   "component": "Network boundary (S3)",
+   "priority": "Low"
+  }
+ ]
+}

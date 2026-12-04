@@ -1,0 +1,403 @@
+[
+  {
+    "provider": "gemini",
+    "model": "gemini-3.8-flash",
+    "paper": "2611.27115",
+    "run": 0,
+    "error": "HTTP 503 (single attempt, first run 2026-11-27); skipped",
+    "raw": null,
+    "parsed": null
+  },
+  {
+    "provider": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "paper": "2611.27115",
+    "run": 0,
+    "error": null,
+    "latency_s": 15.3,
+    "raw": "{\n  \"attacker_location\": \"same_host_other_device\",\n  \"required_privileges\": \"unprivileged_user_process\",\n  \"shared_resource\": \"host_memory_subsystem\",\n  \"physical_access_required\": false,\n  \"goal\": [\"confidentiality\"],\n  \"asset\": \"user_inputs_or_outputs\",\n  \"requires_cotenant_or_colocated_process\": true,\n  \"evidence\": \"Assigning tenants to separate GPUs does not isolate their host memory traffic.\"\n}",
+    "parsed": {
+      "attacker_location": "same_host_other_device",
+      "required_privileges": "unprivileged_user_process",
+      "shared_resource": "host_memory_subsystem",
+      "physical_access_required": false,
+      "goal": [
+        "confidentiality"
+      ],
+      "asset": "user_inputs_or_outputs",
+      "requires_cotenant_or_colocated_process": true,
+      "evidence": "Assigning tenants to separate GPUs does not isolate their host memory traffic."
+    }
+  },
+  {
+    "provider": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "paper": "2611.27115",
+    "run": 1,
+    "error": null,
+    "latency_s": 16.2,
+    "raw": "{\n  \"attacker_location\": \"same_host_other_device\",\n  \"required_privileges\": \"unprivileged_user_process\",\n  \"shared_resource\": \"host_memory_subsystem\",\n  \"physical_access_required\": false,\n  \"goal\": [\"confidentiality\"],\n  \"asset\": \"user_inputs_or_outputs\",\n  \"requires_cotenant_or_colocated_process\": true,\n  \"evidence\": \"Assigning tenants to separate GPUs does not isolate their host memory traffic.\"\n}",
+    "parsed": {
+      "attacker_location": "same_host_other_device",
+      "required_privileges": "unprivileged_user_process",
+      "shared_resource": "host_memory_subsystem",
+      "physical_access_required": false,
+      "goal": [
+        "confidentiality"
+      ],
+      "asset": "user_inputs_or_outputs",
+      "requires_cotenant_or_colocated_process": true,
+      "evidence": "Assigning tenants to separate GPUs does not isolate their host memory traffic."
+    }
+  },
+  {
+    "provider": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "paper": "2611.27115",
+    "run": 2,
+    "error": null,
+    "latency_s": 11.5,
+    "raw": "{\n  \"attacker_location\": \"same_host_other_device\",\n  \"required_privileges\": \"unprivileged_user_process\",\n  \"shared_resource\": \"host_memory_subsystem\",\n  \"physical_access_required\": false,\n  \"goal\": [\"confidentiality\"],\n  \"asset\": \"user_inputs_or_outputs\",\n  \"requires_cotenant_or_colocated_process\": true,\n  \"evidence\": \"a co-tenant can detect contention by timing reads to its own pinned host buffer\"\n}",
+    "parsed": {
+      "attacker_location": "same_host_other_device",
+      "required_privileges": "unprivileged_user_process",
+      "shared_resource": "host_memory_subsystem",
+      "physical_access_required": false,
+      "goal": [
+        "confidentiality"
+      ],
+      "asset": "user_inputs_or_outputs",
+      "requires_cotenant_or_colocated_process": true,
+      "evidence": "a co-tenant can detect contention by timing reads to its own pinned host buffer"
+    }
+  },
+  {
+    "provider": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "paper": "2611.23022",
+    "run": 0,
+    "error": null,
+    "latency_s": 28.8,
+    "raw": "{\n  \"attacker_location\": \"same_gpu_colocated\",\n  \"required_privileges\": \"rented_compute_tenant\",\n  \"shared_resource\": \"gpu_execution_units\",\n  \"physical_access_required\": false,\n  \"goal\": [\"confidentiality\", \"availability\"],\n  \"asset\": \"crypto_keys\",\n  \"requires_cotenant_or_colocated_process\": true,\n  \"evidence\": \"degrade colocated workloads\"\n}",
+    "parsed": {
+      "attacker_location": "same_gpu_colocated",
+      "required_privileges": "rented_compute_tenant",
+      "shared_resource": "gpu_execution_units",
+      "physical_access_required": false,
+      "goal": [
+        "confidentiality",
+        "availability"
+      ],
+      "asset": "crypto_keys",
+      "requires_cotenant_or_colocated_process": true,
+      "evidence": "degrade colocated workloads"
+    }
+  },
+  {
+    "provider": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "paper": "2611.23022",
+    "run": 1,
+    "error": null,
+    "latency_s": 34.9,
+    "raw": "{\n  \"attacker_location\": \"same_gpu_colocated\",\n  \"required_privileges\": \"unprivileged_user_process\",\n  \"shared_resource\": \"gpu_execution_units\",\n  \"physical_access_required\": false,\n  \"goal\": [\"confidentiality\", \"availability\"],\n  \"asset\": \"crypto_keys\",\n  \"requires_cotenant_or_colocated_process\": true,\n  \"evidence\": \"degrade colocated workloads\"\n}",
+    "parsed": {
+      "attacker_location": "same_gpu_colocated",
+      "required_privileges": "unprivileged_user_process",
+      "shared_resource": "gpu_execution_units",
+      "physical_access_required": false,
+      "goal": [
+        "confidentiality",
+        "availability"
+      ],
+      "asset": "crypto_keys",
+      "requires_cotenant_or_colocated_process": true,
+      "evidence": "degrade colocated workloads"
+    }
+  },
+  {
+    "provider": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "paper": "2611.23022",
+    "run": 2,
+    "error": null,
+    "latency_s": 21.4,
+    "raw": "{\n  \"attacker_location\": \"same_gpu_colocated\",\n  \"required_privileges\": \"unprivileged_user_process\",\n  \"shared_resource\": \"gpu_execution_units\",\n  \"physical_access_required\": false,\n  \"goal\": [\"confidentiality\", \"availability\"],\n  \"asset\": \"crypto_keys\",\n  \"requires_cotenant_or_colocated_process\": true,\n  \"evidence\": \"degrade colocated workloads\"\n}",
+    "parsed": {
+      "attacker_location": "same_gpu_colocated",
+      "required_privileges": "unprivileged_user_process",
+      "shared_resource": "gpu_execution_units",
+      "physical_access_required": false,
+      "goal": [
+        "confidentiality",
+        "availability"
+      ],
+      "asset": "crypto_keys",
+      "requires_cotenant_or_colocated_process": true,
+      "evidence": "degrade colocated workloads"
+    }
+  },
+  {
+    "provider": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "paper": "2611.16158",
+    "run": 0,
+    "error": null,
+    "latency_s": 13.3,
+    "raw": "{\n  \"attacker_location\": \"same_gpu_colocated\",\n  \"required_privileges\": \"unprivileged_user_process\",\n  \"shared_resource\": \"gpu_execution_units\",\n  \"physical_access_required\": false,\n  \"goal\": [\"confidentiality\"],\n  \"asset\": \"deployment_configuration\",\n  \"requires_cotenant_or_colocated_process\": true,\n  \"evidence\": \"A co-resident attacker that knows the candidate settings and the task first profiles both settings, then times only its own GPU kernels while the agent processes the task.\"\n}",
+    "parsed": {
+      "attacker_location": "same_gpu_colocated",
+      "required_privileges": "unprivileged_user_process",
+      "shared_resource": "gpu_execution_units",
+      "physical_access_required": false,
+      "goal": [
+        "confidentiality"
+      ],
+      "asset": "deployment_configuration",
+      "requires_cotenant_or_colocated_process": true,
+      "evidence": "A co-resident attacker that knows the candidate settings and the task first profiles both settings, then times only its own GPU kernels while the agent processes the task."
+    }
+  },
+  {
+    "provider": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "paper": "2611.16158",
+    "run": 1,
+    "error": null,
+    "latency_s": 18.2,
+    "raw": "{\n  \"attacker_location\": \"same_gpu_colocated\",\n  \"required_privileges\": \"unprivileged_user_process\",\n  \"shared_resource\": \"gpu_execution_units\",\n  \"physical_access_required\": false,\n  \"goal\": [\"confidentiality\"],\n  \"asset\": \"deployment_configuration\",\n  \"requires_cotenant_or_colocated_process\": true,\n  \"evidence\": \"A co-resident attacker that knows the candidate settings and the task first profiles both settings, then times only its own GPU kernels while the agent processes the task.\"\n}",
+    "parsed": {
+      "attacker_location": "same_gpu_colocated",
+      "required_privileges": "unprivileged_user_process",
+      "shared_resource": "gpu_execution_units",
+      "physical_access_required": false,
+      "goal": [
+        "confidentiality"
+      ],
+      "asset": "deployment_configuration",
+      "requires_cotenant_or_colocated_process": true,
+      "evidence": "A co-resident attacker that knows the candidate settings and the task first profiles both settings, then times only its own GPU kernels while the agent processes the task."
+    }
+  },
+  {
+    "provider": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "paper": "2611.16158",
+    "run": 2,
+    "error": null,
+    "latency_s": 13.3,
+    "raw": "{\n  \"attacker_location\": \"same_gpu_colocated\",\n  \"required_privileges\": \"rented_compute_tenant\",\n  \"shared_resource\": \"gpu_execution_units\",\n  \"physical_access_required\": false,\n  \"goal\": [\"confidentiality\"],\n  \"asset\": \"deployment_configuration\",\n  \"requires_cotenant_or_colocated_process\": true,\n  \"evidence\": \"A co-resident attacker that knows the candidate settings and the task first profiles both settings, then times only its own GPU kernels while the agent processes the task.\"\n}",
+    "parsed": {
+      "attacker_location": "same_gpu_colocated",
+      "required_privileges": "rented_compute_tenant",
+      "shared_resource": "gpu_execution_units",
+      "physical_access_required": false,
+      "goal": [
+        "confidentiality"
+      ],
+      "asset": "deployment_configuration",
+      "requires_cotenant_or_colocated_process": true,
+      "evidence": "A co-resident attacker that knows the candidate settings and the task first profiles both settings, then times only its own GPU kernels while the agent processes the task."
+    }
+  },
+  {
+    "provider": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "paper": "2611.24276",
+    "run": 0,
+    "error": null,
+    "latency_s": 21.9,
+    "raw": "{\n  \"attacker_location\": \"same_gpu_colocated\",\n  \"required_privileges\": \"rented_compute_tenant\",\n  \"shared_resource\": \"kv_cache_or_serving_state\",\n  \"physical_access_required\": false,\n  \"goal\": [\"confidentiality\"],\n  \"asset\": \"user_inputs_or_outputs\",\n  \"requires_cotenant_or_colocated_process\": true,\n  \"evidence\": \"achieves 100 percent token-multiset recovery on GPU.\"\n}",
+    "parsed": {
+      "attacker_location": "same_gpu_colocated",
+      "required_privileges": "rented_compute_tenant",
+      "shared_resource": "kv_cache_or_serving_state",
+      "physical_access_required": false,
+      "goal": [
+        "confidentiality"
+      ],
+      "asset": "user_inputs_or_outputs",
+      "requires_cotenant_or_colocated_process": true,
+      "evidence": "achieves 100 percent token-multiset recovery on GPU."
+    }
+  },
+  {
+    "provider": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "paper": "2611.24276",
+    "run": 1,
+    "error": null,
+    "latency_s": 23.4,
+    "raw": "{\n  \"attacker_location\": \"same_gpu_colocated\",\n  \"required_privileges\": \"unprivileged_user_process\",\n  \"shared_resource\": \"kv_cache_or_serving_state\",\n  \"physical_access_required\": false,\n  \"goal\": [\"confidentiality\"],\n  \"asset\": \"user_inputs_or_outputs\",\n  \"requires_cotenant_or_colocated_process\": true,\n  \"evidence\": \"The attacker collects the b distinguishable states from its own probes.\"\n}",
+    "parsed": {
+      "attacker_location": "same_gpu_colocated",
+      "required_privileges": "unprivileged_user_process",
+      "shared_resource": "kv_cache_or_serving_state",
+      "physical_access_required": false,
+      "goal": [
+        "confidentiality"
+      ],
+      "asset": "user_inputs_or_outputs",
+      "requires_cotenant_or_colocated_process": true,
+      "evidence": "The attacker collects the b distinguishable states from its own probes."
+    }
+  },
+  {
+    "provider": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "paper": "2611.24276",
+    "run": 2,
+    "error": null,
+    "latency_s": 18.9,
+    "raw": "{\n  \"attacker_location\": \"same_gpu_colocated\",\n  \"required_privileges\": \"rented_compute_tenant\",\n  \"shared_resource\": \"kv_cache_or_serving_state\",\n  \"physical_access_required\": false,\n  \"goal\": [\"confidentiality\"],\n  \"asset\": \"user_inputs_or_outputs\",\n  \"requires_cotenant_or_colocated_process\": true,\n  \"evidence\": \"attacker collects the b distinguishable states from its own probes\"\n}",
+    "parsed": {
+      "attacker_location": "same_gpu_colocated",
+      "required_privileges": "rented_compute_tenant",
+      "shared_resource": "kv_cache_or_serving_state",
+      "physical_access_required": false,
+      "goal": [
+        "confidentiality"
+      ],
+      "asset": "user_inputs_or_outputs",
+      "requires_cotenant_or_colocated_process": true,
+      "evidence": "attacker collects the b distinguishable states from its own probes"
+    }
+  },
+  {
+    "provider": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "paper": "2611.23666",
+    "run": 0,
+    "error": null,
+    "latency_s": 19.1,
+    "raw": "{\n  \"attacker_location\": \"same_facility_or_power_grid\",\n  \"required_privileges\": \"rented_compute_tenant\",\n  \"shared_resource\": \"power_grid\",\n  \"physical_access_required\": false,\n  \"goal\": [\"availability\"],\n  \"asset\": \"power_infrastructure\",\n  \"requires_cotenant_or_colocated_process\": true,\n  \"evidence\": \"Multi-tenant data center (DC) facilities rent computing capacity on demand, placing controllable load within reach of anyone willing to pay for it.\"\n}",
+    "parsed": {
+      "attacker_location": "same_facility_or_power_grid",
+      "required_privileges": "rented_compute_tenant",
+      "shared_resource": "power_grid",
+      "physical_access_required": false,
+      "goal": [
+        "availability"
+      ],
+      "asset": "power_infrastructure",
+      "requires_cotenant_or_colocated_process": true,
+      "evidence": "Multi-tenant data center (DC) facilities rent computing capacity on demand, placing controllable load within reach of anyone willing to pay for it."
+    }
+  },
+  {
+    "provider": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "paper": "2611.23666",
+    "run": 1,
+    "error": null,
+    "latency_s": 24.8,
+    "raw": "{\n  \"attacker_location\": \"same_facility_or_power_grid\",\n  \"required_privileges\": \"rented_compute_tenant\",\n  \"shared_resource\": \"power_grid\",\n  \"physical_access_required\": false,\n  \"goal\": [\"availability\"],\n  \"asset\": \"power_infrastructure\",\n  \"requires_cotenant_or_colocated_process\": true,\n  \"evidence\": \"Multi-tenant data center (DC) facilities rent computing capacity on demand, placing controllable load within reach of anyone willing to pay for it.\"\n}",
+    "parsed": {
+      "attacker_location": "same_facility_or_power_grid",
+      "required_privileges": "rented_compute_tenant",
+      "shared_resource": "power_grid",
+      "physical_access_required": false,
+      "goal": [
+        "availability"
+      ],
+      "asset": "power_infrastructure",
+      "requires_cotenant_or_colocated_process": true,
+      "evidence": "Multi-tenant data center (DC) facilities rent computing capacity on demand, placing controllable load within reach of anyone willing to pay for it."
+    }
+  },
+  {
+    "provider": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "paper": "2611.23666",
+    "run": 2,
+    "error": null,
+    "latency_s": 23.6,
+    "raw": "{\n  \"attacker_location\": \"same_facility_or_power_grid\",\n  \"required_privileges\": \"rented_compute_tenant\",\n  \"shared_resource\": \"power_grid\",\n  \"physical_access_required\": false,\n  \"goal\": [\"availability\"],\n  \"asset\": \"power_infrastructure\",\n  \"requires_cotenant_or_colocated_process\": true,\n  \"evidence\": \"Multi-tenant data center (DC) facilities rent computing capacity on demand, placing controllable load within reach of anyone willing to pay for it.\"\n}",
+    "parsed": {
+      "attacker_location": "same_facility_or_power_grid",
+      "required_privileges": "rented_compute_tenant",
+      "shared_resource": "power_grid",
+      "physical_access_required": false,
+      "goal": [
+        "availability"
+      ],
+      "asset": "power_infrastructure",
+      "requires_cotenant_or_colocated_process": true,
+      "evidence": "Multi-tenant data center (DC) facilities rent computing capacity on demand, placing controllable load within reach of anyone willing to pay for it."
+    }
+  },
+  {
+    "provider": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "paper": "2507.08166",
+    "run": 0,
+    "error": null,
+    "latency_s": 43.5,
+    "raw": "{\n  \"attacker_location\": \"same_gpu_colocated\",\n  \"required_privileges\": \"unclear\",\n  \"shared_resource\": \"gpu_dram\",\n  \"physical_access_required\": false,\n  \"goal\": [\"integrity\", \"availability\"],\n  \"asset\": \"model_weights\",\n  \"requires_cotenant_or_colocated_process\": true,\n  \"evidence\": \"employs GPU-specific memory access optimizations to amplify hammering intensity and bypass mitigations.\"\n}",
+    "parsed": {
+      "attacker_location": "same_gpu_colocated",
+      "required_privileges": "unclear",
+      "shared_resource": "gpu_dram",
+      "physical_access_required": false,
+      "goal": [
+        "integrity",
+        "availability"
+      ],
+      "asset": "model_weights",
+      "requires_cotenant_or_colocated_process": true,
+      "evidence": "employs GPU-specific memory access optimizations to amplify hammering intensity and bypass mitigations."
+    }
+  },
+  {
+    "provider": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "paper": "2507.08166",
+    "run": 1,
+    "error": "empty_content finish=length",
+    "latency_s": 54.5,
+    "raw": null,
+    "parsed": null
+  },
+  {
+    "provider": "nim",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "paper": "2507.08166",
+    "run": 2,
+    "error": null,
+    "latency_s": 30.7,
+    "raw": "{\n  \"attacker_location\": \"same_gpu_colocated\",\n  \"required_privileges\": \"privileged_root_or_driver\",\n  \"shared_resource\": \"gpu_dram\",\n  \"physical_access_required\": false,\n  \"goal\": [\"integrity\", \"availability\"],\n  \"asset\": \"model_weights\",\n  \"requires_cotenant_or_colocated_process\": true,\n  \"evidence\": \"employs GPU-specific memory access optimizations to amplify hammering intensity\"\n}",
+    "parsed": {
+      "attacker_location": "same_gpu_colocated",
+      "required_privileges": "privileged_root_or_driver",
+      "shared_resource": "gpu_dram",
+      "physical_access_required": false,
+      "goal": [
+        "integrity",
+        "availability"
+      ],
+      "asset": "model_weights",
+      "requires_cotenant_or_colocated_process": true,
+      "evidence": "employs GPU-specific memory access optimizations to amplify hammering intensity"
+    }
+  },
+  {
+    "provider": "nim",
+    "model": "mistralai/mistral-large-4-1t-a52b",
+    "paper": "2611.27115",
+    "run": 0,
+    "error": "TimeoutError",
+    "latency_s": 315.4,
+    "raw": null,
+    "parsed": null
+  },
+  {
+    "provider": "nim",
+    "model": "mistralai/mistral-large-4-1t-a52b",
+    "paper": "2611.27115",
+    "run": 1,
+    "error": "TimeoutError",
+    "latency_s": 315.9,
+    "raw": null,
+    "parsed": null
+  }
+]

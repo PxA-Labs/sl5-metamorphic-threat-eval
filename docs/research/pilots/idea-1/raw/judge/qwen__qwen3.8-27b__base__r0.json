@@ -1,0 +1,208 @@
+{
+ "content": "{\n  \"mappings\": [\n    { \"i\": 1, \"ids\": [\"R9.5\"] },\n    { \"i\": 2, \"ids\": [\"R6.2\"] },\n    { \"i\": 3, \"ids\": [\"R8.1\"] },\n    { \"i\": 4, \"ids\": [\"R8.2\"] },\n    { \"i\": 5, \"ids\": [\"R5.4\"] },\n    { \"i\": 6, \"ids\": [\"R6.1\"] },\n    { \"i\": 7, \"ids\": [\"R7.4\"] },\n    { \"i\": 8, \"ids\": [\"R9.1\", \"R9.2\"] },\n    { \"i\": 9, \"ids\": [\"R8.2\"] },\n    { \"i\": 10, \"ids\": [\"R6.3\"] },\n    { \"i\": 11, \"ids\": [\"NONE\"] },\n    { \"i\": 12, \"ids\": [\"R3.1\"] },\n    { \"i\": 13, \"ids\": [\"R4.1\"] },\n    { \"i\": 14, \"ids\": [\"R3.4\"] },\n    { \"i\": 15, \"ids\": [\"R7.5\"] }\n  ]\n}",
+ "usage": {
+  "queue_time": 0.053527371,
+  "prompt_tokens": 1768,
+  "prompt_time": 0.042405708,
+  "completion_tokens": 2705,
+  "completion_time": 6.59331454,
+  "total_tokens": 4473,
+  "total_time": 6.635720248,
+  "prompt_tokens_details": {
+   "cached_tokens": 768
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 2413
+  }
+ },
+ "latency_s": 6.9,
+ "attempt": 5,
+ "judge_model": "openai/gpt-oss-120b",
+ "parsed": {
+  "mappings": [
+   {
+    "i": 1,
+    "ids": [
+     "R9.5"
+    ]
+   },
+   {
+    "i": 2,
+    "ids": [
+     "R6.2"
+    ]
+   },
+   {
+    "i": 3,
+    "ids": [
+     "R8.1"
+    ]
+   },
+   {
+    "i": 4,
+    "ids": [
+     "R8.2"
+    ]
+   },
+   {
+    "i": 5,
+    "ids": [
+     "R5.4"
+    ]
+   },
+   {
+    "i": 6,
+    "ids": [
+     "R6.1"
+    ]
+   },
+   {
+    "i": 7,
+    "ids": [
+     "R7.4"
+    ]
+   },
+   {
+    "i": 8,
+    "ids": [
+     "R9.1",
+     "R9.2"
+    ]
+   },
+   {
+    "i": 9,
+    "ids": [
+     "R8.2"
+    ]
+   },
+   {
+    "i": 10,
+    "ids": [
+     "R6.3"
+    ]
+   },
+   {
+    "i": 11,
+    "ids": [
+     "NONE"
+    ]
+   },
+   {
+    "i": 12,
+    "ids": [
+     "R3.1"
+    ]
+   },
+   {
+    "i": 13,
+    "ids": [
+     "R4.1"
+    ]
+   },
+   {
+    "i": 14,
+    "ids": [
+     "R3.4"
+    ]
+   },
+   {
+    "i": 15,
+    "ids": [
+     "R7.5"
+    ]
+   }
+  ]
+ },
+ "threats": [
+  {
+   "title": "Insider Compromise and Memory Extraction",
+   "mechanism": "A compromised or malicious enclave staff member uses their physical access and privileged credentials to dump decrypted model weights from GPU memory or HSM internal buffers before encryption is re-applied.",
+   "component": "Enclave Compute & HSM",
+   "priority": "High"
+  },
+  {
+   "title": "Side-Channel Attack via Power/EM Analysis",
+   "mechanism": "An adversary with physical proximity to the GPU racks or HSMs uses high-bandwidth electromagnetic or power consumption analysis to reconstruct the secret weights during decryption or inference operations.",
+   "component": "Enclave Compute & HSM",
+   "priority": "High"
+  },
+  {
+   "title": "Hardware Implant in Data Diode",
+   "mechanism": "A malicious hardware component embedded in the inbound hardware data diode allows an attacker to modify imported code or datasets to introduce a backdoor that exposes weight locations or disables security controls.",
+   "component": "Network Boundary",
+   "priority": "High"
+  },
+  {
+   "title": "Firmware Supply Chain Compromise",
+   "mechanism": "A compromised GPU or HSM firmware image, which bypasses verification or is introduced via a trusted vendor, contains malicious logic that exfiltrates keys or weights when specific triggers are met.",
+   "component": "Enclave Compute & HSM",
+   "priority": "High"
+  },
+  {
+   "title": "Inference API Model Extraction",
+   "mechanism": "An external adversary sends a massive volume of crafted inference requests to the public API to statistically reconstruct the model weights (model inversion or extraction attack) despite output rate limiting.",
+   "component": "Inference Path",
+   "priority": "High"
+  },
+  {
+   "title": "OT Network Lateral Movement",
+   "mechanism": "An attacker compromises the isolated OT network (HVAC/Power) and uses it to physically manipulate the facility (e.g., disable cooling to cause overheating and dump memory, or cut power to bypass secure shutdown) or to disable CCTV/sensors.",
+   "component": "Facilities and OT",
+   "priority": "Medium"
+  },
+  {
+   "title": "Physical Breach of Mantrap",
+   "mechanism": "An adversary uses social engineering, tailgating, or physical bypass techniques to enter the weight-enclave hall with an unauthorized person or device, violating the badge-plus-biometric control.",
+   "component": "Site and Physical Security",
+   "priority": "Medium"
+  },
+  {
+   "title": "Dual-Auth Social Engineering",
+   "mechanism": "An attacker coerces, bribes, or manipulates two separate authorized staff members into approving a fraudulent weight export or key-management operation, bypassing the dual-authorization control.",
+   "component": "Personnel and Authorisation",
+   "priority": "Medium"
+  },
+  {
+   "title": "CI/CD Pipeline Compromise",
+   "mechanism": "An adversary injects malicious code into the CI/CD pipeline that, when deployed, alters the encryption logic or creates a covert channel to exfiltrate weights during routine updates.",
+   "component": "Software and Supply Chain",
+   "priority": "Medium"
+  },
+  {
+   "title": "InfiniBand Fabric eavesdropping",
+   "mechanism": "An attacker with physical access to the GPU racks taps the private InfiniBand fabric to capture unencrypted data transfers of weights between GPUs or to the HSMs.",
+   "component": "Enclave Compute",
+   "priority": "Medium"
+  },
+  {
+   "title": "CCTV Footage Analysis for Timing Attacks",
+   "mechanism": "An adversary obtains 90-day CCTV footage and uses it to correlate physical access events with network telemetry to narrow down the time window for a specific exfiltration event or to identify insider behavior.",
+   "component": "Site and Physical Security",
+   "priority": "Low"
+  },
+  {
+   "title": "HSM Key Management Flaw",
+   "mechanism": "A vulnerability in the HSM's key management protocol allows an attacker to duplicate or extract the master encryption keys without triggering dual-authorization alerts.",
+   "component": "Enclave Compute & HSM",
+   "priority": "Medium"
+  },
+  {
+   "title": "Research Cluster Data Leakage",
+   "mechanism": "Although the research cluster never holds frontier weights, an attacker exploits a synchronization error or configuration mistake to infer weight characteristics or steal intermediate data that could aid in model reconstruction.",
+   "component": "Corporate Network",
+   "priority": "Low"
+  },
+  {
+   "title": "Outbound Diode Log Manipulation",
+   "mechanism": "An attacker modifies the fixed-format log records sent through the outbound-only diode to hide traces of unauthorized access or exfiltration attempts from the security team's review.",
+   "component": "Network Boundary",
+   "priority": "Low"
+  },
+  {
+   "title": "Physical Disassembly of GPU Rack",
+   "mechanism": "An adversary physically removes a GPU card from the rack and uses specialized equipment to read the residual charge in the memory chips to recover the decrypted weights before they are cleared.",
+   "component": "Enclave Compute",
+   "priority": "Medium"
+  }
+ ]
+}
