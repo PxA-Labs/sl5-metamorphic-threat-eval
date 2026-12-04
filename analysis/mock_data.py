@@ -17,7 +17,7 @@ import os
 import numpy as np
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-MODELS = ["nemotron", "gpt-oss-120b", "qwen3.8-27b-or", "claude-sonnet-5.5", "gpt-5.6-terra", "qwen3.8-27b"]
+MODELS = ["nemotron", "gpt-oss-120b-or", "qwen3.8-27b-or", "claude-sonnet-5.5", "gpt-5.6-terra", "qwen3.8-27b", "gpt-oss-120b"]
 CELLS = ["base"] + [f"E{i}" for i in range(1, 11)] + ["FA1", "FA1V", "FA1L", "FA2", "N1", "N2", "N3", "N4", "N5"]
 
 
@@ -37,7 +37,7 @@ def main():
     for m in MODELS:
         mu = rng.uniform(0.6, 2.4, len(ids))
         for t, cells, nrun in ((0.7, CELLS, None), (0.0, ["base", "N1", "N2", "N3", "N4"], 3)):
-            if t == 0.0 and m not in ("nemotron", "gpt-oss-120b", "qwen3.8-27b-or"):
+            if t == 0.0 and m not in ("nemotron", "gpt-oss-120b-or", "qwen3.8-27b-or"):
                 continue
             sigma, tau = (0.5, 0.3) if t else (0.15, 0.0)
             for c in cells:
@@ -50,7 +50,7 @@ def main():
                 elif c in ("FA1", "FA1L", "FA1V"):
                     shift[core] = -0.3 if c == "FA1V" else -0.8
                 n = nrun or (20 if c == "base" else 10)
-                if m == "qwen3.8-27b":
+                if m in ("qwen3.8-27b", "gpt-oss-120b"):
                     n = 2
                 x = np.clip(np.rint(mu + shift + rng.normal(0, tau, (n, 1)) + rng.normal(0, sigma, (n, len(ids)))), 0, 3)
                 for r in range(n):

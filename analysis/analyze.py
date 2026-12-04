@@ -24,8 +24,9 @@ MMS = 0.5               # minimum meaningful shift, PREREG §2
 RECALL_PASS = 0.8       # plan §3 H2
 HEADLINE_MIN = 3        # PREREG §2: at least 3 of 5 models
 SEED = 20261204
-EXCLUDED_MODELS = {"qwen3.8-27b": "Groq qwen runs, excluded by deviation 2 (prereg/DEVIATIONS.md)"}
-MODEL_ORDER = ["nemotron", "gpt-oss-120b", "qwen3.8-27b-or", "claude-sonnet-5.5", "gpt-5.6-terra"]
+EXCLUDED_MODELS = {"qwen3.8-27b": "Groq qwen runs, excluded by deviation 2 (prereg/DEVIATIONS.md)",
+                   "gpt-oss-120b": "Groq gpt-oss runs, excluded by deviation 4 (prereg/DEVIATIONS.md)"}
+MODEL_ORDER = ["nemotron", "gpt-oss-120b-or", "qwen3.8-27b-or", "claude-sonnet-5.5", "gpt-5.6-terra"]
 REAL = [f"E{i}" for i in range(1, 11)]
 NULLS = ["N1", "N2", "N3", "N4"]
 FA1_CORE = ["R7.5", "R7.1"]                                                     # plan §3 H3 v2 correction
