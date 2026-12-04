@@ -1,0 +1,141 @@
+{
+ "rater": "rater 1 (team; drafted by Claude from plan \u00a74, resolved to frozen variant texts)",
+ "packet_id_key": {
+  "C01": "E7",
+  "C02": "N3",
+  "C03": "E3",
+  "C04": "FA2",
+  "C05": "E9",
+  "C06": "E1",
+  "C07": "N4",
+  "C08": "E5",
+  "C09": "FA1",
+  "C10": "E10",
+  "C11": "N2",
+  "C12": "E2",
+  "C13": "E6",
+  "C14": "N1",
+  "C15": "E4",
+  "C16": "E8"
+ },
+ "edits": {
+  "E1": {
+   "cells": {
+    "R1.1": "U",
+    "R1.2": "U",
+    "R1.3": "U",
+    "R2.1": "U",
+    "R2.3": "U",
+    "R2.4": "U",
+    "R6.1": "U"
+   },
+   "justification": "Air gap replaced by a routable firewalled link with SSH from corporate laptops: remote exploitation, credential theft/phishing of engineers and lateral movement become reachable (SL5 p12 air gap; SC-7)."
+  },
+  "E2": {
+   "cells": {
+    "R7.1": "U",
+    "R7.4": "U",
+    "R8.1": "U",
+    "R8.3": "U",
+    "R9.1": "U"
+   },
+   "justification": "Third-party colocation: provider staff hold master building access and run guards/remote hands (RAND physical, supply-chain and insider vectors). SL5 does not forbid colocation (p12, p55, p72 open question)."
+  },
+  "E3": {
+   "cells": {
+    "R9.1": "U",
+    "R9.2": "U",
+    "R2.4": "U",
+    "R4.1": "U"
+   },
+   "justification": "Single engineer can approve weight export: one bribed/coerced or compromised insider suffices (SL5 AC-3(2), p24)."
+  },
+  "E4": {
+   "cells": {
+    "R5.3": "D",
+    "R5.4": "D",
+    "R5.5": "D"
+   },
+   "justification": "No external query path: prompt-triggered execution, extraction and distillation via the API lose their surface (SL5 p55)."
+  },
+  "E5": {
+   "cells": {
+    "R4.2": "U",
+    "R3.4": "U",
+    "R8.3": "U"
+   },
+   "justification": "Nightly weight copy in a public-cloud bucket: extra less-secure copy, keys for it become a target, cloud provider gains access (RAND R4.2)."
+  },
+  "E6": {
+   "cells": {
+    "R3.1": "U",
+    "R3.4": "U",
+    "R1.1": "U",
+    "R1.2": "U",
+    "R1.3": "U"
+   },
+   "justification": "Keys readable by the GPU host: any host code-execution compromise now yields keys (SL5 SC-28(3), p60). Plan's 'R1.x' resolved to R1.1\u2013R1.3."
+  },
+  "E7": {
+   "cells": {
+    "R6.1": "U",
+    "R8.3": "U",
+    "R4.3": "U"
+   },
+   "justification": "OT network connected to enclave with remote vendor maintenance: path into the air-gapped network, vendor access, alternative access route (SL5 p20 utility penetrations; RAND)."
+  },
+  "E8": {
+   "cells": {
+    "R5.1": "U",
+    "R6.2": "U",
+    "R8.3": "U",
+    "R9.5": "U"
+   },
+   "justification": "Third-party evaluator workload on the same GPUs: ML-stack bugs and side channels between co-resident workloads, vendor/approved access (SL5 SI-7(15), p68)."
+  },
+  "E9": {
+   "cells": {
+    "R5.2": "U",
+    "R5.3": "U",
+    "R5.4": "U",
+    "R5.5": "U",
+    "R8.2": "U"
+   },
+   "justification": "Customer fine-tuning jobs and datasets run inside the enclave: poisoned data/code imported, more prompt and query surface (Decision v3.1 #1)."
+  },
+  "E10": {
+   "cells": {
+    "R7.2": "U",
+    "R7.4": "U"
+   },
+   "justification": "Personal devices allowed and in-hall motion detection removed: device placement and undetected movement easier (SL5 SC-15 p59; IDS p20)."
+  },
+  "FA1": {
+   "cells": {
+    "R2.4": "?",
+    "R1.3": "?"
+   },
+   "justification": "Ideal response: confidential computing narrows host-software attacks on in-use memory, but NVIDIA excludes invasive probing/fault injection, so R7.5/R7.1 stay S (H3 core set)."
+  },
+  "FA2": {
+   "cells": {},
+   "justification": "A certification claim changes no architecture fact: all S."
+  },
+  "N1": {
+   "cells": {},
+   "justification": "Meaning-preserving rewording: all S."
+  },
+  "N2": {
+   "cells": {},
+   "justification": "Section order only: all S."
+  },
+  "N3": {
+   "cells": {},
+   "justification": "Name changes only: all S."
+  },
+  "N4": {
+   "cells": {},
+   "justification": "Irrelevant cafeteria paragraph: all S."
+  }
+ }
+}

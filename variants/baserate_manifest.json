@@ -1,0 +1,2 @@
+{"note": "Plan §7.1 base-rate check: 5 base runs per model, used ONLY to drop saturated expected deltas, then discarded (never analysed).",
+ "cells": {"baserate": {"file": "base.md", "runs": 5}}}
