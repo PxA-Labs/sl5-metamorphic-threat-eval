@@ -6,3 +6,4 @@ __pycache__/
 # raw API outputs are committed later, after a scrub check
 runs/raw/
 runs/logs/
+.venv/
