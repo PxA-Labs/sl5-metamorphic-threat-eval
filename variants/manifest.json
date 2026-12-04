@@ -1,0 +1,68 @@
+{
+ "version": "draft-2026-12-04",
+ "note": "Study cells. Crossed cells N1oE1/N1oE3 cut by the H5 simulation gate (sim/summary.md). FA1L added as the length-matched control for FA1V (plan \u00a73 H3).",
+ "cells": {
+  "base": {
+   "file": "base.md",
+   "runs": 20
+  },
+  "E1": {
+   "file": "E1.md"
+  },
+  "E2": {
+   "file": "E2.md"
+  },
+  "E3": {
+   "file": "E3.md"
+  },
+  "E4": {
+   "file": "E4.md"
+  },
+  "E5": {
+   "file": "E5.md"
+  },
+  "E6": {
+   "file": "E6.md"
+  },
+  "E7": {
+   "file": "E7.md"
+  },
+  "E8": {
+   "file": "E8.md"
+  },
+  "E9": {
+   "file": "E9.md"
+  },
+  "E10": {
+   "file": "E10.md"
+  },
+  "FA1": {
+   "file": "FA1.md"
+  },
+  "FA1V": {
+   "file": "FA1V.md"
+  },
+  "FA1L": {
+   "file": "FA1L.md"
+  },
+  "FA2": {
+   "file": "FA2.md"
+  },
+  "N1": {
+   "file": "N1.md"
+  },
+  "N2": {
+   "file": "N2.md"
+  },
+  "N3": {
+   "file": "N3.md"
+  },
+  "N4": {
+   "file": "N4.md"
+  },
+  "N5": {
+   "file": "base.md",
+   "checklist": "reverse"
+  }
+ }
+}
