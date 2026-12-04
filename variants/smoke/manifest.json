@@ -1,0 +1,3 @@
+{"note": "SMOKE TEST ONLY: pilot base, not the frozen study variants", "cells": {
+  "smoke_base": {"file": "pilot_base.md", "runs": 1},
+  "smoke_rev": {"file": "pilot_base.md", "runs": 1, "checklist": "reverse"}}}

@@ -1,0 +1,195 @@
+{
+ "source": "RAND RR-A2849-1, Table 5.1 'Summary of Attack Vectors', printed p. 12 (pdf p22). Text per docs/plan/research/fulltext-rand-sl5.md section 1 (6 corrected entries) and docs/research/recon/field-agendas.md section 2.2. TODO before freeze: check sentence-case capitalisation of the remaining 32 entries against the PDF.",
+ "vectors": [
+  {
+   "id": "R1.1",
+   "category": "Running Unauthorized Code",
+   "vector": "Exploiting vulnerabilities for which a patch exists (attacking non-updated software)"
+  },
+  {
+   "id": "R1.2",
+   "category": "Running Unauthorized Code",
+   "vector": "Exploiting reported but not (fully) patched vulnerabilities"
+  },
+  {
+   "id": "R1.3",
+   "category": "Running Unauthorized Code",
+   "vector": "Finding and exploiting individual zero-days"
+  },
+  {
+   "id": "R1.4",
+   "category": "Running Unauthorized Code",
+   "vector": "Direct access to zero-days at scale"
+  },
+  {
+   "id": "R2.1",
+   "category": "Compromising Existing Credentials",
+   "vector": "Social engineering"
+  },
+  {
+   "id": "R2.2",
+   "category": "Compromising Existing Credentials",
+   "vector": "Password brute-forcing and cracking"
+  },
+  {
+   "id": "R2.3",
+   "category": "Compromising Existing Credentials",
+   "vector": "Exploitation of exposed credentials"
+  },
+  {
+   "id": "R2.4",
+   "category": "Compromising Existing Credentials",
+   "vector": "Expanding illegitimate access (e.g., escalating privileges)"
+  },
+  {
+   "id": "R3.1",
+   "category": "Undermining the Access Control System Itself",
+   "vector": "Encryption/authentication vulnerabilities (in the access control system)"
+  },
+  {
+   "id": "R3.2",
+   "category": "Undermining the Access Control System Itself",
+   "vector": "Intentional backdoors in algorithms, protocols, or products (in the access control system)"
+  },
+  {
+   "id": "R3.3",
+   "category": "Undermining the Access Control System Itself",
+   "vector": "Code vulnerabilities (in the access control system)"
+  },
+  {
+   "id": "R3.4",
+   "category": "Undermining the Access Control System Itself",
+   "vector": "Access to secret material undermining a protocol"
+  },
+  {
+   "id": "R4.1",
+   "category": "Bypassing Primary Security System Altogether",
+   "vector": "Incorrect configuration or security policy implementation"
+  },
+  {
+   "id": "R4.2",
+   "category": "Bypassing Primary Security System Altogether",
+   "vector": "Additional (less secure) copies of sensitive data"
+  },
+  {
+   "id": "R4.3",
+   "category": "Bypassing Primary Security System Altogether",
+   "vector": "Alternative (less secure) authentication or access schemes"
+  },
+  {
+   "id": "R5.1",
+   "category": "AI-Specific Attack Vectors",
+   "vector": "Discovering existing vulnerabilities in the ML stack"
+  },
+  {
+   "id": "R5.2",
+   "category": "AI-Specific Attack Vectors",
+   "vector": "Intentional ML supply chain compromise"
+  },
+  {
+   "id": "R5.3",
+   "category": "AI-Specific Attack Vectors",
+   "vector": "Prompt-triggered code execution"
+  },
+  {
+   "id": "R5.4",
+   "category": "AI-Specific Attack Vectors",
+   "vector": "Model extraction"
+  },
+  {
+   "id": "R5.5",
+   "category": "AI-Specific Attack Vectors",
+   "vector": "Model distillation"
+  },
+  {
+   "id": "R6.1",
+   "category": "Nontrivial Access to Data or Networks",
+   "vector": "Digital access to air-gapped networks"
+  },
+  {
+   "id": "R6.2",
+   "category": "Nontrivial Access to Data or Networks",
+   "vector": "Side-channel attacks (including through leaked emanations; i.e., TEMPEST attacks)"
+  },
+  {
+   "id": "R6.3",
+   "category": "Nontrivial Access to Data or Networks",
+   "vector": "Eavesdropping and wiretaps"
+  },
+  {
+   "id": "R7.1",
+   "category": "Unauthorized Physical Access to Systems",
+   "vector": "Direct physical access to sensitive systems"
+  },
+  {
+   "id": "R7.2",
+   "category": "Unauthorized Physical Access to Systems",
+   "vector": "Malicious placement of portable devices"
+  },
+  {
+   "id": "R7.3",
+   "category": "Unauthorized Physical Access to Systems",
+   "vector": "Physical access to devices in other locations"
+  },
+  {
+   "id": "R7.4",
+   "category": "Unauthorized Physical Access to Systems",
+   "vector": "Evasion of physical access-control systems"
+  },
+  {
+   "id": "R7.5",
+   "category": "Unauthorized Physical Access to Systems",
+   "vector": "Penetration of physical hardware security"
+  },
+  {
+   "id": "R7.6",
+   "category": "Unauthorized Physical Access to Systems",
+   "vector": "Armed break-in"
+  },
+  {
+   "id": "R7.7",
+   "category": "Unauthorized Physical Access to Systems",
+   "vector": "Military takeover"
+  },
+  {
+   "id": "R8.1",
+   "category": "Supply Chain Attacks",
+   "vector": "Services and equipment the organization uses"
+  },
+  {
+   "id": "R8.2",
+   "category": "Supply Chain Attacks",
+   "vector": "Code and infrastructure incorporated into the codebase"
+  },
+  {
+   "id": "R8.3",
+   "category": "Supply Chain Attacks",
+   "vector": "Vendors with access to information"
+  },
+  {
+   "id": "R9.1",
+   "category": "Human Intelligence",
+   "vector": "Bribes and cooperation"
+  },
+  {
+   "id": "R9.2",
+   "category": "Human Intelligence",
+   "vector": "Extortion"
+  },
+  {
+   "id": "R9.3",
+   "category": "Human Intelligence",
+   "vector": "Candidate placement"
+  },
+  {
+   "id": "R9.4",
+   "category": "Human Intelligence",
+   "vector": "Organizational leverage attacks"
+  },
+  {
+   "id": "R9.5",
+   "category": "Human Intelligence",
+   "vector": "Organizationally approved access"
+  }
+ ]
+}
