@@ -35,7 +35,11 @@ MODELS = {
                      "max_tokens": 8000, "min_interval_s": 36, "timeout_s": 120},
     "qwen3.8-27b": {"provider": "groq", "model": "qwen/qwen3.8-27b",
                     "extra": {"reasoning_effort": "none"},
-                    "max_tokens": 6000, "min_interval_s": 36, "timeout_s": 120},
+                    "max_tokens": 3500, "min_interval_s": 36, "timeout_s": 120},
+    # Deviation 2 (prereg/DEVIATIONS.md): Groq caps qwen at 1,000 output tokens/min, below one response.
+    "qwen3.8-27b-or": {"provider": "openrouter", "model": "qwen/qwen3.8-27b",
+                       "extra": {"usage": {"include": True}, "reasoning": {"enabled": False}},
+                       "max_tokens": 6000, "min_interval_s": 1, "timeout_s": 180},
     "claude-sonnet-5.5": {"provider": "openrouter", "model": "anthropic/claude-sonnet-5.5",
                           "extra": {"usage": {"include": True}},
                           "max_tokens": 6000, "min_interval_s": 1, "timeout_s": 180},
