@@ -26,7 +26,7 @@ def main():
     R = json.load(open(os.path.join(a.out, "results.json")))
     F = json.load(open(os.path.join(a.out, "followup.json")))
     models = list(R["models"])
-    fig, ax = plt.subplots(figsize=(7.5, 3.8))
+    fig, ax = plt.subplots(figsize=(7.5, 3.1))
     for i, m in enumerate(models):
         cells = R["models"][m]["cells"]
         fu = F["models"].get(m, {}).get("F1", {})
