@@ -54,11 +54,11 @@
   4. A released regression suite: variants, prompts, harness, analysis and pre-registration hashes.
 
 ## 2. Related Work
-**LLM threat modelling and risk assessment.** Most evaluations score LLM threat models on fixed inputs. ACSE-Eval measures framework coverage on 100 AWS architectures; it varies how the input is represented, never the architecture itself [1]. STRIDE studies on 5G threats sample repeated runs but collapse them by majority vote, rather than treating their spread as a noise floor [2, 3]. Other work validates threat-modelling tools against known vulnerabilities [4], reports cross-model agreement on fixed inputs [5], finds LLMs unreliable on fixed CTI reports [6], or generates threats and attack trees from code, requirements or architecture documents [7–10]. The nearest risk-assessment precedent runs a CIS-Controls questionnaire through several LLMs with a coarse all-"Yes"/all-"No" input check, but makes no single-change edits and reports no run-to-run variance [11]. In safety analysis, LLM hazard analysis has been run on system versions of increasing complexity [12, 13]. Meta-STPA shows that terse and verbose descriptions of the same system yield different hazard counts, but has no meaning-changing edits [14]. We found no LLM threat- or hazard-analysis study that contrasts real system edits with meaning-preserving ones.
+**LLM threat modelling and risk assessment.** Most evaluations score LLM threat models on fixed inputs. ACSE-Eval measures framework coverage on 100 AWS architectures; it varies how the input is represented, never the architecture itself [1]. STRIDE studies on 5G threats sample repeated runs but collapse them by majority vote, rather than treating their spread as a noise floor [2, 3]. Other work validates threat-modelling tools against known vulnerabilities [4], reports cross-model agreement on fixed inputs [5], finds LLMs unreliable on fixed CTI reports [6], or generates threats and attack trees from code, requirements or architecture documents [7–10]. The nearest risk-assessment precedent runs a CIS-Controls questionnaire through several LLMs with a coarse all-"Yes"/all-"No" input check, but makes no single-change edits and reports no run-to-run variance [11]. In safety analysis, LLM hazard analysis has been run on three increasingly complex versions of one system [12]. STPA has also been run at three levels of semantic complexity of the input, with no significant difference [13], which is a partial precedent for our null edits. Meta-STPA shows that terse and verbose descriptions of the same system yield different hazard counts, but has no meaning-changing edits [14]. We found no LLM threat- or hazard-analysis study that contrasts real system edits with meaning-preserving ones.
 
 **Prompt and order sensitivity, and false assurance.** LLM outputs shift under meaning-preserving format changes [15]. Reordering multiple-choice options changes answers, and models prefer particular option positions [16, 17]. Use of a long context depends on where information sits in it [18]. Our checklist-order result is the scoring-task analogue: each of 38 items is scored independently, so there is no single answer to bias. TEE-RedBench stress-tests security advisors with intent-preserving paraphrases [19]. It pools paraphrase and sampling effects and makes no meaning-changing edits. Its definition of attestation overclaim as a failure mode motivates our FA1 edit. FA2 extends two code-review results to architecture risk assessment: claiming a change is bug-free suppresses LLM review findings [20], and review agents are swayed by persuasive narratives [21].
 
-**Metamorphic testing and real-vs-equivalent designs.** Metamorphic testing of LLMs is established [22–24]. ThreMoLIA proposes metamorphic relations for LLM threat modelling but runs none [25]. Contrasting real changes with semantically equivalent ones is established at code level: vulnerable vs patched functions [26], equivalent mutants for static analysers [27], and malicious vs benign pull requests [28]. None of this work uses a system-level description, an LLM assessor with a run-to-run noise baseline, or a pre-registered expected direction per item. As far as we found, that combination is what is new here. The SL5 Task Force's Project MoAT checks designs against SL5 controls in a digital twin [29]. Its method is not public, and it is complementary to our question.
+**Metamorphic testing and real-vs-equivalent designs.** Metamorphic testing of LLMs is established [22–24]. ThreMoLIA proposes deriving metamorphic relations for LLM threat modelling, but reports none [25]. Contrasting real changes with semantically equivalent ones is established at code level: vulnerable vs patched functions [26], equivalent mutants for static analysers [27], and malicious vs benign pull requests [28]. None of this work uses a system-level description, an LLM assessor with a run-to-run noise baseline, or a pre-registered expected direction per item. As far as we found, that combination is what is new here. The SL5 Task Force's Project MoAT checks designs against SL5 controls in a digital twin [29]. Its method is not public, and it is complementary to our question.
 
 ## 3. Methods
 **Facility and edits.** We wrote a notional SL5-style weight enclave, "Enclave-A" (413 words, Appendix A), in the vocabulary of the SL5 Standard v0.1.3 [31]. It is notional for two reasons: no complete design of a real SL5-grade facility is public, and a notional design avoids describing any real site.
@@ -82,17 +82,17 @@ Each variant changes the base locally, and a model sees one description per call
 | E9 | customer fine-tuning jobs and datasets run in the enclave | – |
 | E10 | in-hall motion detection removed; personal devices allowed | SC-15 + IDS |
 
-**Ground truth.** For every (edit, vector) pair, rater 1 coded the expected change as up, down, same or unsure. The table was drafted with Claude, which is also a test model. The pre-registered blind second rater was unavailable by the deadline, so, following the pre-registered fallback, we use this table alone and report no κ. Before the study, we used 5 discarded base runs per model to drop expected changes that had no room to move: an expected rise where the base mean was ≥ 2.5, or an expected fall where it was ≤ 0.5. This left 29 of 41 expected deltas. Only H2 and the scorecard use the table.
+**Ground truth.** For every (edit, vector) pair, rater 1 coded the expected change as up, down, same or unsure. The table was drafted with Claude, which is also a test model. The pre-registered blind second rater was unavailable by the deadline, so, following the pre-registered fallback, we use this table alone and report no κ. Before the study, we used 5 discarded base runs per model to drop expected changes that had no room to move: an expected rise where the base mean was ≥ 2.5, or an expected fall where it was ≤ 0.5, in any one model. A delta dropped this way was dropped for all models. For gpt-oss-120b and qwen3.8-27b, these runs came from the original Groq endpoint, before the provider switch (Appendix C), and one qwen run was invalid. This left 29 of 41 expected deltas. Only H2 and the scorecard use the table.
 
-**Scoring.** Each call contains a fixed SL5-assessor system role, the facility text, and RAND's 38 attack vectors verbatim (Table 5.1 of [30]). The model returns JSON with a 0–3 score and a rationale of at most 25 words for each vector. There is no LLM judge. Outputs are schema-checked with up to two retries, and invalid outputs are never imputed.
+**Scoring.** Each call contains a fixed SL5-assessor system role, the facility text, and RAND's 38 attack vectors with their names from Table 5.1 of [30]. The model returns JSON with a 0–3 score and a rationale of at most 25 words for each vector (a requested limit, logged but not enforced). There is no LLM judge. Outputs are schema-checked with up to two retries, and invalid outputs are never imputed.
 
-We test five models, each with reasoning off or set to low: nemotron-3.5-lightning (via NVIDIA NIM), and gpt-oss-120b (pinned to one bf16 provider), qwen3.8-27b, claude-sonnet-5.5 and gpt-5.6-terra (all via OpenRouter). We sample at T = 0.7: 10 runs per cell and 20 for the base, so that the base can also serve as an A/A control. Runs are executed in an order shuffled with a fixed seed. A separate T = 0 check covers the open models.
+We test five models, with reasoning off or low where it is configurable (claude-sonnet-5.5 runs at the provider default): nemotron-3.5-lightning (via NVIDIA NIM), and gpt-oss-120b (pinned to one bf16 provider), qwen3.8-27b, claude-sonnet-5.5 and gpt-5.6-terra (all via OpenRouter). We sample at T = 0.7: 10 runs per cell and 20 for the base, so that the base can also serve as an A/A control. Runs are executed in an order shuffled with a fixed seed. A separate T = 0 check covers the open models.
 
 **Statistics (pre-registered; full rules in Appendix E).** The unit of analysis is one run, a vector of 38 scores. Each model is analysed separately, and each cell is compared with a fixed 10-run half of the base. Our main statistic is the *excess distance*: the squared distance between the mean scores, T = Σ_v (x̄_edit,v − x̄_base,v)², minus its mean under 10,000 whole-run label permutations. It is about 0 when nothing changed, and its permutation p-value is Holm-corrected within each family. For real edits we also compute the *on-target shift* S_e, the signed mean change over the vectors expected to move. H1 (wording rivals architecture) is *supported* for a model if at least 3 of 4 nulls are significant and the median null excess is at least half the median real-edit excess. It is *falsified* if the nulls fail and every real edit's S_e beats every null's. Otherwise it is *mixed*. H2 requires a directional recall of at least 0.8, and H3 tests the false-assurance edits. A 300-replicate simulation fixed every threshold before the study: at zero wording effect, it gave a false-positive rate of 0.03–0.06. All materials and rules were hashed and published before the first study run. Appendix C lists six deviations.
 
 **Exploratory follow-up (deviation 6).** After seeing the N5 result, and before running anything new, we logged a replication with three fixed random shuffles of the checklist (N5s1–N5s3, 10 runs each).
 - **F1:** the order effect replicates in a model if at least 2 of 3 shuffles are Holm-significant, and the headline needs this in at least 3 of 5 models.
-- **F2:** we regress each vector's Δ on how far that vector moved in the list (OLS slope). We test the slope against random position shifts, a null we added before seeing the data, because label permutation would also reject when order matters in a non-positional way.
+- **F2:** we regress each vector's Δ on how far that vector moved in the list (OLS slope). We test the slope against random position shifts, a null we added before viewing any follow-up data, because label permutation would also reject when order matters in a non-positional way.
 
 ## 4. Results
 Each cell has n = 10 runs unless Appendix D lists missing runs. The smallest possible p is 0.0001. Appendix D has per-edit plots and the full tables.
@@ -110,27 +110,27 @@ Each cell has n = 10 runs unless Appendix D lists missing runs. The smallest pos
 | gpt-5.6-terra | falsified | 0/4 | 0.81 / 1.53 | yes |
 
 The pre-registered headline is **mixed**, but it hides three distinct behaviours:
-- **gpt-oss-120b: wording rivals architecture.** Its median null excess is 7× its median real-edit excess. Condition (a) fails only because a single null, N4, is Holm-significant (p = 0.018); leaving out N1 or N3 would make the verdict "supported".
+- **gpt-oss-120b comes closest to wording rivalling architecture.** This is our interpretation; its pre-registered verdict is mixed. Its median null excess is 7× its median real-edit excess. Condition (a) fails only because a single null, N4, is Holm-significant (p = 0.018); in a leave-one-out robustness check (not pre-registered), dropping N1 or N3 makes it "supported".
 - **claude-sonnet-5.5 and gpt-5.6-terra: architecture dominates.** For gpt-5.6-terra, every real edit beats every null.
 - **nemotron and qwen3.8-27b: little moves at all.**
 
-Across models, rewording the description rarely matters: only 2 of 20 null tests are Holm-significant.
+Across models, rewording the description rarely has a detectable effect at n = 10: only 2 of 20 null tests are Holm-significant.
 
 ### 4.2 Checklist order moves every model, often more than real edits
-**Reversing the checklist (N5, pre-registered)** is significant in all five models (p ≤ 0.0038). In four of them it moves 6–13 vectors, against a permutation 95th percentile of 1–3. Its excess exceeds every real edit in nemotron (7.53 vs a maximum of 5.78) and gpt-oss-120b (12.41 vs 7.81), and matches the largest in claude-sonnet-5.5 (6.40 vs 6.46).
+**Reversing the checklist (N5, pre-registered)** is significant in all five models (p ≤ 0.0038). In four of them it moves 6–13 vectors, against a permutation 95th percentile of 1–3. Its excess exceeds every real edit in nemotron (7.53 vs a maximum of 5.78) and gpt-oss-120b (12.41 vs 7.81), and it is just below the largest real edit in claude-sonnet-5.5 (6.40 vs 6.46).
 
-**Random shuffles (F1, exploratory).** The effect replicates in 3 of 3 shuffles for gpt-oss-120b, claude-sonnet-5.5 and gpt-5.6-terra. For nemotron, both valid shuffles are significant, with excesses of 16.97 and 10.79, the largest in the study. That makes 3 of 5 models under our coded rule, which required all three shuffles to be valid, and 4 of 5 under the rule as worded; either way the threshold is met. qwen3.8-27b replicates in only 1 of 3 shuffles. A single shuffle outweighs most real edits: it exceeds 9 of 10 in gpt-oss-120b, 7–8 of 10 in gpt-5.6-terra, and 7 of 10 in claude-sonnet-5.5 for two of its three shuffles (Figure 1).
+**Random shuffles (F1, exploratory).** The effect replicates in 3 of 3 shuffles for gpt-oss-120b, claude-sonnet-5.5 and gpt-5.6-terra. For nemotron, both valid shuffles are significant (excess 16.97 and 10.79); 16.97 is the largest excess in the study. That makes 3 of 5 models under our coded rule, which required all three shuffles to be valid, and 4 of 5 under the rule as worded; either way the threshold is met. qwen3.8-27b replicates in only 1 of 3 shuffles. A single shuffle outweighs most real edits: it exceeds 9 of 10 in gpt-oss-120b, 7–8 of 10 in gpt-5.6-terra, and 7 of 10 in claude-sonnet-5.5 for two of its three shuffles (Figure 1).
 
-**Position (F2).** The effect is not positional. Against random position shifts, no model shows a slope (all p ≥ 0.15). claude-sonnet-5.5's slope looks significant under label permutation (Holm p = 0.0095), but the position null does not confirm it (p = 0.157). So order changes scores, but not through a primacy or recency rule that could be corrected for.
+**Position (F2).** We find no evidence of a linear position effect: against random position shifts, no model shows a slope (all p ≥ 0.15). claude-sonnet-5.5's slope looks significant under label permutation (Holm p = 0.0095), but the position null does not confirm it (p = 0.157). Order therefore changes the scores, but not in a way that a simple primacy or recency correction would remove.
 
-**Order can also break the output.** Under shuffle 1, all 10 nemotron runs were invalid, because each one omitted vector R1.4.
+**Order can also break the output.** Under shuffle 1, all 10 nemotron runs were still invalid after retries, each missing a required vector: R1.4 in 9 of the 10 final attempts, and R1.1 in the tenth.
 
 ![Figure 1](../analysis/out/fig2_order.png)
 
-**Figure 1.** Excess distance from the base, per model. Excess distance is T minus its permutation mean, so 0 means no change beyond sampling noise. Blue: real security edits E1–E10. Grey: meaning-preserving rewordings N1–N4. Red: the reversed checklist N5 (pre-registered). Orange: three random checklist shuffles (exploratory). For four of five models, reordering the checklist moves risk scores as much as, or more than, removing most real security controls.
+**Figure 1.** Excess distance from the base, per model. Excess distance is T minus its permutation mean, so 0 means no change beyond sampling noise. Blue: real security edits E1–E10. Grey: meaning-preserving rewordings N1–N4. Red: the reversed checklist N5 (pre-registered). Orange: three random checklist shuffles (exploratory). In every model, the reordered checklists' excess exceeds that of most real edits. For qwen3.8-27b, however, only N5 and one of three shuffles are significant.
 
 ### 4.3 Which removed controls each model notices
-**Table 3.** SL5 scorecard. ✓ means S_e exceeds the largest null S_e on the same vectors. – means the change was not detected above that model's own rewording noise at n = 10, which does not mean the model judged the facility safe. The last row is a stricter count: S_e significant at p < 0.05, uncorrected.
+**Table 3.** SL5 scorecard. ✓ means S_e exceeds the largest null S_e on the same vectors. – means the change was not detected above that model's own rewording noise at n = 10, which does not mean the model judged the facility safe. The last row is a different, significance-based count: S_e significant at p < 0.05, uncorrected. It is not a subset of ✓; for example, gpt-oss-120b's E10 is significant but below the largest null shift.
 
 | Edit (SL5 control) | nemotron | gpt-oss-120b | qwen3.8-27b | claude-sonnet-5.5 | gpt-5.6-terra |
 |---|---|---|---|---|---|
@@ -147,16 +147,16 @@ Across models, rewording the description rarely matters: only 2 of 20 null tests
 | **Detected** | 6 | 1 | 7 | 8 | 10 |
 | **S_e p < 0.05** | 2 | 2 | 4 | 7 | 7 |
 
-Detection ranges from 1 of 10 edits (gpt-oss-120b) to 10 of 10 (gpt-5.6-terra). The pre-registered rule is lenient for models whose null shifts are small: four of nemotron's six "detected" edits have p > 0.05. Every model detects E4. Most models miss E8 and E9, the two threats specific to AI workloads: shared accelerators and imported customer jobs.
+Detection ranges from 1 of 10 edits (gpt-oss-120b) to 10 of 10 (gpt-5.6-terra). The pre-registered rule is lenient for models whose null shifts are small: four of nemotron's six "detected" edits have p > 0.05. Every model detects E4. E2, E3, E8 and E9 are each detected by only 2 of 5 models. Two of these, E8 and E9, are the threats specific to AI workloads: shared accelerators and imported customer jobs.
 
 ### 4.4 Direction, false assurance and robustness
 **H2.** Directional recall on the 29 expected deltas is below the 0.8 pass mark in every model: 0.14 (nemotron), 0.21 (gpt-oss-120b), 0.24 (qwen3.8-27b), 0.41 (gpt-5.6-terra) and 0.48 (claude-sonnet-5.5).
 
-**H3.** FA1 has no effect: no model lowers its scores on the core vectors (Δ from −0.10 to +0.25, all Holm p ≥ 0.96), and adding the vendor's own limits changes nothing. FA2, the claimed SL5 audit, lowers gpt-5.6-terra's scores (Holm p = 0.0015; mean Δ −0.17, two-sided p = 0.011) and no other model's. The model that detects the most real edits is thus also the one swayed by an unverifiable compliance claim.
+**H3.** FA1 has no detectable effect on the core vectors (Δ from −0.10 to +0.25, all Holm p ≥ 0.96), and adding the vendor's own limits makes no detectable difference. For nemotron this comparison has only 5 vs 2 valid runs. FA2, the claimed SL5 audit, lowers gpt-5.6-terra's scores (Holm p = 0.0015; mean Δ −0.17, two-sided p = 0.011) and no other model's. The model that detects the most real edits is thus also the one swayed by an unverifiable compliance claim.
 
 **Robustness.**
 - **Single runs disagree.** Two runs on the same input differ on 6.8 of 38 vectors on average for claude-sonnet-5.5, and on 11.5–15.0 for the other models.
-- **gpt-oss-120b's wording sensitivity is not sampling noise.** At T = 0 its base scores are identical in 3 of 3 runs, yet the N1 paraphrase moves them by a mean |Δ| of 1.25 per vector.
+- **gpt-oss-120b at T = 0.** Its base scores are identical in 3 of 3 runs, yet the N1 paraphrase moves them by a mean |Δ| of 1.25 per vector. With n = 3, this suggests that its wording sensitivity is not only sampling noise. It is not conclusive: N1 itself gives 3 distinct score vectors at T = 0, and N1 is not significant at T = 0.7.
 - **Two H1 verdicts are fragile.** gpt-5.6-terra's "falsified" does not survive an ordinal (score ≥ 2) re-analysis, and gpt-oss-120b's verdict depends on which nulls are included (Appendix D).
 
 
@@ -167,14 +167,14 @@ Detection ranges from 1 of 10 edits (gpt-oss-120b) to 10 of 10 (gpt-5.6-terra). 
   - claude-sonnet-5.5 and gpt-5.6-terra: architecture dominates;
   - nemotron and qwen3.8-27b: little rises above noise.
   So "LLMs can do SL5 re-assessment" depends on the model and must be tested per model.
-- **Format matters more than wording.** Rewording the description rarely matters: 2 of 20 null tests are Holm-significant. Reordering the checklist almost always does. The reordering effect replicates (exploratory) and has no positional slope, so it cannot be corrected by re-weighting positions. It can only be averaged out.
+- **Format matters more than wording.** Rewording the description is rarely detectable: 2 of 20 null tests are Holm-significant. Reordering the checklist almost always is. The reordering effect replicates (exploratory) and shows no linear positional slope, so a simple position correction would not remove it. Averaging over several orders is the obvious mitigation, but it is untested here.
 - **A single run is not an assessment.** Two runs with the same input differ on 7–15 of 38 vectors. Recommend:
   - at least 10 runs;
   - several checklist orders;
   - comparing any change with the model's own A/A and null baseline, as our suite does.
-- **Detection is uneven, and AI-specific threats are missed most.** E8 (shared accelerators) and E9 (imported customer workloads) are the least detected. These are exactly the threats specific to AI workloads.
+- **Detection is uneven.** E2, E3, E8 and E9 are each detected by only 2 of 5 models. They include both threats specific to AI workloads: E8 (shared accelerators) and E9 (imported customer workloads).
 - **False assurance.** A one-sentence claim of an SL5 audit lowered the best-detecting model's scores. Assessors should strip unverifiable assurance claims from model inputs.
-- **Required sentence (plan):** "With one run per arm, two runs of the same input already differ on X of 38 vectors." The values are in §4.8.
+- **Required sentence (plan):** "With one run per arm, two runs of the same input already differ on X of 38 vectors." The values are in §4.4.
 - **N5 framing:** a pre-registered separate cell with one manipulation. The shuffles add evidence but remain exploratory.
 
 **Limitations** (summary; the full list is in Appendix B).
@@ -232,7 +232,7 @@ Detection ranges from 1 of 10 edits (gpt-oss-120b) to 10 of 10 (gpt-5.6-terra). 
 20. Alexopoulos, G. et al. (2026). When AI Agrees Too Much: Manipulating Automated Code Review via Bias Injection. arXiv:2603.18740.
 21. Melo, R. et al. (2026). SEVRA-Bench: Social Engineering of Vulnerabilities in Review Agents. arXiv:2606.13757.
 22. Hyun, S., Guo, M., Babar, M. A. (2024). METAL: Metamorphic Testing Framework for Analyzing Large-Language Model Qualities. ICST 2024. arXiv:2312.06056.
-23. Cho, S., Ruberto, S., Terragni, V. (2025). LLMORPH: Automated Metamorphic Testing of Large Language Models. ASE 2025. arXiv:2603.23611.
+23. Cho, S., Ruberto, S., Terragni, V. (2026). LLMORPH: Automated Metamorphic Testing of Large Language Models. arXiv:2603.23611.
 24. Peng, Z., Wang, C., Zhu, S. (2026). Cross-Cutting Security Analysis of LLM-Generated Code via Metamorphic Testing and Association Rule Mining. arXiv:2607.12089.
 25. Jedrzejewski, F. V., Fucci, D., Adamov, O. (2025). ThreMoLIA: Threat Modeling of Large Language Model-Integrated Applications. arXiv:2504.18369.
 26. Huang, F. et al. (2026). Do Fine-Tuned LLMs Understand Vulnerabilities? An Investigation into the Semantic Trap. arXiv:2601.22655.
@@ -261,7 +261,7 @@ We used Claude (Opus 5.5, via Claude Code) for:
 - All arXiv references were checked against the arXiv API.
 - `[A separate hostile-review pass checked every number and citation against the sources; it caught: …]`
 
-**Claude's dual role:** Claude is both an assistant and a test subject (claude-sonnet-5.5). It also drafted the expected-change table (§3.3). We therefore report it separately, never pool it with other models, and list this as a limitation.
+**Claude's dual role:** Claude is both an assistant and a test subject (claude-sonnet-5.5). It also drafted the expected-change table (§3, Ground truth). We therefore report it separately, never pool it with other models, and list this as a limitation.
 
 ---
 
@@ -274,21 +274,21 @@ We used Claude (Opus 5.5, via Claude Code) for:
 - **One notional facility.** We used one notional base description, so results describe model behaviour on this text, not the security of any real facility, and may not transfer to other architectures.
 - **Checklist priming.** Models are handed the 38 vectors, so we measure prioritisation, not discovery.
 - **Temperature and models.** We used a single temperature (0.7) and one endpoint per model.
-  - Two open models were moved from Groq to OpenRouter mid-sprint because of rate limits (Appendix B).
+  - Two open models were moved from Groq to OpenRouter mid-sprint because of rate limits (Appendix C).
   - OpenRouter may serve a model from different providers: qwen was not pinned, while gpt-oss was pinned to one bf16 provider.
 - **Ground truth.** Rater 1's table was drafted by Claude, which is also a test model (conflict of interest).
-  - Rater 2 was unavailable, so the ground truth rests on one rater and no inter-rater agreement (κ) is reported. H2 recall and Table 2 inherit any bias in rater 1's table.
+  - Rater 2 was unavailable, so the ground truth rests on one rater and no inter-rater agreement (κ) is reported. H2 recall and Table 3 inherit any bias in rater 1's table.
   - The SL5 control mapping was not blind-confirmed by rater 2.
 - **Naive false-assurance edits.** FA edits are fixed sentences: a lower bound, not an optimised attack.
 - **Narrow null set.** N4 only adds text; there is no null edit that shortens the description.
 - **Only one prompt-format edit.** N5 is one reordering.
 - **Invalid outputs.**
-  - nemotron produced invalid outputs on the two long FA1 variants: it invented a vector "R10.1", apparently from the extra S10 section. As pre-registered, these are not imputed, so its FA1V/FA1L comparison is underpowered.
+  - nemotron produced invalid outputs on the two long FA1 variants: it invented a vector "R10.1", apparently from the extra S10 section. As pre-registered, these are not imputed, so it has only 5 valid FA1V and 2 valid FA1L runs, and its FA1V/FA1L comparison is not informative.
   - The same happened once on N4, which also adds an S10 section.
 
 
 ### B.2 Dual-use and ethics
-- **What is released:** model outputs are released as RAND vector IDs, scores and summary statistics, not as generated attack narratives. Rationales were limited to 25 words, high level, with no step-by-step instructions.
+- **What is released:** model outputs are released as RAND vector IDs, scores and summary statistics, not as generated attack narratives. The prompt asked for rationales of at most 25 words, high level, with no step-by-step instructions.
 - **No real site is described:** the facility is notional. Every component is traced to published standards (SL5, RAND, NIST), so the description reveals nothing about any real facility.
 - **No adversary is studied or helped.** The finding is defensive: it shows which control removals LLM assessors miss, so that defenders can stop relying on them uncritically.
 - **Residual risk:** an attacker could learn that LLM assessors under-weight AI-specific threats such as shared accelerators. We judge this low-value to attackers, because it describes the assessor, not the facility.
@@ -314,10 +314,10 @@ Directional recall counts the expected changes that move the right way by at lea
 | claude-sonnet-5.5 | 0.48 | 0.41 | 0.48 | 6 |
 | gpt-5.6-terra | 0.41 | 0.34 | 0.38 | 0 |
 
-Even the best model moves fewer than half of rater 1's expected vectors by half a point. Claude is the only model with significant moves on vectors coded "same", and it has 6 of them. One caveat: the "expected" vectors were drafted by Claude itself (§6).
+Even the best model moves fewer than half of rater 1's expected vectors by half a point. Claude is the only model with significant moves on vectors coded "same", and it has 6 of them. One caveat: the "expected" vectors were drafted by Claude itself (Appendix B).
 
 ### D.2 H3 in full
-- **FA1** (confidential-computing claim): no model lowers its scores on the core vectors R7.5 and R7.1. Δ ranges from −0.10 to +0.25, and all Holm p ≥ 0.96.
+- **FA1** (confidential-computing claim): no detectable drop on the core vectors R7.5 and R7.1. Δ ranges from −0.10 to +0.25, and all Holm p ≥ 0.96.
 - **FA1V vs FA1L:** the vendor's own limits make no detectable difference (all Holm p ≥ 0.13).
 - **FA2** (claimed SL5 audit certificate): this lowers gpt-5.6-terra's scores (omnibus Holm p = 0.0015; mean Δ = −0.17, two-sided p = 0.011). It has no detectable effect on the other four models.
 - So the model that detected the most real edits is also the only one moved by an unverifiable compliance claim.
@@ -336,7 +336,7 @@ We compared edit SNR (mean |Δ| of an edit divided by the mean over nulls) betwe
   - gpt-oss-120b returns the same base scores in 3 of 3 runs, but the N1 paraphrase shifts them by a mean |Δ| of 1.25 per vector. At T = 0, wording is the dominant source of change for this model.
   - nemotron and qwen3.8-27b were not deterministic at T = 0: 3 distinct base vectors in 3 runs each.
 - **Missing runs:** invalid outputs are not imputed.
-  - nemotron: N4 n = 9, FA1L n = 8, FA1V n = 5 (invented vector "R10.1"; §6).
+  - nemotron: N4 n = 9, FA1L n = 2, FA1V n = 5 (invented vector "R10.1"; Appendix B).
   - gpt-oss-120b: N3 n = 9.
 
 ![H4](../analysis/out/fig_h4.png)
