@@ -3,3 +3,4 @@
 2026-12-05T20:31:36+05:30  note: returned in edited packet rater/returned/rater2_returned.md (sha256 ede02d9d...), file time 20:29 IST Sat 5 Dec; start/finish times and no-AI/no-exposure statement still pending
 - 2026-12-05T20:38:56+05:30  note: rater 2 reports start 19:45 IST, finish 20:28 IST (43 min), Sat 5 Dec. Rating therefore began before deviation 7 was committed (20:15 IST); the analysis plan was fixed before the file was received (20:29) or viewed. No-exposure/no-AI statement still pending.
 - 2026-12-05T20:40:17+05:30  note: author relays rater 2's confirmation that he did not look at the project repo, paper or results. Explicit no-AI-tool confirmation requested. Rater agreed to be named in the acknowledgements.
+- 2026-12-05T23:35:46+05:30  note: rater 2 (Archit Mittal) confirmed via the author that no AI tool was used while rating. Added as co-author after submitting the ratings, at the first author's request.

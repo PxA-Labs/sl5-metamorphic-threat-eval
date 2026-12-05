@@ -214,8 +214,18 @@ def main():
         if depth == 0:
             te = ts + m.end()
             break
-    head = head[:ts] + para("Purvansh Joshi", align="center", after=0) + \
-        para("Graphic Era Hill University", align="center", after=120) + head[te:]
+    m_auth = re.search(r"^Authors: (.*)$", md, re.M)
+    authors = [tuple(x.strip() for x in a.split("|")) for a in m_auth.group(1).split(";")] if m_auth else []
+    AW = 6000
+    cw = AW // max(1, len(authors))
+    nob = "".join(f'<w:{b} w:val="nil"/>' for b in ("top", "left", "bottom", "right", "insideH", "insideV"))
+    atab = (f'<w:tbl><w:tblPr><w:tblW w:w="{AW}" w:type="dxa"/><w:jc w:val="center"/><w:tblBorders>{nob}</w:tblBorders>'
+            f'<w:tblLayout w:type="fixed"/></w:tblPr><w:tblGrid>' + "".join(f'<w:gridCol w:w="{cw}"/>' for _ in authors) + "</w:tblGrid><w:tr>")
+    for name, aff in authors:
+        atab += (f'<w:tc><w:tcPr><w:tcW w:w="{cw}" w:type="dxa"/></w:tcPr>' + para(name, align="center", after=0)
+                 + para(aff, align="center", after=60) + "</w:tc>")
+    atab += "</w:tr></w:tbl>"
+    head = head[:ts] + atab + head[te:]
     # abstract: replace the three guidance runs with one run
     abs_start = head.index("Summarize your project")
     p_start = head.rfind("<w:r>", 0, abs_start) if head.rfind("<w:r>", 0, abs_start) > head.rfind("<w:r ", 0, abs_start) else head.rfind("<w:r ", 0, abs_start)

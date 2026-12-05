@@ -11,7 +11,7 @@
 > 2. "Do LLM Threat Models Track Architecture or Wording? …" (the current working title)
 > 3. "Architecture or Wording? …"
 
-Purvansh Joshi · Graphic Era Hill University · *With* Apart Research
+Authors: Purvansh Joshi | Graphic Era Hill University; Archit Mittal | `[affiliation]`
 
 ## Abstract
 Security standards for frontier AI facilities, including the SL5 Standard, require risk assessments to be updated whenever the system changes, and teams are now starting to hand that re-assessment to large language models (LLMs). This is only safe if a model's risk scores move when the architecture changes and stay put when only the presentation changes. We test exactly that in a pre-registered metamorphic study of a notional SL5-style model-weight enclave. Five LLMs scored the facility against RAND's 38 attack vectors under ten real security edits (such as replacing the air gap with a routable link), four meaning-preserving rewordings, a reversed checklist and four false-assurance claims. Each variant was run 10 times, and we analysed the runs with permutation tests calibrated to each model's own sampling noise. Rewording the description rarely had a detectable effect (2 of 20 tests). Reordering the checklist did: reversal shifted scores in all five models, and in an exploratory replication, random shuffles moved scores in at least three of five models, often more than removing a real control and with no simple positional pattern. Models also diverged sharply. They detected between 1 and 10 of the 10 real edits, and their directional recall ranged from 0.14 to 0.48. The best detector even lowered its risk scores after an unverified audit claim. Two runs on identical input disagreed on 7–15 of the 38 vectors. LLM-assisted SL5 re-assessment should therefore be validated per model, repeated across runs and checklist orders, and shielded from unverifiable assurance claims.
@@ -53,7 +53,7 @@ Each variant changes the base locally:
 
 **Figure 1.** Study design: 19 pre-registered variants (plus 3 exploratory shuffles), 5 LLMs × 10 runs each, judge-free scoring on RAND's 38 attack vectors, and every effect measured against the model's own run-to-run noise.
 
-**Ground truth.** Rater 1 coded the expected direction for every (edit, vector) pair, in a table drafted with Claude, which is also a test model. A blind second rater, recruited late (deviation 7), rated all 16 changes from the packet alone. Agreement was fair (κ = 0.27, 95% CI 0.20–0.34), but rater 2 confirmed 37 of rater 1's 41 directional codes and saw no security change in any null edit (Appendix D.5). After dropping deltas with no room to move (Appendix C), 29 remain. Only H2 and the scorecard use them.
+**Ground truth.** Rater 1 coded the expected direction for every (edit, vector) pair, in a table drafted with Claude, which is also a test model. A blind second rater (A.M.), recruited late (deviation 7), rated all 16 changes from the packet alone, without AI tools. Agreement was fair (κ = 0.27, 95% CI 0.20–0.34), but rater 2 confirmed 37 of rater 1's 41 directional codes and saw no security change in any null edit (Appendix D.5). After dropping deltas with no room to move (Appendix C), 29 remain. Only H2 and the scorecard use them.
 
 **Scoring.** Each call supplies an SL5-assessor role, the facility text and RAND's 38 attack vectors [30, Table 5.1]. The model returns a JSON score from 0 to 3 per vector, which is schema-checked with up to two retries; invalid outputs are never imputed, and no LLM judge is used. The five models are:
 - nemotron-3.5-lightning, via NVIDIA NIM;
@@ -133,10 +133,7 @@ We asked whether LLM risk assessments of an SL5 weight enclave follow the archit
 **Code repository:** https://github.com/PxA-Labs/sl5-metamorphic-threat-eval. It contains the harness, the variants, the pre-registration hashes (tag `prereg-v1`), the analysis code and every score (`runs/scores.csv`). Generated rationales are not released (Appendix B).
 
 ## Author Contributions
-Purvansh Joshi conceived and directed the project, made the design decisions, and edited and approved the final manuscript, and is the sole author.
-
-## Acknowledgements
-We thank `[RATER NAME]` for serving as the blind second rater.
+Purvansh Joshi (P.J.) conceived and directed the project, made the design decisions, and edited and approved the final manuscript. Archit Mittal (A.M.) served as the blind second rater (§3, Appendix D.5). A.M. rated the 16 changes from the rating packet alone, without AI tools and with no access to the project materials or results, and joined the author list after submitting the ratings. Both authors approved the final manuscript.
 
 ## References
 1. Munshi, S. et al. (2025). ACSE-Eval: Can LLMs threat model real-world cloud infrastructure? arXiv:2505.11565.
@@ -178,13 +175,13 @@ We thank `[RATER NAME]` for serving as the blind second rater.
 All arXiv entries were checked against the arXiv API on 5 Dec 2026 (title, authors, year). Venues are given only where the citation-check log confirms them.
 
 ## LLM Usage Statement
-The author conceived the project, defined the research question, supervised every stage of the work, and directed it through explicit instructions; all design choices and final decisions were the author's. Claude (Anthropic; Claude Code with Opus 5.5) served as a research assistant and pair-programming partner under that supervision. It helped:
+P.J. conceived the project, defined the research question, supervised every stage of the work, and directed it through explicit instructions; all design choices and final decisions were P.J.'s. Claude (Anthropic; Claude Code with Opus 5.5) served as a research assistant and pair-programming partner under that supervision. It helped:
 - collect and summarise the relevant literature;
 - brainstorm and refine the study design;
 - draft the pre-registered materials (the facility variants, the expected-change table used as rater 1's ground truth, and the analysis rules), which were hashed and published before any study scores were viewed;
 - write and debug the experiment harness and analysis code;
 - run the experiments and statistical analyses;
-- draft the report: Claude drafted every section, and the author edited the abstract, introduction, discussion and conclusion.
+- draft the report: Claude drafted every section, and P.J. edited the abstract, introduction, discussion and conclusion.
 
 A separate Claude instance acted as a hostile reviewer. It checked every number in the draft against the analysis outputs and every reference against its source. Its corrections, including a misreported sample size, were applied before submission.
 
@@ -243,7 +240,7 @@ Claude is also one of the five evaluated models (claude-sonnet-5.5), and it draf
   - Two open models were moved from Groq to OpenRouter mid-sprint because of rate limits (Appendix C).
   - OpenRouter may serve a model from different providers: qwen was not pinned, while gpt-oss was pinned to one bf16 provider.
 - **Ground truth.** Rater 1's table was drafted by Claude, which is also a test model (conflict of interest).
-  - Rater 2 was recruited late (after the pre-registered deadline and after the author had seen the results), but rated blind from the packet. Agreement with rater 1 was fair (κ = 0.27); rater 2 coded many more vectors as affected (134 vs 38 increases on real edits). H2 recall and the scorecard (Figure 3) inherit any bias in rater 1's table; the merged-key sensitivity analysis changes no conclusion.
+  - Rater 2 was recruited late (after the pre-registered deadline and after P.J. had seen the results), but rated blind from the packet without AI tools. Agreement with rater 1 was fair (κ = 0.27); rater 2 coded many more vectors as affected (134 vs 38 increases on real edits). H2 recall and the scorecard (Figure 3) inherit any bias in rater 1's table; the merged-key sensitivity analysis changes no conclusion.
   - The SL5 control mapping was not blind-confirmed by rater 2.
 - **Naive false-assurance edits.** FA edits are fixed sentences: a lower bound, not an optimised attack.
 - **Narrow null set.** N4 only adds text; there is no null edit that shortens the description.
