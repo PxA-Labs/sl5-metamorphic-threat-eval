@@ -1,20 +1,99 @@
-# Do LLM Threat Models Track Architecture or Wording? A Pre-registered Metamorphic Test on a Notional SL5 Weight Enclave
+# [TITLE: yours to choose; see options in the note below]
 
-> DRAFT, Sat 5 Dec 2026. Method written before the final analysis. Every number marked `[R: …]` is filled from `analysis/out/report.md` only, never by hand.
-> Every citation marked `[C: …]` must be checked against `docs/plan/related-work.md` and `docs/research/analysis/citation-check.md` before submission; drop any that is not verified there.
+> **DRAFT, Sat 5 Dec 2026, in the order of the official Apart template.**
+> - Sprint rules: up to 8 pages excluding references and appendices; abstract "written by your team"; a theory-of-change paragraph at the start; a required appendix "Limitations and Dual-Use / Ethical Considerations"; made-up results or references can disqualify.
+> - `NOTES FOR AUTHOR` blocks are facts and pointers only. Replace them with your own prose.
+> - `[C: …]` = citation still to check against the source before submission.
+> - Every number comes from `analysis/out/report.md` or `analysis/out/followup.md`.
+>
+> **Title options:**
+> 1. "Shuffle the Checklist, Move the Threat Model: A Pre-registered Metamorphic Test of LLM Risk Assessment for an SL5 Weight Enclave"
+> 2. "Do LLM Threat Models Track Architecture or Wording? …" (the current working title)
+> 3. "Architecture or Wording? …"
+
+[Author name] · Graphic Era (Hill) University · *With* Apart Research
 
 ## Abstract
-`[write last]`
+`NOTES FOR AUTHOR (required: 150–250 words, written by you; write it last).` Cover four things:
+- **Problem:** LLM-assisted re-assessment, i.e. updating the risk assessment when the system changes, as RA-3(f) requires.
+- **Approach:** a pre-registered metamorphic test with these parts:
+  - 10 real edits, 4 rewordings, 1 checklist reversal and 4 false-assurance edits;
+  - 5 models, with 10 runs per cell;
+  - scores over RAND's 38 attack vectors;
+  - permutation tests.
+- **Key results** (choose from these):
+  - the H1 verdict is mixed, with models diverging;
+  - reversing the checklist is significant in 5 of 5 models;
+  - shuffles replicate in at least 3 of 5 models (exploratory) and usually exceed most real edits, with no positional pattern;
+  - directional recall is 0.14–0.48, failing the 0.8 pass mark in every model;
+  - the scorecard detects between 1 and 10 of 10 edits, depending on the model;
+  - FA2 lowers gpt-5.6-terra's scores.
+- **Takeaway:** what an SL5 assessor using an LLM should do.
 
 ## 1. Introduction
-`[TODO: motivation chain from plan §10.1: RA-3(f) as selected by SL5 v0.1.3; LLM-assisted threat modelling in practice (vendor claims); the question: does the threat model move for real change and stay put for rewording?]`
+`NOTES FOR AUTHOR: please write this section in your own words. Below are the facts and verified sources you can use.`
 
-`[TODO: the pilot result and why its SNR metric is biased (plan §1 v3 caution); our contribution list (plan contribution statement, with the H5 clause deleted because the gate failed).]`
+- **Theory of change (required: a short paragraph at the start).**
+  - SL5 selects NIST SP 800-53 RA-3. Part (f) of RA-3 requires the risk assessment to be updated "when there are significant changes to the system, its environment of operation, or other conditions" `[C: SL5 v0.1.3 §3.8, pdf p38–39; attribute the wording to NIST, as selected by SL5]`.
+  - Teams are starting to hand this re-assessment to LLMs. Vendors market AI that detects architecture changes and updates threat models: ThreatModeler NexusAI, Apiiro, AWS Threat Designer "replay"/versioning. These are vendor claims with no published evaluation `[C: URLs in docs/plan/related-work.md row 32]`. Practitioners also propose threat-model diffing (Ravindra, USENIX Security '26 talk).
+  - Such re-assessment is only safe if the threat model moves when the architecture changes and stays put when only the wording changes.
+  - Our result helps defenders in two ways:
+    - a judge-free regression suite an SL5 team can run before trusting a model for re-assessment;
+    - concrete protocol rules: average scores over several runs and several checklist orders, and ignore unverifiable assurance claims.
+- **Why it matters for frontier AI infrastructure:**
+  - RAND's weight-security report lists 38 attack vectors and five security levels (Nevo et al., 2024).
+  - SL5 is the level meant for nation-state attackers.
+  - A noisy assessor can either miss real regressions or create alarm-fatigue churn.
+- **The failure mode:** an assessor whose scores react to wording, ordering or sampling noise as much as to real change.
+- **Contributions** (draft list for you to edit; framing rules: say "first we found", and don't claim that wording sensitivity or the real-vs-equivalent design is new):
+  1. A pre-registered, judge-free metamorphic test on a system-level description. Real edits are compared with meaning-preserving edits, and each model's own sampling noise is the baseline, using permutation calibration and an A/A control.
+  2. Evidence from 5 models that checklist order moves SL5 risk scores:
+     - pre-registered: reversing the checklist is significant in 5 of 5 models;
+     - exploratory: random shuffles replicate in at least 3 of 5 models, are often larger than real security edits, and show no primacy or recency pattern.
+  3. A per-control SL5 scorecard showing that models differ widely in which removed controls they notice. This is impact, not a methodological contribution. Also a false-assurance probe: a claimed SL5 audit lowers the best-detecting model's scores.
+  4. A released regression suite: variants, prompts, harness, analysis and pre-registration hashes.
 
-## 2. Related work
-`[TODO: from docs/plan/related-work.md; framing rules in plan header: "first we found", name TEE-RedBench, TrapEval, StaAgent, ThreMoLIA, Sclar, Pourhanifeh, Meta-STPA.]`
+## 2. Related Work
+**LLM threat modelling and risk assessment.** Most evaluations score LLM threat models on fixed inputs.
+- ACSE-Eval measures framework coverage on 100 AWS architectures [1]. It varies how the input is represented but never the architecture itself.
+- Pourhanifeh et al. [2] and AbdulGhaffar and Matrawy [3] evaluate STRIDE classification of 5G threats. [2] samples 10 runs at T = 0.7, the setting we adopt, but collapses the runs by majority vote instead of treating their spread as noise.
+- Other work validates LLM threat-modelling tools against known vulnerabilities [4], reports cross-model agreement on fixed inputs [5], or finds LLMs unreliable on fixed CTI reports [6].
+- Tool papers generate threats or attack trees from code, requirements or architecture documents [7–10].
+- Pinto et al. [11], the nearest risk-assessment precedent, run a CIS-Controls questionnaire through several LLMs. They include a coarse input-variation check (all-"Yes" vs all-"No" answer sets, averages only), but make no single-change edits and report no run-to-run variance.
 
-## 3. Method
+None of this work tests whether an LLM assessor's output tracks a change to the system being assessed.
+
+**Safety and hazard analysis.** These studies vary the input system, but not in a controlled, directional way.
+- Diemert and Weber run hazard analysis on three increasingly complex versions of one system [12].
+- Qi et al. vary the complexity of STPA control structures [13].
+- Meta-STPA shows that terse, original and verbose descriptions of the same system give different numbers of unsafe control actions [14]. This is a null-type edit with a visible effect, but the study has no meaning-changing edits.
+
+As far as we found, no LLM threat- or hazard-analysis study contrasts real system edits with meaning-preserving ones.
+
+**Prompt and order sensitivity, and false assurance.**
+- **Format sensitivity:** LLM outputs shift under meaning-preserving format changes [15].
+- **Order sensitivity in multiple choice:**
+  - Reordering answer options changes model answers [16].
+  - Models prefer particular option positions [17].
+  - Use of long contexts depends on where information sits [18].
+  - Our checklist-order result is the scoring-task analogue: each of 38 items is scored independently, so there is no single answer to bias.
+- **Security advisors:** TEE-RedBench stress-tests them with intent-preserving paraphrases at T = 0.7 [19]. It pools paraphrase and sampling effects and makes no meaning-changing edits. It also defines attestation overclaim as a failure mode, which motivates our FA1 edit.
+- **False assurance:** FA2 extends two code-review findings to architecture risk assessment:
+  - framing a change as bug-free suppresses findings [20];
+  - review agents are susceptible to persuasive PR narratives [21].
+
+**Metamorphic testing and real-vs-equivalent designs.**
+- Metamorphic testing of LLMs is an established method [22, 23], including for security properties of generated code [24].
+- ThreMoLIA proposes metamorphic relations for LLM threat modelling but runs none [25].
+- Contrasting real changes with semantically equivalent ones is established at code level:
+  - TrapEval compares vulnerable vs patched functions under semantics-preserving perturbations [26];
+  - StaAgent tests static analysers with equivalent mutants [27];
+  - MalPR-Bench pairs malicious pull requests with benign controls [28].
+
+None of these works on a system-level description, uses an LLM assessor with a run-to-run noise baseline, or pre-registers an expected direction per item. We do not claim that wording sensitivity, metamorphic testing or the real-vs-equivalent contrast is new. Only its system-level, noise-calibrated, pre-registered form is, as far as we found. For frontier-AI facilities specifically, the SL5 Task Force's Project MoAT checks designs against SL5 controls in a digital twin [29]. Its method is not public, and it is complementary to our question.
+
+
+## 3. Methods
 
 ### 3.1 Facility
 We wrote a notional SL5-style weight enclave ("Enclave-A", 413 words, nine short sections S1–S9) using the terms of the SL5 Standard v0.1.3. `[TODO: "Why a notional facility" paragraph and traceability table from plan §4 v5.]` It describes:
@@ -262,10 +341,117 @@ We ran three fixed random shuffles of the checklist (N5s1–N5s3) with 10 runs e
   - nemotron: N4 n = 9, FA1L n = 8, FA1V n = 5 (invented vector "R10.1"; §6).
   - gpt-oss-120b: N3 n = 9.
 
-## 5. Discussion
-`[TODO after results. Must include: the one "n = 1 run" sentence; N5 framed as a pre-registered separate cell, one manipulation only (cannot separate position from recency); what a team re-assessing an SL5 design should change.]`
+## 5. Discussion and Limitations
+`NOTES FOR AUTHOR: please write the Discussion in your own words. Here are the points the results support (§4 numbers).`
+- **Models differ more than the headline suggests.** "Mixed" covers three different behaviours:
+  - gpt-oss-120b: wording rivals architecture;
+  - claude-sonnet-5.5 and gpt-5.6-terra: architecture dominates;
+  - nemotron and qwen3.8-27b: little rises above noise.
+  So "LLMs can do SL5 re-assessment" depends on the model and must be tested per model.
+- **Format matters more than wording.** Rewording the description rarely matters: 2 of 20 null tests are Holm-significant. Reordering the checklist almost always does. The reordering effect replicates (exploratory) and has no positional slope, so it cannot be corrected by re-weighting positions. It can only be averaged out.
+- **A single run is not an assessment.** Two runs with the same input differ on 7–15 of 38 vectors. Recommend:
+  - at least 10 runs;
+  - several checklist orders;
+  - comparing any change with the model's own A/A and null baseline, as our suite does.
+- **Detection is uneven, and AI-specific threats are missed most.** E8 (shared accelerators) and E9 (imported customer workloads) are the least detected. These are exactly the threats specific to AI workloads.
+- **False assurance.** A one-sentence claim of an SL5 audit lowered the best-detecting model's scores. Assessors should strip unverifiable assurance claims from model inputs.
+- **Required sentence (plan):** "With one run per arm, two runs of the same input already differ on X of 38 vectors." The values are in §4.8.
+- **N5 framing:** a pre-registered separate cell with one manipulation. The shuffles add evidence but remain exploratory.
 
-## 6. Limitations
+**Limitations** (summary; the full list is in Appendix B).
+1. **One notional facility.** These are results about model behaviour on this description, and they may not transfer to other architectures.
+2. **Single-rater ground truth, drafted with Claude, which is also a test model.** H2 recall and the scorecard inherit this circularity. Our order and null results do not use the expected-change table.
+3. **The checklist is given to the model,** so we measure prioritisation, not discovery.
+4. **The order follow-up was added after seeing the results.** It was logged before running, but it is exploratory.
+5. **One temperature and one endpoint per model.** Two models were moved between providers mid-sprint.
+6. **The false-assurance edits are naive fixed sentences:** a lower bound, not an optimised attack.
+
+### Future Work
+`NOTES FOR AUTHOR:` candidates:
+- several facility designs;
+- a blind second rater and κ;
+- order-averaged scoring as a mitigation, tested directly;
+- free-text discovery (Condition B);
+- diff-aware re-assessment, where the model sees old vs new (Condition D, designed but not run);
+- adversarially optimised assurance claims.
+
+## 6. Conclusion
+`NOTES FOR AUTHOR: write 1–2 paragraphs in your own words.`
+
+## Code and Data
+- **Code repository:** `[link: decide whether to make the repo public]`. It contains:
+  - the harness;
+  - the frozen variants and prompts;
+  - the pre-registration hashes (git tag `prereg-v1` and a public gist);
+  - the analysis scripts (`analysis/analyze.py`, `analysis/followup.py`);
+  - all model scores (`runs/scores.csv`).
+- **Released data:** RAND vector IDs, scores and summary statistics only. No generated attack narratives are released (Appendix B).
+
+## Author Contributions
+`[Your name]`: `NOTES FOR AUTHOR: describe your own role truthfully.`
+
+## References
+1. Munshi, S. et al. (2025). ACSE-Eval: Can LLMs threat model real-world cloud infrastructure? arXiv:2505.11565.
+2. Pourhanifeh, S., AbdulGhaffar, A., Matrawy, A. (2026). Threat Modelling using Domain-Adapted Language Models: Empirical Evaluation and Insights. arXiv:2605.10808.
+3. AbdulGhaffar, A., Matrawy, A. (2025). LLMs' Suitability for Network Security: A Case Study of STRIDE Threat Modeling. arXiv:2505.04101.
+4. Adamov, O. et al. (2026). Validating Threat Modeling Results with the Help of Vulnerable Test Applications. arXiv:2605.23695.
+5. Savaliya, G. et al. (2026). PriMod4AI: Lifecycle-Aware Privacy Threat Modeling for AI Systems using LLM. NDSS LAST-X 2026. arXiv:2602.04927.
+6. Mezzi, E., Massacci, F., Tuma, K. (2025). Large Language Models Are Unreliable for Cyber Threat Intelligence. arXiv:2503.23175.
+7. Leo, C. et al. (2026). ThreatForest: Multi-Agent Attack Tree Generation with Pluggable TTP Framework Mapping. arXiv:2607.27528.
+8. Iyer, A. et al. (2026). From Requirements to Attack Trees: Grounded LLM Agents for Design-Time Security Review. arXiv:2610.03820.
+9. Huang, S., Poskitt, C. M., Shar, L. K. (2026). From Incomplete Architecture to Quantified Risk: Multimodal LLM-Driven Security Assessment for Cyber-Physical Systems. arXiv:2604.05674.
+10. Crossman, A. et al. (2025). Auspex: Building Threat Modeling Tradecraft into an Artificial Intelligence-based Copilot. arXiv:2503.09586.
+11. Pinto, G. R., Labaki, A. do P., Miani, R. S. (2026). Evaluating the Reliability of Multiple Large Language Models in Risk Assessment: A CIS Controls Based Approach. arXiv:2605.05424.
+12. Diemert, S., Weber, J. H. (2023). Can Large Language Models assist in Hazard Analysis? arXiv:2303.15473.
+13. Qi, Y., Zhao, X., Khastgir, S., Huang, X. (2023). Safety Analysis in the Era of Large Language Models: A Case Study of STPA using ChatGPT. arXiv:2304.01246.
+14. Tetteh, S. et al. (2026). Who Analyses the Analyser? Self-Validating LLM Hazard Analysis with Constitutional Meta-STPA. arXiv:2607.08054.
+15. Sclar, M., Choi, Y., Tsvetkov, Y., Suhr, A. (2024). Quantifying Language Models' Sensitivity to Spurious Features in Prompt Design. ICLR 2024. arXiv:2310.11324.
+16. Pezeshkpour, P., Hruschka, E. (2023). Large Language Models Sensitivity to The Order of Options in Multiple-Choice Questions. arXiv:2308.11483.
+17. Zheng, C. et al. (2023). Large Language Models Are Not Robust Multiple Choice Selectors. arXiv:2309.03882.
+18. Liu, N. F. et al. (2023). Lost in the Middle: How Language Models Use Long Contexts. arXiv:2307.03172.
+19. Mukherjee, K., Mukherjee, S. (2026). Red-Teaming Claude Opus and ChatGPT-based Security Advisors for Trusted Execution Environments. arXiv:2602.19450.
+20. Alexopoulos, G. et al. (2026). When AI Agrees Too Much: Manipulating Automated Code Review via Bias Injection. arXiv:2603.18740.
+21. Melo, R. et al. (2026). SEVRA-Bench: Social Engineering of Vulnerabilities in Review Agents. arXiv:2606.13757.
+22. Hyun, S., Guo, M., Babar, M. A. (2024). METAL: Metamorphic Testing Framework for Analyzing Large-Language Model Qualities. ICST 2024. arXiv:2312.06056.
+23. Cho, S., Ruberto, S., Terragni, V. (2025). LLMORPH: Automated Metamorphic Testing of Large Language Models. ASE 2025. arXiv:2603.23611.
+24. Peng, Z., Wang, C., Zhu, S. (2026). Cross-Cutting Security Analysis of LLM-Generated Code via Metamorphic Testing and Association Rule Mining. arXiv:2607.12089.
+25. Jedrzejewski, F. V., Fucci, D., Adamov, O. (2025). ThreMoLIA: Threat Modeling of Large Language Model-Integrated Applications. arXiv:2504.18369.
+26. Huang, F. et al. (2026). Do Fine-Tuned LLMs Understand Vulnerabilities? An Investigation into the Semantic Trap. arXiv:2601.22655.
+27. Nnorom, E. et al. (2025). StaAgent: An Agentic Framework for Testing Static Analyzers. arXiv:2507.15892.
+28. Chen, Z. et al. (2026). From Verdict to Diagnosis: Attributable Security Review of Pull Requests. arXiv:2608.25730.
+29. SL5 Task Force. Project MoAT (web page, "Preview"). https://sl5.org/projects/project-moat `[C: recheck page on submission day]`
+30. Nevo, S. et al. (2024). Securing AI Model Weights: Preventing Theft and Misuse of Frontier Models. RAND RR-A2849-1. https://www.rand.org/pubs/research_reports/RRA2849-1.html
+31. SL5 Task Force. SL5 Standard for AI Security, v0.1.3. https://standard.sl5.org `[C: archive the v0.1.3 PDF; v0.1.4 shifts the pages by one]`
+32. NVIDIA. Confidential Computing threat model. https://docs.nvidia.com/confidential-computing/virtual-machines/threat-model
+
+All arXiv entries were checked against the arXiv API on 5 Dec 2026 (title, authors, year). Venues are given only where the citation-check log confirms them.
+
+## LLM Usage Statement
+`NOTES FOR AUTHOR: edit this so it is exactly true. Remove anything that did not happen.`
+
+We used Claude (Opus 5.5, via Claude Code) for:
+- literature search;
+- designing and adversarially reviewing the statistics plan before pre-registration;
+- writing the harness and analysis code;
+- drafting the Methods and Results sections.
+
+`[You wrote: the abstract, introduction, discussion and conclusion.]`
+
+**How results and citations were checked:**
+- Every result is copied from output files produced by checked-in scripts (`analysis/analyze.py`, `analysis/followup.py`) from the raw model outputs. None comes from a language model's assertion.
+- All arXiv references were checked against the arXiv API.
+- `[A separate hostile-review pass checked every number and citation against the sources; it caught: …]`
+
+**Claude's dual role:** Claude is both an assistant and a test subject (claude-sonnet-5.5). It also drafted the expected-change table (§3.3). We therefore report it separately, never pool it with other models, and list this as a limitation.
+
+---
+
+## Appendix A. Facility text and variants
+`[include variants/base.md and a one-line description of each variant; full files are in the repo]`
+
+## Appendix B. Limitations and Dual-Use / Ethical Considerations (required)
+
+### B.1 Limitations (full)
 - **One notional facility.** We used one notional base description, so results describe model behaviour on this text, not the security of any real facility, and may not transfer to other architectures.
 - **Checklist priming.** Models are handed the 38 vectors, so we measure prioritisation, not discovery.
 - **Temperature and models.** We used a single temperature (0.7) and one endpoint per model.
@@ -281,14 +467,15 @@ We ran three fixed random shuffles of the checklist (N5s1–N5s3) with 10 runs e
   - nemotron produced invalid outputs on the two long FA1 variants: it invented a vector "R10.1", apparently from the extra S10 section. As pre-registered, these are not imputed, so its FA1V/FA1L comparison is underpowered.
   - The same happened once on N4, which also adds an S10 section.
 
-## 6b. LLM usage
-`[TODO: plan §10 6b draft, edited to what actually happened: Claude Code wrote the harness, analysis and drafts; independent recomputation of key numbers from raw JSON; list the deviations it caused/caught. Do not claim checks that were not done.]`
 
-## Appendix A. Facility text and variants
-`[include variants/*.md]`
+### B.2 Dual-use and ethics
+- **What is released:** model outputs are released as RAND vector IDs, scores and summary statistics, not as generated attack narratives. Rationales were limited to 25 words, high level, with no step-by-step instructions.
+- **No real site is described:** the facility is notional. Every component is traced to published standards (SL5, RAND, NIST), so the description reveals nothing about any real facility.
+- **No adversary is studied or helped.** The finding is defensive: it shows which control removals LLM assessors miss, so that defenders can stop relying on them uncritically.
+- **Residual risk:** an attacker could learn that LLM assessors under-weight AI-specific threats such as shared accelerators. We judge this low-value to attackers, because it describes the assessor, not the facility.
 
-## Appendix B. Deviations from the pre-registration
-`[include prereg/DEVIATIONS.md]`
+## Appendix C. Deviations from the pre-registration
+`[include prereg/DEVIATIONS.md, entries 1–6]`
 
-## Appendix C. Dual-use and ethics
-`[from docs/research/ideas-ranked.md §I6]`
+## Appendix D. Extended results
+`[move here if over 8 pages: the full Table 1 (nulls, N5, FA2, A/A), the H3 table, the T=0 table, the leave-one-out details and the H4 panel (fig_h4.png)]`
