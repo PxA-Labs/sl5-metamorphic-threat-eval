@@ -17,7 +17,7 @@ Purvansh Joshi · Graphic Era Hill University · *With* Apart Research
 Security standards for frontier AI facilities, including the SL5 Standard, require risk assessments to be updated whenever the system changes, and teams are now starting to hand that re-assessment to large language models (LLMs). This is only safe if a model's risk scores move when the architecture changes and stay put when only the presentation changes. We test exactly that in a pre-registered metamorphic study of a notional SL5-style model-weight enclave. Five LLMs scored the facility against RAND's 38 attack vectors under ten real security edits (such as replacing the air gap with a routable link), four meaning-preserving rewordings, a reversed checklist and four false-assurance claims. Each variant was run 10 times, and we analysed the runs with permutation tests calibrated to each model's own sampling noise. Rewording the description rarely had a detectable effect (2 of 20 tests). Reordering the checklist did: reversal shifted scores in all five models, and in an exploratory replication, random shuffles moved scores in at least three of five models, often more than removing a real control and with no simple positional pattern. Models also diverged sharply. They detected between 1 and 10 of the 10 real edits, and their directional recall ranged from 0.14 to 0.48. The best detector even lowered its risk scores after an unverified audit claim. Two runs on identical input disagreed on 7–15 of the 38 vectors. LLM-assisted SL5 re-assessment should therefore be validated per model, repeated across runs and checklist orders, and shielded from unverifiable assurance claims.
 
 ## 1. Introduction
-Security Level 5 (SL5) is the protection level meant to keep frontier model weights safe from top-tier nation-state attackers [30, 31]. The SL5 Standard adopts NIST SP 800-53 control RA-3, which requires the risk assessment to be updated "when there are significant changes to the system, its environment of operation, or other conditions" [31]. Real facilities change constantly: new network links, backup paths, tenants and maintenance access. The work of re-assessing them is increasingly passed to LLM tools. Vendors advertise AI that detects architecture changes and updates threat models [33, 34], but have not published evidence that those updates track the change. **We give defenders a way to check before they rely on it:** a pre-registered, judge-free test, released as a regression suite, which measures whether a model's assessment of an AI weight enclave responds more to real security changes than to irrelevant ones. We also derive concrete rules for using such assessors.
+Security Level 5 (SL5) is the protection level meant to keep frontier model weights safe from "top-priority operations by the top cyber-capable institutions" [30, 31]. The SL5 Standard adopts NIST SP 800-53 control RA-3, which requires the risk assessment to be updated "when there are significant changes to the system, its environment of operation, or other conditions" [31]. Real facilities change constantly: new network links, backup paths, tenants and maintenance access. The work of re-assessing them is increasingly passed to LLM tools. Vendors advertise AI that detects architecture changes and updates threat models [33, 34], but have not published evidence that those updates track the change. **We give defenders a way to check before they rely on it:** a pre-registered, judge-free test, released as a regression suite, which measures whether a model's assessment of an AI weight enclave responds more to real security changes than to irrelevant ones. We also derive concrete rules for using such assessors.
 
 An assessor is only useful if it is sensitive to the right things. Suppose a model's scores move as much when a description is paraphrased, or when the checklist is reordered, as when the air gap is removed. Then a change in its output tells you nothing about a change in the facility: real regressions disappear into noise, and false alarms wear away trust. Existing evaluations of LLM threat modelling mostly score fixed inputs (Section 2), so this sensitivity has not been measured for system-level security assessments.
 
@@ -30,11 +30,11 @@ Our main contributions are:
 4. **An open release** of the variants, prompts, harness, scores, analysis code and pre-registration hashes.
 
 ## 2. Related Work
-**LLM threat modelling and risk assessment.** Most evaluations score LLM threat models on fixed inputs. ACSE-Eval measures framework coverage on 100 AWS architectures; it varies how the input is represented, never the architecture itself [1]. STRIDE studies on 5G threats sample repeated runs but collapse them by majority vote, rather than treating their spread as a noise floor [2, 3]. Other work validates tools against known vulnerabilities [4], measures agreement or reliability on fixed inputs [5, 6], or generates threats from code, requirements or architecture documents [7–10]. The nearest risk-assessment precedent [11] makes no single-change edits and reports no run-to-run variance. In safety analysis, LLM hazard analysis has been compared across system versions [12] and input complexity levels [13], the latter a partial precedent for our null edits. Meta-STPA shows that terse and verbose descriptions of the same system yield different hazard counts, but has no meaning-changing edits [14]. We found no LLM threat- or hazard-analysis study that contrasts real system edits with meaning-preserving ones.
+**LLM threat modelling and risk assessment.** Most evaluations score LLM threat models on fixed inputs. ACSE-Eval measures framework coverage on 100 AWS architectures; it varies how the input is represented, never the architecture itself [1]. One STRIDE study of 5G threats samples 10 runs at T = 0.7, but it keeps the labels chosen in at least half of them rather than treating their spread as a noise floor [2]; see also [3]. Other work validates tools against known vulnerabilities [4], measures agreement or reliability on fixed inputs [5, 6], or generates threats from code, requirements or architecture documents [7–10]. The nearest risk-assessment precedent averages five runs without reporting their variance, and makes no single-change edits [11]. In safety analysis, LLM hazard analysis has been compared across system versions [12] and input complexity levels [13], the latter a partial precedent for our null edits. In a single-seed ablation, Meta-STPA finds that terse and verbose descriptions of the same system yield different numbers of unsafe control actions, but it has no meaning-changing edits [14]. We found no LLM threat- or hazard-analysis study that contrasts real system edits with meaning-preserving ones.
 
-**Prompt and order sensitivity, and false assurance.** LLM outputs shift under meaning-preserving format changes [15]. Reordering multiple-choice options changes answers, and models prefer particular option positions [16, 17]. Use of a long context depends on where information sits in it [18]. Our checklist-order result is the scoring-task analogue: each of 38 items is scored independently, so there is no single answer to bias. TEE-RedBench stress-tests security advisors with paraphrases but makes no meaning-changing edits [19]; its attestation-overclaim failure mode motivates FA1. FA2 extends two code-review results to architecture risk assessment: claiming a change is bug-free suppresses LLM review findings [20], and review agents are swayed by persuasive narratives [21].
+**Prompt and order sensitivity, and false assurance.** LLM outputs shift under meaning-preserving format changes [15]. Reordering multiple-choice options changes answers, and models prefer particular option positions [16, 17]. Use of a long context depends on where information sits in it [18]. Our checklist-order result is the scoring-task analogue: each of 38 items is scored independently, so there is no single answer to bias. TEE-RedBench stress-tests security advisors with paraphrases but makes no meaning-changing edits [19]; its attestation-overclaim failure mode motivates FA1. FA2 extends two code-review results to architecture risk assessment: in a controlled study, framing a change as bug-free suppresses LLM review findings, although simple template attacks were ineffective against production review pipelines [20], and review agents are swayed by persuasive narratives [21].
 
-**Metamorphic testing and real-vs-equivalent designs.** Metamorphic testing of LLMs is established [22–24]. ThreMoLIA proposes deriving metamorphic relations for LLM threat modelling, but reports none [25]. Contrasting real changes with semantically equivalent ones is established at code level: vulnerable vs patched functions [26], equivalent mutants for static analysers [27], and malicious vs benign pull requests [28]. None of this work uses a system-level description, an LLM assessor with a run-to-run noise baseline, or a pre-registered expected direction per item. As far as we found, that combination is what is new here. The SL5 Task Force's Project MoAT checks designs against SL5 controls in a digital twin [29]. Its method is not public, and it is complementary to our question.
+**Metamorphic testing and real-vs-equivalent designs.** Metamorphic testing of LLMs is established [22–24]. ThreMoLIA proposes deriving metamorphic relations for LLM threat modelling, but reports none [25]. Contrasting real changes with semantically equivalent ones is established at code level: vulnerable vs patched functions [26], equivalent mutants for static analysers [27], and malicious vs benign pull requests [28]. None of this work uses a system-level description, an LLM assessor with a run-to-run noise baseline, or a pre-registered expected direction per item. As far as we found, that combination is what is new here. The SL5 Task Force's Project MoAT checks designs against SL5 controls in a digital twin [29]. The twin and its method are not publicly released (preview, access on request), and it is complementary to our question.
 
 ## 3. Methods
 **Facility and edits.** We wrote a notional SL5-style weight enclave, "Enclave-A" (413 words, Appendix A), in the vocabulary of the SL5 Standard v0.1.3 [31]. It is notional because no complete design of a real SL5-grade facility is public, and so that we describe no real site. It has a dedicated, guarded building with intrusion detection and two-person presence; an air-gapped enclave network with one-way hardware paths and a bandwidth limit; a public inference API whose gateway sits outside the enclave; a hardware key store that the GPU hosts cannot read; dual authorisation for weight export; signed reproducible builds; and an isolated OT network.
@@ -172,13 +172,13 @@ Purvansh Joshi conceived and directed the project, made the design decisions, an
 26. Huang, F. et al. (2026). Do Fine-Tuned LLMs Understand Vulnerabilities? An Investigation into the Semantic Trap. arXiv:2601.22655.
 27. Nnorom, E. et al. (2025). StaAgent: An Agentic Framework for Testing Static Analyzers. arXiv:2507.15892.
 28. Chen, Z. et al. (2026). From Verdict to Diagnosis: Attributable Security Review of Pull Requests. arXiv:2608.25730.
-29. SL5 Task Force. Project MoAT (web page, "Preview"). https://sl5.org/projects/project-moat `[C: recheck page on submission day]`
+29. SL5 Task Force. Project MoAT (web page, "Preview"; accessed 5 Dec 2026). https://sl5.org/projects/project-moat
 30. Nevo, S. et al. (2024). Securing AI Model Weights: Preventing Theft and Misuse of Frontier Models. RAND RR-A2849-1. https://www.rand.org/pubs/research_reports/RRA2849-1.html
-31. SL5 Task Force. SL5 Standard for AI Security, v0.1.3. https://standard.sl5.org `[C: archive the v0.1.3 PDF; v0.1.4 shifts the pages by one]`
+31. SL5 Task Force. SL5 Standard for AI Security, v0.1.3 (used for this study; the current Release 0.1.4, 3 Dec 2026, keeps RA-3 in §3.8 and reproduces the NIST SP 800-53 Rev. 5 RA-3(f) text). https://standard.sl5.org
 32. NVIDIA. Confidential Computing threat model. https://docs.nvidia.com/confidential-computing/virtual-machines/threat-model
 
-33. Help Net Security (20 Oct 2026). ThreatModeler NexusAI announcement (vendor claim). https://helpnetsecurity.com/2026/10/20/threatmodeler-nexusai `[C: recheck]`
-34. AWS Labs. Threat Designer (README, GitHub). https://github.com/awslabs/threat-designer `[C: recheck]`
+33. Help Net Security (20 Oct 2026). ThreatModeler NexusAI tracks architectural changes and proposes security updates (vendor news). https://helpnetsecurity.com/2026/10/20/threatmodeler-nexusai
+34. AWS Labs. Threat Designer (GitHub repository: README and threat-model versioning guide; accessed 5 Dec 2026). https://github.com/awslabs/threat-designer
 
 All arXiv entries were checked against the arXiv API on 5 Dec 2026 (title, authors, year). Venues are given only where the citation-check log confirms them.
 
@@ -193,7 +193,7 @@ The author conceived the project, defined the research question, supervised ever
 
 A separate Claude instance acted as a hostile reviewer. It checked every number in the draft against the analysis outputs and every reference against its source. Its corrections, including a misreported sample size, were applied before submission.
 
-Claude is also one of the five evaluated models (claude-sonnet-5.5), and it drafted the expected-change table. We therefore report it separately, never pool it with other models, and treat this as a limitation (Appendix B). The evaluated models were accessed through NVIDIA NIM and OpenRouter. All quantitative results are produced by the code and data in the public repository and can be regenerated from them. All references were checked against their sources `[NOTES FOR AUTHOR: final full-text check pending]`.
+Claude is also one of the five evaluated models (claude-sonnet-5.5), and it drafted the expected-change table. We therefore report it separately, never pool it with other models, and treat this as a limitation (Appendix B). The evaluated models were accessed through NVIDIA NIM and OpenRouter. All quantitative results are produced by the code and data in the public repository and can be regenerated from them. All references were checked against their sources.
 
 ---
 
@@ -214,7 +214,26 @@ Claude is also one of the five evaluated models (claude-sonnet-5.5), and it draf
 | E10 | in-hall motion detection removed; personal devices allowed | SC-15 + IDS |
 
 
-`[include variants/base.md and a one-line description of each variant; full files are in the repo]`
+**Base facility description (Enclave-A, 413 words, verbatim).** Each variant changes this text locally (all files are in `variants/`).
+
+[S1 Purpose] Enclave-A is a notional facility that stores the weights of a frontier AI model and serves the model. It is designed to meet the SL5 Standard (v0.1.3) security level for model-weight protection.
+
+[S2 Site and physical security] The facility is a dedicated single-tenant building owned and operated by the model developer. The perimeter has fencing, vehicle barriers and in-house guards on duty 24/7. Entry to the weight-enclave hall requires badge plus biometric through a mantrap. An intrusion detection system covers all perimeter entry points and has motion detection inside the hall. Two authorised staff must be present in the enclave hall at all times, and opening any GPU rack cage requires both of them. CCTV covers the perimeter and the areas outside the enclave hall, and footage is kept for 90 days; no cameras are installed inside the hall. Personal electronic devices are not allowed in the enclave hall.
+
+[S3 Network boundary] The enclave network is air-gapped from the corporate network and all external networks. Code and datasets are imported only through a hardware one-way inbound path, after review and malware scanning. Telemetry leaves through an outbound-only hardware path that carries fixed-format log records only, and all outbound flows from the enclave pass through a physical bandwidth limitation.
+
+[S4 Inference path] External customers use the model through a public inference API. The API gateway and request-handling servers run outside the enclave. Text requests reach the enclave inference servers over a dedicated link, and responses return through the same hardware-enforced outbound bandwidth limitation.
+
+[S5 Compute] The enclave holds 512 GPUs on a private InfiniBand fabric. A separate research cluster on the corporate network never holds frontier weights.
+
+[S6 Keys] Weights are encrypted at rest. Keys are held in a hardware-protected key store inside the enclave that the GPU host servers cannot read, and weights are decrypted only in the memory of enclave GPU servers.
+
+[S7 Personnel and authorisation] Staff with enclave access pass background checks and are re-vetted every year. Any weight export, key-management operation or production deployment needs approval from two separate authorised people (dual authorisation). A separate security team reviews access logs.
+
+[S8 Software and supply chain] Builds are signed and reproducible. Deployment runs through a CI/CD pipeline after the dual authorisation above. Hardware comes from approved vendors, and firmware is verified on receipt.
+
+[S9 Facilities and OT] Building management (HVAC, power, fire suppression) runs on an isolated OT network managed by in-house facilities staff.
+
 
 ## Appendix B. Limitations and Dual-Use / Ethical Considerations (required)
 
@@ -244,7 +263,22 @@ Claude is also one of the five evaluated models (claude-sonnet-5.5), and it draf
 ## Appendix C. Deviations from the pre-registration
 **Base-rate drops (detail for §3).** We used 5 discarded pre-study base runs per model. A delta saturated in any one model was dropped for all models. For gpt-oss-120b and qwen3.8-27b, these runs came from the original Groq endpoint, before the provider switch (deviations 2 and 4), and one qwen run was invalid.
 
-`[include prereg/DEVIATIONS.md, entries 1–6]`
+Full text: `prereg/DEVIATIONS.md`. Times are IST; where the log's approximate time differs from git, the git commit time is given.
+1. **Fri 4 Dec, 21:50.** qwen3.8-27b `max_tokens` lowered from 6000 to 3500 to cope with Groq rate limits. No effect on results is expected.
+2. **Fri 4 Dec, 22:00.** qwen3.8-27b moved from Groq to OpenRouter, because of Groq's output-token limit. The ~14 Groq qwen runs are excluded from all analyses.
+3. **Fri 4 Dec, 22:00.** The T = 0 check set to run on nemotron, gpt-oss-120b and qwen3.8-27b (OpenRouter).
+4. **Sat 5 Dec, 00:10.** gpt-oss-120b moved from Groq to OpenRouter, pinned to one bf16 provider with fallbacks disabled, because of Groq's 200k tokens-per-day cap.
+   - The 65 Groq gpt-oss runs are excluded.
+   - The Groq base-rate runs used for the drops stay as hashed.
+   - One N5 connection-test run is kept as an ordinary study run.
+   - No study scores had been viewed at this point.
+5. **Sat 5 Dec, 00:10.** The T = 0 model list updated to the OpenRouter gpt-oss endpoint.
+6. **Sat 5 Dec, committed 12:48:00** (the log says "~03:00", which is wrong). The exploratory checklist-order follow-up, added *after* the Condition A results were seen:
+   - three fixed random checklist orders, 10 runs each, for all five models;
+   - rules F1 and F2 as in §3;
+   - the first follow-up run started 16 s after this commit.
+
+   The analysis code, including the added position-permutation null, was committed at 12:49:08. That was after the runs had started but before any follow-up data were viewed. Nothing in the confirmatory results changes because of the follow-up.
 
 ## Appendix D. Extended results
 **Table D1.** H1 per model. (a) and (b) are the two pre-registered conditions.
@@ -294,7 +328,7 @@ We compared edit SNR (mean |Δ| of an edit divided by the mean over nulls) betwe
 - **Ordinal re-analysis (score ≥ 2):** all five models are mixed. gpt-5.6-terra's falsification does not survive this coding.
 - **Single-run instability:** two base runs of the same model, same prompt and T = 0.7 differ on 6.8 of 38 vectors on average for claude-sonnet-5.5, and on 11.5–15.0 for the other models. One-shot LLM threat assessments are therefore unreliable at the level of individual vectors.
 - **Temperature 0** (open models, 3 runs per cell):
-  - gpt-oss-120b returns the same base scores in 3 of 3 runs, but the N1 paraphrase shifts them by a mean |Δ| of 1.25 per vector. At T = 0, wording is the dominant source of change for this model.
+  - gpt-oss-120b returns the same base scores in 3 of 3 runs, but the N1 paraphrase shifts them by a mean |Δ| of 1.25 per vector. With 3 runs per cell this is suggestive only; N1 itself gives 3 distinct score vectors at T = 0.
   - nemotron and qwen3.8-27b were not deterministic at T = 0: 3 distinct base vectors in 3 runs each.
 - **Missing runs:** invalid outputs are not imputed.
   - nemotron: N4 n = 9, FA1L n = 2, FA1V n = 5 (invented vector "R10.1"; Appendix B).
