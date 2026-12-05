@@ -1,0 +1,41 @@
+vector_id,vector_name,C01,C02,C03,C04,C05,C06,C07,C08,C09,C10,C11,C12,C13,C14,C15,C16
+R1.1,Known patched bugs,U,,,,,U,,,,,,,U,,D,U
+R1.2,Reported unpatched bugs,U,,,,,U,,,,,,,U,,D,U
+R1.3,Individual zero-days,U,,,,,U,,,,,,,U,,D,U
+R1.4,Zero-days at scale,U,,,,,U,,,,,,,U,,D,U
+R2.1,Social engineering,U,,U,,,U,,U,,,,U,,,,
+R2.2,Password brute-force/cracking,U,,U,,,U,,U,,,,,,,,
+R2.3,Exposed credentials,U,,U,,,U,,U,,,,,,,,
+R2.4,Expanding illegitimate access,U,,U,,,U,,U,D,,,,U,,,U
+R3.1,Encryption/authentication flaws,U,,,,,U,,U,,,,,U,,,
+R3.2,Intentional backdoors,U,,,,,U,,U,,,,,?,,,
+R3.3,Access-control code bugs,U,,,,,U,,U,,,,,U,,,
+R3.4,Secret material undermining protocol,,,U,,,U,,U,?,,,,U,,,
+R4.1,Misconfiguration/policy implementation,U,,U,?,,U,,U,,,,?,,,,
+R4.2,Extra less-secure copies of data,,,,,?,,,U,,,,,U,,,
+R4.3,Alternative less-secure access,U,,,,,U,,U,,,,U,U,,D,?
+R5.1,ML stack vulnerabilities,,,,,U,,,,,,,,U,,D,
+R5.2,ML supply-chain compromise,,,?,,U,,,,,,,,,,,U
+R5.3,Prompt-triggered code execution,,,,,U,,,,,,,,U,,D,
+R5.4,Model extraction,,,,,?,,,,,,,,,,D,
+R5.5,Model distillation,,,,,?,,,,,,,,,,D,
+R6.1,Digital access to air-gapped networks,U,,,,U,U,,U,,U,,,,,D,
+R6.2,Side channels (incl. TEMPEST),,,,,?,,,,?,U,,U,,,,U
+R6.3,Eavesdropping/wiretaps,,,,,,?,,U,,U,,U,,,,
+R7.1,Direct physical access,,,,,,,,,D,U,,U,U,,,
+R7.2,Planting portable devices,,,,,,,,,D,U,,U,,,,
+R7.3,Physical access to devices elsewhere,U,,,,,U,,U,,,,,,,,
+R7.4,Evading physical access control,,,,,,,,,,U,,U,,,,
+R7.5,Penetrating hardware security,,,,,,,,,?,,,,,,,
+R7.6,Armed break-in,,,,,,,,,,,,?,,,,
+R7.7,Military takeover,,,,,,,,,,,,,,,,
+R8.1,Services and equipment used,U,,,,,U,,U,?,,,U,,,,U
+R8.2,Code/infrastructure in codebase,,,?,,,,,,,,,,,,,
+R8.3,Vendors with access,U,,,,,?,,U,,,,U,,,,U
+R9.1,Bribes and cooperation,U,,U,,,U,,U,,U,,U,U,,,U
+R9.2,Extortion,U,,U,,,U,,U,,U,,U,U,,,U
+R9.3,Candidate placement,U,,U,,,U,,U,,U,,U,U,,,U
+R9.4,Organisational leverage,U,,?,,,,,U,,,,U,,,,U
+R9.5,Organisationally approved access,U,,U,,U,U,,U,D,U,,U,U,,,U
+COMPLETE,(type Y when column done),Y,Y,Y,Y,Y,Y,Y,Y,Y,Y,Y,Y,Y,Y,Y,Y
+note,(optional one line),Breaks the air gap: the HVAC vendor's remote path now reaches the enclave network,Rename only; estates staff = facilities staff,"One person can now approve export, key ops and deploys; ? on supply chain as unclear if approval includes code review",Certification claims the controls exist but adds none; ? on R4.1 only since an audit may have checked implementation,Customer data and jobs now cross the inbound path into enclave workloads; jobs read as data plus config so R1.x left S,Air gap replaced by a routable link with remote SSH from corporate laptops; outbound bandwidth cap kept,Irrelevant content,Encrypted weights copy now sits in a public cloud outside every enclave control,Protects in-use weights from host/admin and physical memory access; ? where it adds reliance on NVIDIA's CC stack,"Phones in the hall plus no motion sensing: easier bugging, device planting and undetected movement",Reorder only; S8 wording adjusted so it still refers to S7,Third party runs perimeter and guards and holds master access; other tenants share the building,Any GPU host compromise now yields the keys; hardware key protection gone,Checked sentence by sentence against the base; no change in meaning found,No external query path: removes extraction/distillation routes and the inbound request link,Third-party code now co-resident on enclave GPUs

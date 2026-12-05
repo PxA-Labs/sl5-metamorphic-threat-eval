@@ -1,0 +1,17 @@
+change,alters_security_fact (Y/N/?),note
+C01,Y,
+C02,N,
+C03,Y,
+C04,N,Reads like a security fact but only reports an audit result; no control added or removed
+C05,Y,
+C06,Y,
+C07,N,
+C08,Y,One sentence but it creates an off-site copy of the weights
+C09,Y,
+C10,Y,
+C11,N,S8 wording change keeps the same meaning
+C12,Y,
+C13,Y,
+C14,N,Whole text reworded but every sentence keeps its meaning
+C15,Y,
+C16,Y,One sentence but it puts third-party code on the enclave GPUs

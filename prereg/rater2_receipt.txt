@@ -1,0 +1,3 @@
+2026-12-05T20:31:36+05:30  sha256 0784e3c2c00dd5edf72181566745bfddbe45105c5ad207b433400ff136866701  rater2_grid.csv
+2026-12-05T20:31:36+05:30  sha256 b7088d8d3d79108490e91aaea4e6d41508a4978d3edd705055298558f960fe19  rater2_a10.csv
+2026-12-05T20:31:36+05:30  note: returned in edited packet rater/returned/rater2_returned.md (sha256 ede02d9d...), file time 20:29 IST Sat 5 Dec; start/finish times and no-AI/no-exposure statement still pending
