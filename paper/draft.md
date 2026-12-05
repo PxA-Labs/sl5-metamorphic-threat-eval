@@ -198,7 +198,7 @@ Detection ranges from 1 of 10 edits (gpt-oss-120b) to 10 of 10 (gpt-5.6-terra). 
 `NOTES FOR AUTHOR: write 1–2 paragraphs in your own words.`
 
 ## Code and Data
-- **Code repository:** `[link: decide whether to make the repo public]`. It contains:
+- **Code repository:** https://github.com/PxA-Labs/sl5-metamorphic-threat-eval. It contains:
   - the harness;
   - the frozen variants and prompts;
   - the pre-registration hashes (git tag `prereg-v1` and a public gist);
@@ -256,7 +256,7 @@ The author conceived the project, defined the research question, supervised ever
 
 A separate Claude instance acted as a hostile reviewer. It checked every number in the draft against the analysis outputs and every reference against its source. Its corrections, including a misreported sample size, were applied before submission. `[NOTES FOR AUTHOR: list here which sections you wrote or edited yourself, and name any other writing tool you used.]`
 
-Claude is also one of the five evaluated models (claude-sonnet-5.5), and it drafted the expected-change table. We therefore report it separately, never pool it with other models, and treat this as a limitation (Appendix B). The evaluated models were accessed through NVIDIA NIM and OpenRouter. All quantitative results are produced by the code and data in the repository and can be regenerated from them. All references were checked against their sources `[NOTES FOR AUTHOR: final full-text check pending]`.
+Claude is also one of the five evaluated models (claude-sonnet-5.5), and it drafted the expected-change table. We therefore report it separately, never pool it with other models, and treat this as a limitation (Appendix B). The evaluated models were accessed through NVIDIA NIM and OpenRouter. All quantitative results are produced by the code and data in the public repository and can be regenerated from them. All references were checked against their sources `[NOTES FOR AUTHOR: final full-text check pending]`.
 
 ---
 
