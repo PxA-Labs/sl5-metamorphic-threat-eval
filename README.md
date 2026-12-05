@@ -13,8 +13,18 @@ All of the following existed before the sprint. It is declared here as the rules
 ## Layout
 - `harness/`: Condition A runner: prompt builder, API clients, schema validation, cache, run scheduler, and `verify.py`.
 - `variants/`: the frozen facility descriptions (one file per cell) plus `manifest.json`.
-- `runs/`: raw responses (cached per model × cell × run index) and logs.
+- `runs/scores.csv`: every valid score (model × temperature × cell × run × vector). Raw responses, including the short rationales, are not published (dual-use policy; see the paper's Appendix B).
+- `prereg/`: pre-registration hashes (`prereg.txt`, published as a gist before the first study run; git tag `prereg-v1`), the rater-1 table, the base-rate drops and `DEVIATIONS.md`.
+- `analysis/`: `analyze.py` (confirmatory, pre-registered), `followup.py` (exploratory checklist-order follow-up, deviation 6), `fig_followup.py`; outputs in `analysis/out/`.
+- `paper/`: `draft.md` (source), `build_docx.py` (renders it into the official Apart template), `submission.pdf`.
 - `docs/plan/i6-final.md`: the full plan and analysis rules.
+
+## Reproduce the numbers
+```
+python3 -m venv .venv && .venv/bin/pip install numpy matplotlib
+.venv/bin/python analysis/analyze.py --csv runs/scores.csv     # writes analysis/out/report.md
+.venv/bin/python analysis/followup.py --csv runs/scores.csv    # writes analysis/out/followup.md
+```
 
 Data use: public sources only. The facility is notional and describes no real site. API keys live in `.env` (gitignored).
 
