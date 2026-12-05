@@ -13,10 +13,10 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-GROUPS = [("real edits E1–E10", [f"E{i}" for i in range(1, 11)], "#3b6fb6", "o"),
+GROUPS = [("real edits E1–E10", [f"E{i}" for i in range(1, 11)], "#257de0", "o"),
           ("null rewordings N1–N4", ["N1", "N2", "N3", "N4"], "#8a8a8a", "s"),
-          ("reversed checklist N5", ["N5"], "#c0392b", "D"),
-          ("shuffled checklists (exploratory)", ["N5s1", "N5s2", "N5s3"], "#e67e22", "^")]
+          ("reversed checklist N5", ["N5"], "#f47230", "D"),
+          ("shuffled checklists (exploratory)", ["N5s1", "N5s2", "N5s3"], "#00b894", "^")]
 
 
 def main():
@@ -26,7 +26,7 @@ def main():
     R = json.load(open(os.path.join(a.out, "results.json")))
     F = json.load(open(os.path.join(a.out, "followup.json")))
     models = list(R["models"])
-    fig, ax = plt.subplots(figsize=(7.5, 3.1))
+    fig, ax = plt.subplots(figsize=(7.5, 2.8))
     for i, m in enumerate(models):
         cells = R["models"][m]["cells"]
         fu = F["models"].get(m, {}).get("F1", {})
@@ -40,7 +40,7 @@ def main():
     ax.set_ylabel("excess distance (T − permutation mean)", fontsize=8)
     ax.tick_params(axis="y", labelsize=8)
     ax.legend(fontsize=7, frameon=False, loc="upper right")
-    ax.set_title("Checklist order vs architecture: excess distance from the base half (n = 10 runs per cell)", fontsize=9)
+    
     fig.tight_layout()
     fig.savefig(os.path.join(a.out, "fig2_order.png"), dpi=200)
     print("wrote", os.path.join(a.out, "fig2_order.png"))

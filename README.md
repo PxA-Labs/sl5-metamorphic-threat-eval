@@ -15,7 +15,7 @@ All of the following existed before the sprint. It is declared here as the rules
 - `variants/`: the frozen facility descriptions (one file per cell) plus `manifest.json`.
 - `runs/scores.csv`: every valid score (model × temperature × cell × run × vector). Raw responses, including the short rationales, are not published (dual-use policy; see the paper's Appendix B).
 - `prereg/`: pre-registration hashes (`prereg.txt`, published as a gist before the first study run; git tag `prereg-v1`), the rater-1 table, the base-rate drops and `DEVIATIONS.md`.
-- `analysis/`: `analyze.py` (confirmatory, pre-registered), `followup.py` (exploratory checklist-order follow-up, deviation 6), `fig_followup.py`; outputs in `analysis/out/`.
+- `analysis/`: `analyze.py` (confirmatory, pre-registered), `followup.py` (exploratory checklist-order follow-up, deviation 6), `fig_followup.py` and `figures_paper.py` (paper figures, drawn from the result files); outputs in `analysis/out/`.
 - `paper/`: `draft.md` (source), `build_docx.py` (renders it into the official Apart template), `submission.pdf`.
 - `docs/plan/i6-final.md`: the full plan and analysis rules.
 
