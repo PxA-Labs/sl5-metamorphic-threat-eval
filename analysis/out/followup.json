@@ -1,0 +1,270 @@
+{
+ "models": {
+  "nemotron": {
+   "F1": {
+    "N5s2": {
+     "n": 10,
+     "p_omni": 0.000999900009999,
+     "p_holm": 0.000999900009999,
+     "sig": true,
+     "excess": 16.970184000000007,
+     "count": 15,
+     "count_perm_p95": 4.0,
+     "real_edits_with_smaller_excess": "10/10"
+    },
+    "N5s3": {
+     "n": 10,
+     "p_omni": 9.999000099990002e-05,
+     "p_holm": 0.00019998000199980003,
+     "sig": true,
+     "excess": 10.786316,
+     "count": 11,
+     "count_perm_p95": 2.0,
+     "real_edits_with_smaller_excess": "10/10"
+    }
+   },
+   "F2": {
+    "cells": [
+     "N5",
+     "N5s2",
+     "N5s3"
+    ],
+    "slope_per_cell": {
+     "N5": 0.003939161833898677,
+     "N5s2": 0.0006886374815543499,
+     "N5s3": 0.010919248349415949
+    },
+    "mean_slope": 0.005182349221622992,
+    "points_per_10_positions": 0.05182349221622992,
+    "p_label_perm": 0.06059394060593941,
+    "p_position_perm": 0.29177082291770823,
+    "p_label_perm_holm": 0.24237576242375763,
+    "p_position_perm_holm": 1.0
+   },
+   "F1_replicates": false
+  },
+  "gpt-oss-120b-or": {
+   "F1": {
+    "N5s1": {
+     "n": 10,
+     "p_omni": 0.009999000099990002,
+     "p_holm": 0.009999000099990002,
+     "sig": true,
+     "excess": 4.988187999999998,
+     "count": 6,
+     "count_perm_p95": 2.0,
+     "real_edits_with_smaller_excess": "9/10"
+    },
+    "N5s2": {
+     "n": 10,
+     "p_omni": 0.0021997800219978004,
+     "p_holm": 0.006599340065993401,
+     "sig": true,
+     "excess": 4.766348,
+     "count": 6,
+     "count_perm_p95": 2.0,
+     "real_edits_with_smaller_excess": "9/10"
+    },
+    "N5s3": {
+     "n": 10,
+     "p_omni": 0.004999500049995001,
+     "p_holm": 0.009999000099990002,
+     "sig": true,
+     "excess": 4.036244,
+     "count": 7,
+     "count_perm_p95": 2.0,
+     "real_edits_with_smaller_excess": "9/10"
+    }
+   },
+   "F2": {
+    "cells": [
+     "N5",
+     "N5s1",
+     "N5s2",
+     "N5s3"
+    ],
+    "slope_per_cell": {
+     "N5": 0.00309661888609257,
+     "N5s1": -0.004499530075187972,
+     "N5s2": -0.005226266601082148,
+     "N5s3": -0.007237176231589642
+    },
+    "mean_slope": -0.0034665885054417983,
+    "points_per_10_positions": -0.034665885054417984,
+    "p_label_perm": 0.11198880111988802,
+    "p_position_perm": 0.5241475852414759,
+    "p_label_perm_holm": 0.33596640335966405,
+    "p_position_perm_holm": 1.0
+   },
+   "F1_replicates": true
+  },
+  "qwen3.8-27b-or": {
+   "F1": {
+    "N5s1": {
+     "n": 10,
+     "p_omni": 0.008999100089991,
+     "p_holm": 0.026997300269973,
+     "sig": true,
+     "excess": 3.170352000000001,
+     "count": 3,
+     "count_perm_p95": 2.0,
+     "real_edits_with_smaller_excess": "9/10"
+    },
+    "N5s2": {
+     "n": 10,
+     "p_omni": 0.07689231076892311,
+     "p_holm": 0.15378462153784622,
+     "sig": false,
+     "excess": 1.162772,
+     "count": 2,
+     "count_perm_p95": 2.0,
+     "real_edits_with_smaller_excess": "9/10"
+    },
+    "N5s3": {
+     "n": 10,
+     "p_omni": 0.128987101289871,
+     "p_holm": 0.15378462153784622,
+     "sig": false,
+     "excess": 0.9206440000000002,
+     "count": 1,
+     "count_perm_p95": 2.0,
+     "real_edits_with_smaller_excess": "8/10"
+    }
+   },
+   "F2": {
+    "cells": [
+     "N5",
+     "N5s1",
+     "N5s2",
+     "N5s3"
+    ],
+    "slope_per_cell": {
+     "N5": 0.003162271583324216,
+     "N5s1": -0.0024553571428571437,
+     "N5s2": -0.002225774717166749,
+     "N5s3": 0.00010157440325037995
+    },
+    "mean_slope": -0.00035432146836232413,
+    "points_per_10_positions": -0.003543214683623241,
+    "p_label_perm": 0.8337166283371663,
+    "p_position_perm": 0.7783221677832217,
+    "p_label_perm_holm": 1.0,
+    "p_position_perm_holm": 1.0
+   },
+   "F1_replicates": false
+  },
+  "claude-sonnet-5.5": {
+   "F1": {
+    "N5s1": {
+     "n": 10,
+     "p_omni": 9.999000099990002e-05,
+     "p_holm": 0.00029997000299970003,
+     "sig": true,
+     "excess": 4.4321720000000004,
+     "count": 7,
+     "count_perm_p95": 1.0,
+     "real_edits_with_smaller_excess": "7/10"
+    },
+    "N5s2": {
+     "n": 10,
+     "p_omni": 0.00039996000399960006,
+     "p_holm": 0.00039996000399960006,
+     "sig": true,
+     "excess": 1.2093320000000003,
+     "count": 1,
+     "count_perm_p95": 1.0,
+     "real_edits_with_smaller_excess": "1/10"
+    },
+    "N5s3": {
+     "n": 10,
+     "p_omni": 9.999000099990002e-05,
+     "p_holm": 0.00029997000299970003,
+     "sig": true,
+     "excess": 4.251464,
+     "count": 7,
+     "count_perm_p95": 1.0,
+     "real_edits_with_smaller_excess": "7/10"
+    }
+   },
+   "F2": {
+    "cells": [
+     "N5",
+     "N5s1",
+     "N5s2",
+     "N5s3"
+    ],
+    "slope_per_cell": {
+     "N5": -0.004458912353649196,
+     "N5s1": 0.00010573308270676743,
+     "N5s2": -0.004623708804722086,
+     "N5s3": -0.004520060944641949
+    },
+    "mean_slope": -0.003374237255076616,
+    "points_per_10_positions": -0.03374237255076616,
+    "p_label_perm": 0.0018998100189981002,
+    "p_position_perm": 0.1573842615738426,
+    "p_label_perm_holm": 0.009499050094990502,
+    "p_position_perm_holm": 0.786921307869213
+   },
+   "F1_replicates": true
+  },
+  "gpt-5.6-terra": {
+   "F1": {
+    "N5s1": {
+     "n": 10,
+     "p_omni": 0.00029997000299970003,
+     "p_holm": 0.0005999400059994001,
+     "sig": true,
+     "excess": 4.913716000000001,
+     "count": 8,
+     "count_perm_p95": 2.0,
+     "real_edits_with_smaller_excess": "8/10"
+    },
+    "N5s2": {
+     "n": 10,
+     "p_omni": 0.0011998800119988001,
+     "p_holm": 0.0011998800119988001,
+     "sig": true,
+     "excess": 3.273515999999999,
+     "count": 6,
+     "count_perm_p95": 1.0,
+     "real_edits_with_smaller_excess": "7/10"
+    },
+    "N5s3": {
+     "n": 10,
+     "p_omni": 9.999000099990002e-05,
+     "p_holm": 0.00029997000299970003,
+     "sig": true,
+     "excess": 3.6566439999999996,
+     "count": 6,
+     "count_perm_p95": 1.0,
+     "real_edits_with_smaller_excess": "8/10"
+    }
+   },
+   "F2": {
+    "cells": [
+     "N5",
+     "N5s1",
+     "N5s2",
+     "N5s3"
+    ],
+    "slope_per_cell": {
+     "N5": -0.0005471058102637049,
+     "N5s1": 0.00032894736842105273,
+     "N5s2": -0.004857353664535169,
+     "N5s3": 0.003038767563907229
+    },
+    "mean_slope": -0.0005091861356176481,
+    "points_per_10_positions": -0.005091861356176481,
+    "p_label_perm": 0.638936106389361,
+    "p_position_perm": 0.7318268173182682,
+    "p_label_perm_holm": 1.0,
+    "p_position_perm_holm": 1.0
+   },
+   "F1_replicates": true
+  }
+ },
+ "F1_models_replicating": 3,
+ "F1_headline": true,
+ "note": "Exploratory (deviation 6); added after the Condition A results were seen."
+}
