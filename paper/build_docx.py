@@ -64,12 +64,13 @@ def para(text, style=None, num=None, lvl=0, sz=None, align=None, after=120, keep
     return f"<w:p><w:pPr>{ppr}</w:pPr>{runs(text, sz)}</w:p>"
 
 
-def heading(text, level):
+def heading(text, level, newpage=False):
     if level == 2:
         style, sz, color, before = "Heading2", 28, "434343", 240
     else:
         style, sz, color, before = "Heading3", 24, "666666", 160
-    ppr = (f'<w:pStyle w:val="{style}"/><w:keepNext/><w:spacing w:before="{before}" w:after="80"/>')
+    ppr = (f'<w:pStyle w:val="{style}"/><w:keepNext/>' + ("<w:pageBreakBefore/>" if newpage else "")
+           + f'<w:spacing w:before="{0 if newpage else before}" w:after="80"/>')
     r = f'<w:r>{rpr(b=True, sz=sz, color=color)}<w:t xml:space="preserve">{escape(text)}</w:t></w:r>'
     return f"<w:p><w:pPr>{ppr}</w:pPr>{r}</w:p>"
 
@@ -125,9 +126,14 @@ def convert(md, paper_dir):
     out, images, nums = [], [], []
     i = 0
     num_list = None
+    newpage = False
     while i < len(lines):
         ln = lines[i]
         s = ln.strip()
+        if s == "<!-- newpage -->":
+            newpage = True
+            i += 1
+            continue
         if not s or s == "---":
             num_list = None
             i += 1
@@ -150,7 +156,8 @@ def convert(md, paper_dir):
             continue
         m = re.match(r"(#{2,4}) (.*)", s)
         if m:
-            out.append(heading(m.group(2), min(len(m.group(1)), 3)))
+            out.append(heading(m.group(2), min(len(m.group(1)), 3), newpage))
+            newpage = False
             i += 1
             continue
         m = re.match(r"( *)- (.*)", ln)
