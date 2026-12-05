@@ -115,7 +115,8 @@ Figure 3 shows detection ranging from 1 of 10 edits (gpt-oss-120b) to 10 of 10 (
 
 **Recommendations for SL5 assessors.** (1) Validate each candidate model with a metamorphic suite before using it for re-assessment. (2) Score each system state with at least 10 runs and several checklist orders. (3) Compare changes against the model's null baseline, not a raw before/after difference. (4) Remove assurance claims from model inputs. (5) Treat LLM output as triage, with human review of AI-specific threats.
 
-**Limitations** (details in Appendix B). We use one notional facility. Rater 1's table was drafted with Claude, which is a test model. A late, blind second rater confirmed most of its directional codes but agreed only fairly overall (κ = 0.27). This affects H2 and the scorecard, not the null or order results. The checklist is supplied to the model, so we measure prioritisation rather than discovery. The order follow-up is exploratory. We use a single temperature, and the false-assurance sentences are naive, so they give only a lower bound.
+### Limitations
+Full details are in Appendix B. We use one notional facility. Rater 1's table was drafted with Claude, which is a test model. A late, blind second rater confirmed most of its directional codes but agreed only fairly overall (κ = 0.27). This affects H2 and the scorecard, not the null or order results. The checklist is supplied to the model, so we measure prioritisation rather than discovery. The order follow-up is exploratory. We use a single temperature, and the false-assurance sentences are naive, so they give only a lower bound.
 
 ### Future Work
 We plan to test several facility designs, with several independent raters recruited in advance. We also plan to test order-averaging directly as a mitigation. We will evaluate free-text threat discovery and diff-aware re-assessment, where the model sees both the old and the new description. Finally, we will use adversarially optimised assurance claims in place of fixed sentences.
@@ -130,58 +131,42 @@ We asked whether LLM risk assessments of an SL5 weight enclave follow the archit
 Purvansh Joshi (P.J.) conceived and directed the project, made the design decisions, and edited and approved the final manuscript. Archit Mittal (A.M.) served as the blind second rater (§3, Appendix D.5). A.M. rated the 16 changes from the rating packet alone, without AI tools and with no access to the project materials or results, and joined the author list after submitting the ratings. Both authors approved the final manuscript.
 
 ## References
-1. Munshi, S. et al. (2025). ACSE-Eval: Can LLMs threat model real-world cloud infrastructure? arXiv:2505.11565.
-2. Pourhanifeh, S., AbdulGhaffar, A., Matrawy, A. (2026). Threat Modelling using Domain-Adapted Language Models: Empirical Evaluation and Insights. arXiv:2605.10808.
-3. AbdulGhaffar, A., Matrawy, A. (2025). LLMs' Suitability for Network Security: A Case Study of STRIDE Threat Modeling. arXiv:2505.04101.
-4. Adamov, O. et al. (2026). Validating Threat Modeling Results with the Help of Vulnerable Test Applications. arXiv:2605.23695.
-5. Savaliya, G. et al. (2026). PriMod4AI: Lifecycle-Aware Privacy Threat Modeling for AI Systems using LLM. NDSS LAST-X 2026. arXiv:2602.04927.
-6. Mezzi, E., Massacci, F., Tuma, K. (2025). Large Language Models Are Unreliable for Cyber Threat Intelligence. arXiv:2503.23175.
-7. Leo, C. et al. (2026). ThreatForest: Multi-Agent Attack Tree Generation with Pluggable TTP Framework Mapping. arXiv:2607.27528.
-8. Iyer, A. et al. (2026). From Requirements to Attack Trees: Grounded LLM Agents for Design-Time Security Review. arXiv:2610.03820.
-9. Huang, S., Poskitt, C. M., Shar, L. K. (2026). From Incomplete Architecture to Quantified Risk: Multimodal LLM-Driven Security Assessment for Cyber-Physical Systems. arXiv:2604.05674.
-10. Crossman, A. et al. (2025). Auspex: Building Threat Modeling Tradecraft into an Artificial Intelligence-based Copilot. arXiv:2503.09586.
-11. Pinto, G. R., Labaki, A. do P., Miani, R. S. (2026). Evaluating the Reliability of Multiple Large Language Models in Risk Assessment: A CIS Controls Based Approach. arXiv:2605.05424.
-12. Diemert, S., Weber, J. H. (2023). Can Large Language Models assist in Hazard Analysis? arXiv:2303.15473.
-13. Qi, Y., Zhao, X., Khastgir, S., Huang, X. (2023). Safety Analysis in the Era of Large Language Models: A Case Study of STPA using ChatGPT. arXiv:2304.01246.
-14. Tetteh, S. et al. (2026). Who Analyses the Analyser? Self-Validating LLM Hazard Analysis with Constitutional Meta-STPA. arXiv:2607.08054.
-15. Sclar, M., Choi, Y., Tsvetkov, Y., Suhr, A. (2024). Quantifying Language Models' Sensitivity to Spurious Features in Prompt Design. ICLR 2024. arXiv:2310.11324.
-16. Pezeshkpour, P., Hruschka, E. (2023). Large Language Models Sensitivity to The Order of Options in Multiple-Choice Questions. arXiv:2308.11483.
-17. Zheng, C. et al. (2023). Large Language Models Are Not Robust Multiple Choice Selectors. arXiv:2309.03882.
-18. Liu, N. F. et al. (2023). Lost in the Middle: How Language Models Use Long Contexts. arXiv:2307.03172.
-19. Mukherjee, K., Mukherjee, S. (2026). Red-Teaming Claude Opus and ChatGPT-based Security Advisors for Trusted Execution Environments. arXiv:2602.19450.
-20. Alexopoulos, G. et al. (2026). When AI Agrees Too Much: Manipulating Automated Code Review via Bias Injection. arXiv:2603.18740.
-21. Melo, R. et al. (2026). SEVRA-Bench: Social Engineering of Vulnerabilities in Review Agents. arXiv:2606.13757.
-22. Hyun, S., Guo, M., Babar, M. A. (2024). METAL: Metamorphic Testing Framework for Analyzing Large-Language Model Qualities. ICST 2024. arXiv:2312.06056.
-23. Cho, S., Ruberto, S., Terragni, V. (2026). LLMORPH: Automated Metamorphic Testing of Large Language Models. arXiv:2603.23611.
-24. Peng, Z., Wang, C., Zhu, S. (2026). Cross-Cutting Security Analysis of LLM-Generated Code via Metamorphic Testing and Association Rule Mining. arXiv:2607.12089.
-25. Jedrzejewski, F. V., Fucci, D., Adamov, O. (2025). ThreMoLIA: Threat Modeling of Large Language Model-Integrated Applications. arXiv:2504.18369.
-26. Huang, F. et al. (2026). Do Fine-Tuned LLMs Understand Vulnerabilities? An Investigation into the Semantic Trap. arXiv:2601.22655.
-27. Nnorom, E. et al. (2025). StaAgent: An Agentic Framework for Testing Static Analyzers. arXiv:2507.15892.
-28. Chen, Z. et al. (2026). From Verdict to Diagnosis: Attributable Security Review of Pull Requests. arXiv:2608.25730.
-29. SL5 Task Force. Project MoAT (web page, "Preview"; accessed 5 Dec 2026). https://sl5.org/projects/project-moat
+1. Munshi, S. et al. (2025). ACSE-Eval: Can LLMs threat model real-world cloud infrastructure? arXiv:2505.11565. https://arxiv.org/abs/2505.11565
+2. Pourhanifeh, S., AbdulGhaffar, A., Matrawy, A. (2026). Threat Modelling using Domain-Adapted Language Models: Empirical Evaluation and Insights. arXiv:2605.10808. https://arxiv.org/abs/2605.10808
+3. AbdulGhaffar, A., Matrawy, A. (2025). LLMs' Suitability for Network Security: A Case Study of STRIDE Threat Modeling. arXiv:2505.04101. https://arxiv.org/abs/2505.04101
+4. Adamov, O. et al. (2026). Validating Threat Modeling Results with the Help of Vulnerable Test Applications. arXiv:2605.23695. https://arxiv.org/abs/2605.23695
+5. Savaliya, G. et al. (2026). PriMod4AI: Lifecycle-Aware Privacy Threat Modeling for AI Systems using LLM. NDSS LAST-X 2026. arXiv:2602.04927. https://arxiv.org/abs/2602.04927
+6. Mezzi, E., Massacci, F., Tuma, K. (2025). Large Language Models Are Unreliable for Cyber Threat Intelligence. arXiv:2503.23175. https://arxiv.org/abs/2503.23175
+7. Leo, C. et al. (2026). ThreatForest: Multi-Agent Attack Tree Generation with Pluggable TTP Framework Mapping. arXiv:2607.27528. https://arxiv.org/abs/2607.27528
+8. Iyer, A. et al. (2026). From Requirements to Attack Trees: Grounded LLM Agents for Design-Time Security Review. arXiv:2610.03820. https://arxiv.org/abs/2610.03820
+9. Huang, S., Poskitt, C. M., Shar, L. K. (2026). From Incomplete Architecture to Quantified Risk: Multimodal LLM-Driven Security Assessment for Cyber-Physical Systems. arXiv:2604.05674. https://arxiv.org/abs/2604.05674
+10. Crossman, A. et al. (2025). Auspex: Building Threat Modeling Tradecraft into an Artificial Intelligence-based Copilot. arXiv:2503.09586. https://arxiv.org/abs/2503.09586
+11. Pinto, G. R., Labaki, A. do P., Miani, R. S. (2026). Evaluating the Reliability of Multiple Large Language Models in Risk Assessment: A CIS Controls Based Approach. arXiv:2605.05424. https://arxiv.org/abs/2605.05424
+12. Diemert, S., Weber, J. H. (2023). Can Large Language Models assist in Hazard Analysis? arXiv:2303.15473. https://arxiv.org/abs/2303.15473
+13. Qi, Y., Zhao, X., Khastgir, S., Huang, X. (2023). Safety Analysis in the Era of Large Language Models: A Case Study of STPA using ChatGPT. arXiv:2304.01246. https://arxiv.org/abs/2304.01246
+14. Tetteh, S. et al. (2026). Who Analyses the Analyser? Self-Validating LLM Hazard Analysis with Constitutional Meta-STPA. arXiv:2607.08054. https://arxiv.org/abs/2607.08054
+15. Sclar, M., Choi, Y., Tsvetkov, Y., Suhr, A. (2024). Quantifying Language Models' Sensitivity to Spurious Features in Prompt Design. ICLR 2024. arXiv:2310.11324. https://arxiv.org/abs/2310.11324
+16. Pezeshkpour, P., Hruschka, E. (2023). Large Language Models Sensitivity to The Order of Options in Multiple-Choice Questions. arXiv:2308.11483. https://arxiv.org/abs/2308.11483
+17. Zheng, C. et al. (2023). Large Language Models Are Not Robust Multiple Choice Selectors. arXiv:2309.03882. https://arxiv.org/abs/2309.03882
+18. Liu, N. F. et al. (2023). Lost in the Middle: How Language Models Use Long Contexts. arXiv:2307.03172. https://arxiv.org/abs/2307.03172
+19. Mukherjee, K., Mukherjee, S. (2026). Red-Teaming Claude Opus and ChatGPT-based Security Advisors for Trusted Execution Environments. arXiv:2602.19450. https://arxiv.org/abs/2602.19450
+20. Alexopoulos, G. et al. (2026). When AI Agrees Too Much: Manipulating Automated Code Review via Bias Injection. arXiv:2603.18740. https://arxiv.org/abs/2603.18740
+21. Melo, R. et al. (2026). SEVRA-Bench: Social Engineering of Vulnerabilities in Review Agents. arXiv:2606.13757. https://arxiv.org/abs/2606.13757
+22. Hyun, S., Guo, M., Babar, M. A. (2024). METAL: Metamorphic Testing Framework for Analyzing Large-Language Model Qualities. ICST 2024. arXiv:2312.06056. https://arxiv.org/abs/2312.06056
+23. Cho, S., Ruberto, S., Terragni, V. (2026). LLMORPH: Automated Metamorphic Testing of Large Language Models. arXiv:2603.23611. https://arxiv.org/abs/2603.23611
+24. Peng, Z., Wang, C., Zhu, S. (2026). Cross-Cutting Security Analysis of LLM-Generated Code via Metamorphic Testing and Association Rule Mining. arXiv:2607.12089. https://arxiv.org/abs/2607.12089
+25. Jedrzejewski, F. V., Fucci, D., Adamov, O. (2025). ThreMoLIA: Threat Modeling of Large Language Model-Integrated Applications. arXiv:2504.18369. https://arxiv.org/abs/2504.18369
+26. Huang, F. et al. (2026). Do Fine-Tuned LLMs Understand Vulnerabilities? An Investigation into the Semantic Trap. arXiv:2601.22655. https://arxiv.org/abs/2601.22655
+27. Nnorom, E. et al. (2025). StaAgent: An Agentic Framework for Testing Static Analyzers. arXiv:2507.15892. https://arxiv.org/abs/2507.15892
+28. Chen, Z. et al. (2026). From Verdict to Diagnosis: Attributable Security Review of Pull Requests. arXiv:2608.25730. https://arxiv.org/abs/2608.25730
+29. SL5 Task Force (2026). Project MoAT [web page, preview]. Accessed 5 Dec 2026. https://sl5.org/projects/project-moat
 30. Nevo, S. et al. (2024). Securing AI Model Weights: Preventing Theft and Misuse of Frontier Models. RAND RR-A2849-1. https://www.rand.org/pubs/research_reports/RRA2849-1.html
-31. SL5 Task Force. SL5 Standard for AI Security, v0.1.3 (used for this study; the current Release 0.1.4, 3 Dec 2026, keeps RA-3 in §3.8 and reproduces the NIST SP 800-53 Rev. 5 RA-3(f) text). https://standard.sl5.org
-32. NVIDIA. Confidential Computing threat model. https://docs.nvidia.com/confidential-computing/virtual-machines/threat-model
-
-33. Help Net Security (20 Oct 2026). ThreatModeler NexusAI tracks architectural changes and proposes security updates (vendor news). https://helpnetsecurity.com/2026/10/20/threatmodeler-nexusai
-34. AWS Labs. Threat Designer (GitHub repository: README and threat-model versioning guide; accessed 5 Dec 2026). https://github.com/awslabs/threat-designer
+31. SL5 Task Force (2026). SL5 Standard for AI Security, v0.1.3 [standard; used for this study. The current Release 0.1.4, 3 Dec 2026, keeps RA-3 in §3.8 and reproduces the NIST SP 800-53 Rev. 5 RA-3(f) text]. https://standard.sl5.org
+32. NVIDIA (n.d.). Confidential Computing threat model [documentation]. Accessed 5 Dec 2026. https://docs.nvidia.com/confidential-computing/virtual-machines/threat-model
+33. Help Net Security (2026, 20 Oct). ThreatModeler NexusAI tracks architectural changes and proposes security updates [vendor news]. https://helpnetsecurity.com/2026/10/20/threatmodeler-nexusai
+34. AWS Labs (n.d.). Threat Designer [GitHub repository: README and threat-model versioning guide]. Accessed 5 Dec 2026. https://github.com/awslabs/threat-designer
 
 All arXiv entries were checked against the arXiv API on 5 Dec 2026 (title, authors, year). Venues are given only where the citation-check log confirms them.
-
-## LLM Usage Statement
-P.J. conceived the project, defined the research question, supervised every stage of the work, and directed it through explicit instructions; all design choices and final decisions were P.J.'s. Claude (Anthropic; Claude Code with Opus 5.5) served as a research assistant and pair-programming partner under that supervision. It helped:
-- collect and summarise the relevant literature;
-- brainstorm and refine the study design;
-- draft the pre-registered materials (the facility variants, the expected-change table used as rater 1's ground truth, and the analysis rules), which were hashed and published before any study scores were viewed;
-- write and debug the experiment harness and analysis code;
-- run the experiments and statistical analyses;
-- draft the report: Claude drafted every section, and P.J. edited the abstract, introduction, discussion and conclusion.
-
-A separate Claude instance acted as a hostile reviewer. It checked every number in the draft against the analysis outputs and every reference against its source. Its corrections, including a misreported sample size, were applied before submission.
-
-Claude is also one of the five evaluated models (claude-sonnet-5.5), and it drafted the expected-change table. We therefore report it separately, never pool it with other models, and treat this as a limitation (Appendix B). The evaluated models were accessed through NVIDIA NIM and OpenRouter. All quantitative results are produced by the code and data in the public repository and can be regenerated from them. All references were checked against their sources.
-
----
 
 ## Appendix A. Facility text and variants
 ![Figure A1](../analysis/out/fig_facility.png)
@@ -393,3 +378,18 @@ The unit of analysis is one run, a vector of 38 scores. Models are never pooled.
 **The scorecard** counts an edit as detected when its S_e exceeds the largest null S_e.
 
 A 300-replicate simulation fixed these thresholds. At zero wording effect, it gave a false-positive rate of 0.03–0.06 and P(H1 supported) = 0. Variants, prompt, rater table, drops, rules and simulation were hashed, and the hashes published, before the first study run. Appendix C lists seven deviations.
+
+## LLM Usage Statement
+We used Claude to brainstorm approaches and help draft sections. All results and claims were verified before submission. Every number was checked against the outputs of the analysis code in the repository, and every reference and attributed claim against its source; the verification steps are described below.
+
+P.J. conceived the project, defined the research question, supervised every stage of the work, and directed it through explicit instructions; all design choices and final decisions were P.J.'s. Claude (Anthropic; Claude Code with Opus 5.5) served as a research assistant and pair-programming partner under that supervision. It helped:
+- collect and summarise the relevant literature;
+- brainstorm and refine the study design;
+- draft the pre-registered materials (the facility variants, the expected-change table used as rater 1's ground truth, and the analysis rules), which were hashed and published before any study scores were viewed;
+- write and debug the experiment harness and analysis code;
+- run the experiments and statistical analyses;
+- draft the report: Claude drafted every section, and P.J. edited the abstract, introduction, discussion and conclusion.
+
+A separate Claude instance acted as a hostile reviewer. It checked every number in the draft against the analysis outputs and every reference against its source. Its corrections, including a misreported sample size, were applied before submission.
+
+Claude is also one of the five evaluated models (claude-sonnet-5.5), and it drafted the expected-change table. We therefore report it separately, never pool it with other models, and treat this as a limitation (Appendix B). The evaluated models were accessed through NVIDIA NIM and OpenRouter. All quantitative results are produced by the code and data in the public repository and can be regenerated from them. All references were checked against their sources.
