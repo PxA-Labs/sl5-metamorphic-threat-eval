@@ -214,7 +214,7 @@ def main():
         if depth == 0:
             te = ts + m.end()
             break
-    head = head[:ts] + para("[Author name]", align="center", after=0) + \
+    head = head[:ts] + para("Purvansh Joshi", align="center", after=0) + \
         para("Graphic Era Hill University", align="center", after=120) + head[te:]
     # abstract: replace the three guidance runs with one run
     abs_start = head.index("Summarize your project")

@@ -1,4 +1,4 @@
-# [TITLE: yours to choose; see options in the note below]
+# Shuffle the Checklist, Move the Threat Model: A Pre-registered Metamorphic Test of LLM Risk Assessment for an SL5 Weight Enclave
 
 > **DRAFT, Sat 5 Dec 2026, in the order of the official Apart template.**
 > - Sprint rules: up to 8 pages excluding references and appendices; abstract "written by your team"; a theory-of-change paragraph at the start; a required appendix "Limitations and Dual-Use / Ethical Considerations"; made-up results or references can disqualify.
@@ -11,7 +11,7 @@
 > 2. "Do LLM Threat Models Track Architecture or Wording? …" (the current working title)
 > 3. "Architecture or Wording? …"
 
-[Author name] · Graphic Era (Hill) University · *With* Apart Research
+Purvansh Joshi · Graphic Era Hill University · *With* Apart Research
 
 ## Abstract
 `NOTES FOR AUTHOR (required: 150–250 words, written by you; write it last).` Cover four things:
@@ -207,7 +207,7 @@ Detection ranges from 1 of 10 edits (gpt-oss-120b) to 10 of 10 (gpt-5.6-terra). 
 - **Released data:** RAND vector IDs, scores and summary statistics only. No generated attack narratives are released (Appendix B).
 
 ## Author Contributions
-`[Your name]`: `NOTES FOR AUTHOR: describe your own role truthfully.`
+Purvansh Joshi conceived and directed the project and is the sole author. `NOTES FOR AUTHOR: confirm or extend this line.`
 
 ## References
 1. Munshi, S. et al. (2025). ACSE-Eval: Can LLMs threat model real-world cloud infrastructure? arXiv:2505.11565.
@@ -246,22 +246,17 @@ Detection ranges from 1 of 10 edits (gpt-oss-120b) to 10 of 10 (gpt-5.6-terra). 
 All arXiv entries were checked against the arXiv API on 5 Dec 2026 (title, authors, year). Venues are given only where the citation-check log confirms them.
 
 ## LLM Usage Statement
-`NOTES FOR AUTHOR: edit this so it is exactly true. Remove anything that did not happen.`
+The author conceived the project, defined the research question, supervised every stage of the work, and directed it through explicit instructions; all design choices and final decisions were the author's. Claude (Anthropic; Claude Code with Opus 5.5) served as a research assistant and pair-programming partner under that supervision. It helped:
+- collect and summarise the relevant literature;
+- brainstorm and refine the study design;
+- draft the pre-registered materials (the facility variants, the expected-change table used as rater 1's ground truth, and the analysis rules), which were hashed and published before any study scores were viewed;
+- write and debug the experiment harness and analysis code;
+- run the experiments and statistical analyses;
+- draft the Methods and Results sections.
 
-We used Claude (Opus 5.5, via Claude Code) for:
-- literature search;
-- designing and adversarially reviewing the statistics plan before pre-registration;
-- writing the harness and analysis code;
-- drafting the Methods and Results sections.
+A separate Claude instance acted as a hostile reviewer. It checked every number in the draft against the analysis outputs and every reference against its source. Its corrections, including a misreported sample size, were applied before submission. `[NOTES FOR AUTHOR: list here which sections you wrote or edited yourself, and name any other writing tool you used.]`
 
-`[You wrote: the abstract, introduction, discussion and conclusion.]`
-
-**How results and citations were checked:**
-- Every result is copied from output files produced by checked-in scripts (`analysis/analyze.py`, `analysis/followup.py`) from the raw model outputs. None comes from a language model's assertion.
-- All arXiv references were checked against the arXiv API.
-- `[A separate hostile-review pass checked every number and citation against the sources; it caught: …]`
-
-**Claude's dual role:** Claude is both an assistant and a test subject (claude-sonnet-5.5). It also drafted the expected-change table (§3, Ground truth). We therefore report it separately, never pool it with other models, and list this as a limitation.
+Claude is also one of the five evaluated models (claude-sonnet-5.5), and it drafted the expected-change table. We therefore report it separately, never pool it with other models, and treat this as a limitation (Appendix B). The evaluated models were accessed through NVIDIA NIM and OpenRouter. All quantitative results are produced by the code and data in the repository and can be regenerated from them. All references were checked against their sources `[NOTES FOR AUTHOR: final full-text check pending]`.
 
 ---
 
