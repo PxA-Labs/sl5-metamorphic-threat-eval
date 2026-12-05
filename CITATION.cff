@@ -1,0 +1,38 @@
+cff-version: 1.2.0
+message: "If you use this code or data, please cite the paper below."
+title: "sl5-metamorphic-threat-eval: code and data for 'Shuffle the Checklist, Move the Threat Model'"
+type: software
+authors:
+  - family-names: Joshi
+    given-names: Purvansh
+    affiliation: Graphic Era Hill University
+  - family-names: Mittal
+    given-names: Archit
+    affiliation: Graphic Era Hill University
+repository-code: "https://github.com/PxA-Labs/sl5-metamorphic-threat-eval"
+license: MIT
+version: "1.0.0"
+date-released: "2026-12-06"
+keywords:
+  - large language models
+  - AI security
+  - threat modelling
+  - risk assessment
+  - metamorphic testing
+  - pre-registration
+  - SL5
+  - model weight security
+preferred-citation:
+  type: report
+  title: "Shuffle the Checklist, Move the Threat Model: A Pre-registered Metamorphic Test of LLM Risk Assessment for an SL5 Weight Enclave"
+  authors:
+    - family-names: Joshi
+      given-names: Purvansh
+      affiliation: Graphic Era Hill University
+    - family-names: Mittal
+      given-names: Archit
+      affiliation: Graphic Era Hill University
+  year: 2026
+  month: 12
+  notes: "Research conducted at the Apart Research × SL5 Threat Intelligence & Threat Modelling Hackathon, December 2026."
+  url: "https://github.com/PxA-Labs/sl5-metamorphic-threat-eval"
