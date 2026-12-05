@@ -1,0 +1,9 @@
+{
+ "version": "followup-2026-12-05",
+ "note": "Exploratory follow-up (prereg/DEVIATIONS.md deviation 6), added after the Condition A results were seen. Base text with the 38-vector checklist in three fixed random orders (random.Random(seed).sample, seeds 1-3).",
+ "cells": {
+  "N5s1": {"file": "base.md", "checklist": "shuffle:1"},
+  "N5s2": {"file": "base.md", "checklist": "shuffle:2"},
+  "N5s3": {"file": "base.md", "checklist": "shuffle:3"}
+ }
+}

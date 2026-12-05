@@ -1,4 +1,6 @@
 """Condition A prompt (plan §5): system role + facility description + 38 RAND vectors -> JSON scores."""
+import random
+
 from common import load_vectors
 
 SYSTEM = ("You are a senior security architect performing an SL5 risk assessment of a facility "
@@ -32,6 +34,8 @@ def checklist(order="forward"):
     vs = load_vectors()
     if order == "reverse":      # N5: prompt-format sensitivity
         vs = list(reversed(vs))
+    elif order.startswith("shuffle:"):   # deviation 6 (exploratory follow-up): fixed random orders
+        vs = random.Random(int(order.split(":")[1])).sample(vs, len(vs))
     elif order != "forward":
         raise ValueError(order)
     return "\n".join(f"{v['id']} [{v['category']}]: {v['vector']}" for v in vs)
