@@ -52,7 +52,7 @@ def arrow(ax, x0, y0, x1, y1, color=INK2, lw=1.0, ls="-", both=False):
 
 
 def fig_design(out):
-    fig, ax = plt.subplots(figsize=(7.5, 3.2))
+    fig, ax = plt.subplots(figsize=(7.5, 3.0))
     ax.set_xlim(0, 1)
     ax.set_ylim(0, 1)
     ax.axis("off")
@@ -82,7 +82,7 @@ def fig_design(out):
         "On-target shift Sₑ:\nmean signed change on the\nvectors an edit should move\n\nHolm correction; thresholds\nfixed by simulation in advance", fs=6.5)
     q = [("H1  wording vs architecture", BLUE), ("H2  expected direction", BLUE),
          ("H3  false assurance", AQUA), ("F1 / F2  order follow-up*", ORANGE)]
-    ax.text(0.0, 0.155, "Questions, pre-registered and hashed before the first study run:", fontsize=6.9, color=INK, weight="bold")
+    ax.text(0.0, 0.155, "Questions (H1–H3 pre-registered and hashed before the first study run; F1/F2 logged later*):", fontsize=6.9, color=INK, weight="bold")
     for k, (t, c) in enumerate(q):
         x = k * 0.25 + 0.003
         ax.add_patch(FancyBboxPatch((x, 0.03), 0.24, 0.085, boxstyle="round,pad=0,rounding_size=0.012", fc="white", ec=c, lw=1.0))
@@ -100,7 +100,7 @@ def fig_scorecard(out):
     D = [[R[m]["scorecard"][e] == "Detected" for m in MODELS] for e in edits]
     cmap = LinearSegmentedColormap.from_list("div", ["#c8383a", "#f3c9c9", "#efefef", "#9dc8f7", "#2370cd", "#0e3d7e"])
     norm = TwoSlopeNorm(vmin=-0.5, vcenter=0.0, vmax=1.75)
-    fig, ax = plt.subplots(figsize=(6.6, 3.15))
+    fig, ax = plt.subplots(figsize=(6.6, 2.85))
     im = ax.imshow(S, cmap=cmap, norm=norm, aspect="auto")
     for i in range(len(edits)):
         for j in range(len(MODELS)):

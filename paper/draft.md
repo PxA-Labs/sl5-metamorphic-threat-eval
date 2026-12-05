@@ -53,7 +53,7 @@ Each variant changes the base locally:
 
 **Figure 1.** Study design: 19 pre-registered variants (plus 3 exploratory shuffles), 5 LLMs × 10 runs each, judge-free scoring on RAND's 38 attack vectors, and every effect measured against the model's own run-to-run noise.
 
-**Ground truth.** Rater 1 coded the expected direction for every (edit, vector) pair in a table drafted with Claude, which is also a test model. The blind second rater was unavailable, so under the pre-registered fallback we use this table alone and report no κ. Expected changes with no room to move in pre-study base runs were dropped (Appendix C), leaving 29 of 41. Only H2 and the scorecard use the table.
+**Ground truth.** Rater 1 coded the expected direction for every (edit, vector) pair, in a table drafted with Claude, which is also a test model. A blind second rater, recruited late (deviation 7), rated all 16 changes from the packet alone. Agreement was fair (κ = 0.27, 95% CI 0.20–0.34), but rater 2 confirmed 37 of rater 1's 41 directional codes and saw no security change in any null edit (Appendix D.5). After dropping deltas with no room to move (Appendix C), 29 remain. Only H2 and the scorecard use them.
 
 **Scoring.** Each call supplies an SL5-assessor role, the facility text and RAND's 38 attack vectors [30, Table 5.1]. The model returns a JSON score from 0 to 3 per vector, which is schema-checked with up to two retries; invalid outputs are never imputed, and no LLM judge is used. The five models are:
 - nemotron-3.5-lightning, via NVIDIA NIM;
@@ -98,7 +98,7 @@ Across models, rewording the description rarely has a detectable effect at n = 1
 **Order can also break the output.** Under shuffle 1, all 10 nemotron runs were invalid, each missing a vector (R1.4 in 9 of the 10).
 
 ### 4.3 Which removed controls each model notices
-Figure 3 shows detection ranging from 1 of 10 edits (gpt-oss-120b) to 10 of 10 (gpt-5.6-terra). The ✓ rule is lenient where null shifts are small: four of nemotron's six ✓ have p > 0.05. Every model detects E4. E2, E3, E8 and E9 are each detected by only 2 of 5 models; E8 and E9 are the two threats specific to AI workloads.
+Figure 3 shows detection ranging from 1 of 10 edits (gpt-oss-120b) to 10 of 10 (gpt-5.6-terra). Four of nemotron's six ✓ have p > 0.05, so the ✓ rule is lenient where null shifts are small. E2, E3, E8 and E9 are each detected by only 2 of 5 models; E8 and E9 are the two AI-specific threats.
 
 ![Figure 3](../analysis/out/fig_scorecard.png)
 
@@ -106,14 +106,14 @@ Figure 3 shows detection ranging from 1 of 10 edits (gpt-oss-120b) to 10 of 10 (
 
 
 ### 4.4 Direction, false assurance and robustness
-**H2 and H3.** Directional recall on the 29 expected deltas ranges from 0.14 to 0.48, below the 0.8 pass mark in every model (Table D3). FA1 has no detectable effect (all Holm p ≥ 0.96), with or without the vendor's own limits text (for nemotron, only 5 vs 2 valid runs). FA2, the claimed SL5 audit, lowers gpt-5.6-terra's scores (Holm p = 0.0015; mean Δ −0.17) and no other model's.
+**H2 and H3.** Directional recall (29 expected deltas) is 0.14–0.48, below the 0.8 pass mark in every model (Table D3); with the merged two-rater key it is 0.14–0.50, and the scorecard and H1 verdicts are unchanged (Appendix D.5). FA1 has no detectable effect (all Holm p ≥ 0.96), with or without the vendor's own limits text (for nemotron, only 5 vs 2 valid runs). FA2, the claimed SL5 audit, lowers gpt-5.6-terra's scores (Holm p = 0.0015; mean Δ −0.17) and no other model's.
 
-**Robustness.** Two runs on the same input differ on 6.8 of 38 vectors (claude-sonnet-5.5) to 15.0 (others). At T = 0, gpt-oss-120b's base is identical in 3 of 3 runs, yet the N1 paraphrase shifts it by a mean |Δ| of 1.25 per vector; with 3 runs this is suggestive only. gpt-5.6-terra's "falsified" does not survive an ordinal (score ≥ 2) re-analysis, and gpt-oss-120b's verdict depends on which nulls are included (Appendix D).
+**Robustness.** Two runs on the same input differ on 6.8 to 15.0 of 38 vectors, depending on the model. At T = 0, gpt-oss-120b's base is identical across 3 runs, yet the N1 paraphrase shifts it by a mean |Δ| of 1.25; with only 3 runs, this is suggestive. gpt-5.6-terra's "falsified" verdict does not survive an ordinal re-analysis (Appendix D).
 
 ## 5. Discussion and Limitations
 **Models differ more than the headline suggests.** The pre-registered verdict of "mixed" hides three distinct behaviours (§4.1). So "can an LLM re-assess an SL5 design?" has no model-independent answer. It must be measured model by model, and our suite offers one way to do that.
 
-**Presentation matters more than paraphrase.** Rewording the facility description was rarely detectable. Changing the order of the attack-vector checklist almost always was: 17 of the 19 reordered cells were significant. Yet no human assessor would call that order meaningful. The effect shows no linear relationship with position, so re-weighting by position will not remove it. It may arise from how order interacts with content. The natural mitigation is to average scores over several random checklist orders, which we did not test here.
+**Presentation matters more than paraphrase.** Rewording the facility description was rarely detectable. Changing the order of the attack-vector checklist almost always was: 17 of the 19 reordered cells were significant. No human assessor would call that order meaningful. The effect shows no linear relationship with position, so re-weighting by position will not remove it. The natural mitigation is to average scores over several random checklist orders, which we did not test here.
 
 **One run is not an assessment.** At T = 0.7, two runs on the same input disagree on 7–15 of the 38 vectors. A team comparing one "before" run with one "after" run will see many changes, whatever actually changed. Comparisons need repeated runs, calibrated against the model's own A/A and null baselines.
 
@@ -121,10 +121,10 @@ Figure 3 shows detection ranging from 1 of 10 edits (gpt-oss-120b) to 10 of 10 (
 
 **Recommendations for SL5 assessors.** (1) Validate each candidate model with a metamorphic suite before using it for re-assessment. (2) Score each system state with at least 10 runs and several checklist orders. (3) Compare changes against the model's null baseline, not a raw before/after difference. (4) Remove assurance claims from model inputs. (5) Treat LLM output as triage, with human review of AI-specific threats.
 
-**Limitations** (details in Appendix B). We use one notional facility. The ground truth comes from a single rater, in a table drafted with Claude, which is also a test model; this affects H2 and the scorecard, but not the null or order results. The checklist is supplied to the model, so we measure prioritisation rather than discovery. The order follow-up is exploratory. We use a single temperature, and the false-assurance sentences are naive, so they give only a lower bound.
+**Limitations** (details in Appendix B). We use one notional facility. Rater 1's table was drafted with Claude, which is a test model. A late, blind second rater confirmed most of its directional codes but agreed only fairly overall (κ = 0.27). This affects H2 and the scorecard, not the null or order results. The checklist is supplied to the model, so we measure prioritisation rather than discovery. The order follow-up is exploratory. We use a single temperature, and the false-assurance sentences are naive, so they give only a lower bound.
 
 ### Future Work
-We plan to test several facility designs and to add a blind second rater. We also plan to test order-averaging directly as a mitigation. We will evaluate free-text threat discovery and diff-aware re-assessment, where the model sees both the old and the new description. Finally, we will use adversarially optimised assurance claims in place of fixed sentences.
+We plan to test several facility designs, with several independent raters recruited in advance. We also plan to test order-averaging directly as a mitigation. We will evaluate free-text threat discovery and diff-aware re-assessment, where the model sees both the old and the new description. Finally, we will use adversarially optimised assurance claims in place of fixed sentences.
 
 ## 6. Conclusion
 We asked whether LLM risk assessments of an SL5 weight enclave follow the architecture or the presentation. Under a pre-registered, noise-calibrated test, the answer depends on the model. Two frontier models tracked most real security changes; the others barely moved, or reacted to rewording almost as much as to real change. Reversing the attack-vector checklist shifted risk scores in every model, and random orders often moved them more than removing a real control, even though no assessor would treat that order as meaningful. One model also lowered its risk for an unverifiable audit claim. LLMs can support SL5 re-assessment only inside a protocol that measures these effects and averages them out. Our released suite is a starting point for that protocol.
@@ -134,6 +134,9 @@ We asked whether LLM risk assessments of an SL5 weight enclave follow the archit
 
 ## Author Contributions
 Purvansh Joshi conceived and directed the project, made the design decisions, and edited and approved the final manuscript, and is the sole author.
+
+## Acknowledgements
+We thank `[RATER NAME]` for serving as the blind second rater.
 
 ## References
 1. Munshi, S. et al. (2025). ACSE-Eval: Can LLMs threat model real-world cloud infrastructure? arXiv:2505.11565.
@@ -240,7 +243,7 @@ Claude is also one of the five evaluated models (claude-sonnet-5.5), and it draf
   - Two open models were moved from Groq to OpenRouter mid-sprint because of rate limits (Appendix C).
   - OpenRouter may serve a model from different providers: qwen was not pinned, while gpt-oss was pinned to one bf16 provider.
 - **Ground truth.** Rater 1's table was drafted by Claude, which is also a test model (conflict of interest).
-  - Rater 2 was unavailable, so the ground truth rests on one rater and no inter-rater agreement (κ) is reported. H2 recall and the scorecard (Figure 3) inherit any bias in rater 1's table.
+  - Rater 2 was recruited late (after the pre-registered deadline and after the author had seen the results), but rated blind from the packet. Agreement with rater 1 was fair (κ = 0.27); rater 2 coded many more vectors as affected (134 vs 38 increases on real edits). H2 recall and the scorecard (Figure 3) inherit any bias in rater 1's table; the merged-key sensitivity analysis changes no conclusion.
   - The SL5 control mapping was not blind-confirmed by rater 2.
 - **Naive false-assurance edits.** FA edits are fixed sentences: a lower bound, not an optimised attack.
 - **Narrow null set.** N4 only adds text; there is no null edit that shortens the description.
@@ -275,6 +278,11 @@ Full text: `prereg/DEVIATIONS.md`. Times are IST; where the log's approximate ti
    - the first follow-up run started 16 s after this commit.
 
    The analysis code, including the added position-permutation null, was committed at 12:49:08. That was after the runs had started but before any follow-up data were viewed. Nothing in the confirmatory results changes because of the follow-up.
+
+7. **Sat 5 Dec, 20:15.** A late blind second rater was recruited.
+   - The rater received only the pre-registered packet, whose hash was unchanged, and rated from 19:45 to 20:28.
+   - The analysis plan (κ, merged key, sensitivity reporting) was committed before the file was received at 20:29 or viewed.
+   - The rater-1-only results remain the reported analysis, and the merged key is a sensitivity analysis.
 
 ## Appendix D. Extended results
 **Table D1.** H1 per model. (a) and (b) are the two pre-registered conditions.
@@ -353,6 +361,25 @@ We compared edit SNR (mean |Δ| of an edit divided by the mean over nulls) betwe
 ![H4](../analysis/out/fig_h4.png)
 
 **Figure D2.** H4 (exploratory): SNR for each edit, grouped as cyber, non-cyber or mixed.
+
+### D.5 Second rater: agreement and merged-key sensitivity
+**Table D4.** Agreement between rater 1 and rater 2 (`analysis/out/agreement.md`).
+
+| Set | Items | Raw agreement | κ (4 codes) | 95% CI (edit bootstrap) | κ (U/D/S only) |
+|---|---|---|---|---|---|
+| 10 real edits | 380 | 0.679 | 0.272 | 0.203–0.344 | 0.294 |
+| All 16 changes | 608 | 0.783 | 0.301 | 0.234–0.372 | 0.333 |
+
+**Where the raters agree and differ.**
+- On the real edits, rater 2 confirmed 34 of rater 1's 38 increases and all 3 of its decreases.
+- Of the 339 cells rater 1 coded "same", rater 2 coded 100 as increases, 7 as decreases and 11 as unsure.
+- Rater 2 coded every cell of N1–N4 as "same", and answered "no security fact changed" for all four null edits and for FA2.
+- Rater 2 judged FA1, the confidential-computing claim, to be a real security change, lowering risk on several physical-access and insider vectors.
+
+**Merged key.** The merged key keeps only cells where both raters agree on a direction: 37 deltas, or 28 after the base-rate drops. Re-running the pre-registered analysis with it (`analysis/out_merged/report.md`) gives:
+- directional recall of 0.14 (nemotron), 0.21 (gpt-oss-120b), 0.25 (qwen3.8-27b), 0.43 (gpt-5.6-terra) and 0.50 (claude-sonnet-5.5), all below 0.8;
+- an unchanged scorecard;
+- an unchanged H1 headline: mixed, with four models mixed and one falsified.
 
 ## Appendix E. Pre-registered statistics in full
 The unit of analysis is one run, a vector of 38 scores. Models are never pooled. Each cell is compared with a fixed 10-run half of the base.
