@@ -380,7 +380,7 @@ The unit of analysis is one run, a vector of 38 scores. Models are never pooled.
 A 300-replicate simulation fixed these thresholds. At zero wording effect, it gave a false-positive rate of 0.03–0.06 and P(H1 supported) = 0. Variants, prompt, rater table, drops, rules and simulation were hashed, and the hashes published, before the first study run. Appendix C lists seven deviations.
 
 ## LLM Usage Statement
-We used Claude to brainstorm approaches and help draft sections. All results and claims were verified before submission. Every number was checked against the outputs of the analysis code in the repository, and every reference and attributed claim against its source; the verification steps are described below.
+We used Claude to brainstorm approaches and help draft sections. All results and claims were verified before submission. Every number was checked against the outputs of the analysis code in the repository, and every reference and attributed claim against its source; the verification steps are described below. In addition, P.J. independently checked the numbers in the paper against the analysis outputs (`analysis/out/report.md`).
 
 P.J. conceived the project, defined the research question, supervised every stage of the work, and directed it through explicit instructions; all design choices and final decisions were P.J.'s. Claude (Anthropic; Claude Code with Opus 5.5) served as a research assistant and pair-programming partner under that supervision. It helped:
 - collect and summarise the relevant literature;
