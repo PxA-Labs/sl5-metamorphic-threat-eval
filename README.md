@@ -5,7 +5,6 @@
 ### A Pre-registered Metamorphic Test of LLM Risk Assessment for an SL5 Weight Enclave
 
 **Purvansh Joshi** · **Archit Mittal**<br>
-Graphic Era Hill University<br>
 *Apart Research × SL5 Threat Intelligence & Threat Modelling Hackathon, December 2026*
 
 [![Paper](https://img.shields.io/badge/paper-PDF-b31b1b.svg)](paper/submission.pdf)
@@ -119,13 +118,12 @@ This project was built with AI assistance (Claude, via Claude Code) for literatu
 ## Citation
 
 ```bibtex
-@techreport{joshi2026shuffle,
+@misc{joshi2026shuffle,
   title       = {Shuffle the Checklist, Move the Threat Model: A Pre-registered Metamorphic Test of
                  {LLM} Risk Assessment for an {SL5} Weight Enclave},
   author      = {Joshi, Purvansh and Mittal, Archit},
   year        = {2026},
   month       = dec,
-  institution = {Graphic Era Hill University},
   note        = {Apart Research × SL5 Threat Intelligence \& Threat Modelling Hackathon},
   url         = {https://github.com/PxA-Labs/sl5-metamorphic-threat-eval}
 }
